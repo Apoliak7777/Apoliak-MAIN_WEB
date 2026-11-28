@@ -112,42 +112,71 @@
     });
   }
 
+  // Komplet na mieru (data-dohodou) nemá cenu: doplnky sú súčasťou jeho ponuky, preto sa pri ňom vypnú
+  var doplnky = kalk.querySelector(".doplnky");
+  var doplnkyKomplet = document.getElementById("d-komplet");
+
   function prepocitaj() {
     var balik = kalk.querySelector(".balik-volba:checked") || document.getElementById("b-standard");
     var nazov = balik.dataset.nazov;
-    var zaklad = Number(balik.dataset.cena);
-    var n = pocetPodstranok();
-    var sucet = zaklad;
-    var polozky = [[nazov, dosad(d.tSuma, { s: eur(zaklad) })]];
+    var dohodou = balik.dataset.dohodou === "1";
+    // E-shop má pevnú cenu (data-pevna): v súčte, v správe ani v SMS sa pri ňom nepíše „od“
+    var pevna = balik.dataset.pevna === "1";
+    var uvod = d.mUvod.split("|");
+    var polozky, sumaText, sprava, sms;
 
-    if (n > 0) {
-      sucet += n * cenaPodstranka;
-      polozky.push([dosad(d.tPodstranky, { p: n }), dosad(d.tSuma, { s: eur(n * cenaPodstranka) })]);
-    }
-    if (texty.checked) {
-      if (balik.dataset.textyVCene === "1") {
-        polozky.push([d.tTextyPro, d.tVCene]);
-      } else {
-        var stranok = 1 + n;
-        sucet += stranok * cenaTexty;
-        polozky.push([
-          dosad(d.tTexty, { p: stranok, slovo: tvar(stranok, d.tStranky) }),
-          dosad(d.tSuma, { s: eur(stranok * cenaTexty) })
-        ]);
+    if (doplnky) doplnky.disabled = dohodou;
+    if (doplnkyKomplet) doplnkyKomplet.hidden = !dohodou;
+
+    if (dohodou) {
+      polozky = [[nazov, d.tDohodou]];
+      sumaText = d.tDohodou;
+      sprava = [uvod[0], "", uvod[1], "- " + dosad(d.mBalicekDohodou, { n: nazov }), ""];
+      (d.mPoliaDohodou || d.mPolia).split("|").forEach(function (pole) { sprava.push(pole + " "); });
+      sms = dosad(d.mSmsDohodou, { zostava: nazov });
+    } else {
+      var zaklad = Number(balik.dataset.cena);
+      var n = pocetPodstranok();
+      var sucet = zaklad;
+      polozky = [[nazov, dosad(d.tSuma, { s: eur(zaklad) })]];
+
+      if (n > 0) {
+        sucet += n * cenaPodstranka;
+        polozky.push([dosad(d.tPodstranky, { p: n }), dosad(d.tSuma, { s: eur(n * cenaPodstranka) })]);
       }
+      if (texty.checked) {
+        if (balik.dataset.textyVCene === "1") {
+          polozky.push([d.tTextyPro, d.tVCene]);
+        } else {
+          var stranok = 1 + n;
+          sucet += stranok * cenaTexty;
+          polozky.push([
+            dosad(d.tTexty, { p: stranok, slovo: tvar(stranok, d.tStranky) }),
+            dosad(d.tSuma, { s: eur(stranok * cenaTexty) })
+          ]);
+        }
+      }
+      if (ai && ai.checked) {
+        sucet += cenaAi;
+        polozky.push([d.tAi, dosad(d.tSuma, { s: eur(cenaAi) })]);
+      }
+      // zľava ide len z jednorazových položiek, mesačná údržba v súčte nie je
+      var percent = percentAkcie(balik);
+      var zlava = zlavaZ(sucet, percent);
+      if (zlava > 0) {
+        sucet -= zlava;
+        polozky.push([dosad(d.tZlava, { p: percent }), dosad(d.tZlavaSuma, { s: eur(zlava) }), "zostava-zlava"]);
+      }
+      if (udrzba.checked) polozky.push([d.tUdrzba, d.tUdrzbaCena, "zostava-udrzba"]);
+
+      sumaText = dosad(pevna ? d.tSpoluPevna : d.tSpolu, { s: eur(sucet) });
+      sprava = [uvod[0], "", uvod[1], "- " + dosad(pevna ? d.mBalicekPevna : d.mBalicek, { n: nazov, s: eur(zaklad) })];
+      polozky.slice(1).forEach(function (p) { sprava.push("- " + p[0] + " (" + p[1] + ")"); });
+      sprava.push(dosad(pevna ? d.mSpoluPevna : d.mSpolu, { s: eur(sucet) }), "");
+      d.mPolia.split("|").forEach(function (pole) { sprava.push(pole + " "); });
+      var zostava = polozky.map(function (p) { return p[0]; }).join(", ");
+      sms = dosad(pevna ? d.mSmsPevna : d.mSms, { zostava: zostava, s: eur(sucet) });
     }
-    if (ai && ai.checked) {
-      sucet += cenaAi;
-      polozky.push([d.tAi, dosad(d.tSuma, { s: eur(cenaAi) })]);
-    }
-    // zľava ide len z jednorazových položiek, mesačná údržba v súčte nie je
-    var percent = percentAkcie(balik);
-    var zlava = zlavaZ(sucet, percent);
-    if (zlava > 0) {
-      sucet -= zlava;
-      polozky.push([dosad(d.tZlava, { p: percent }), dosad(d.tZlavaSuma, { s: eur(zlava) }), "zostava-zlava"]);
-    }
-    if (udrzba.checked) polozky.push([d.tUdrzba, d.tUdrzbaCena, "zostava-udrzba"]);
 
     riadky.textContent = "";
     polozky.forEach(function (p) {
@@ -171,24 +200,17 @@
       r.appendChild(dd);
       riadky.appendChild(r);
     });
-    spolu.textContent = dosad(d.tSpolu, { s: eur(sucet) });
+    spolu.textContent = sumaText;
     cas.textContent = dosad(d.tCas, { cas: balik.dataset.cas });
 
-    var uvod = d.mUvod.split("|");
-    var sprava = [uvod[0], "", uvod[1], "- " + dosad(d.mBalicek, { n: nazov, s: eur(zaklad) })];
-    polozky.slice(1).forEach(function (p) { sprava.push("- " + p[0] + " (" + p[1] + ")"); });
-    sprava.push(dosad(d.mSpolu, { s: eur(sucet) }), "");
-    d.mPolia.split("|").forEach(function (pole) { sprava.push(pole + " "); });
     // nezlomiteľná medzera z toLocaleString patrí na stránku, do správy ide obyčajná
     textSpravy = sprava.join("\n").replace(/[  ]/g, " ");
 
-    var zostava = polozky.map(function (p) { return p[0]; }).join(", ");
     odkazMail.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent(dosad(d.mPredmet, { n: nazov })) +
       "&body=" + encodeURIComponent(textSpravy);
     odkazWa.href = "https://wa.me/" + TEL + "?text=" + encodeURIComponent(textSpravy);
     // „?&body=“ prečíta Android aj iPhone
-    odkazSms.href = "sms:+" + TEL + "?&body=" +
-      encodeURIComponent(dosad(d.mSms, { zostava: zostava, s: eur(sucet) }).replace(/[  ]/g, " "));
+    odkazSms.href = "sms:+" + TEL + "?&body=" + encodeURIComponent(sms.replace(/[  ]/g, " "));
   }
 
   kalk.addEventListener("change", prepocitaj);

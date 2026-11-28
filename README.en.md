@@ -8,7 +8,7 @@
 
 # 🅰️ Apoliak - MAIN WEB
 
-**A static site for a freelance web-design practice serving small businesses, with a gallery of 47 fully clickable demo websites. Plain HTML, CSS and vanilla JavaScript.**
+**A static site for a freelance practice building websites and online shops for small businesses, with a gallery of 47 fully clickable demo websites. Plain HTML, CSS and vanilla JavaScript.**
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
@@ -240,11 +240,11 @@ Content lives directly in the HTML:
 | ----------- | -------------- | -------------------------------------------------------------- |
 | -           | Intro          | Headline, two buttons, three facts (from €390, first draft in 3 days, reply within 24 hours), a restaurant screenshot and the salon on a phone on the right |
 | `#ukazky`   | Demos          | Nine screenshots of demo sites and links to industries in the gallery |
-| `#sluzby`   | Services       | A new site, a new look for an old site, bookings, orders and e-shops |
-| `#cennik`   | Pricing        | Four packages (Starter, Standard, Pro, E-shop) with the usual market price, add-ons and "Your set-up" with the total, sent by e-mail, WhatsApp or SMS |
+| `#sluzby`   | Services       | Four: a new site, an e-shop, a new look for an old site, bookings and orders |
+| `#cennik`   | Pricing        | Four packages (Starter, Standard, Pro, a fixed-price E-shop) with the usual market price, a "Komplet na mieru" (fully custom) option priced on request below them, add-ons and "Your set-up" with the total, sent by e-mail, WhatsApp or SMS |
 | `#postup`   | Process        | Four steps from the first message to going live, each with what the client needs to provide |
 | `#vyhody`   | About me       | Who builds the site and what a client can rely on               |
-| `#otazky`   | FAQ            | Ten native `<details>`, working without JavaScript              |
+| `#otazky`   | FAQ            | Twelve native `<details>`, working without JavaScript           |
 | `#kontakt`  | Contact        | Yellow band: the address, e-mail, phone, WhatsApp and SMS buttons, what to write and the support address |
 | -           | Footer         | Both addresses, GitHub, privacy policy, automatic year          |
 | -           | Mobile bar     | Call, WhatsApp and Send an enquiry below 960 px wide            |
@@ -258,7 +258,8 @@ Navigation across the home page is same-page via hash links; the screenshots, th
 | **Starter**  | from €390   |
 | **Standard** | from €650   |
 | **Pro**      | from €1,190 |
-| **E-shop**   | from €1,490 |
+| **E-shop**   | €1,490 (fixed price, up to 100 products) |
+| **Komplet na mieru** | price on request |
 
 | Add-on                      | Price                                   |
 | --------------------------- | --------------------------------------- |

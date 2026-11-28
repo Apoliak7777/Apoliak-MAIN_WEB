@@ -8,7 +8,7 @@
 
 # 🅰️ Apoliak - MAIN WEB
 
-**Statický web freelance tvorby webstránok pre malé podniky, aj s galériou 47 preklikateľných ukážkových webov. Čisté HTML, CSS a vanilla JavaScript.**
+**Statický web freelance tvorby webov a e-shopov pre malé podniky, aj s galériou 47 preklikateľných ukážkových webov. Čisté HTML, CSS a vanilla JavaScript.**
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
@@ -267,11 +267,11 @@ Obsahové veci sa menia priamo v HTML:
 | ----------- | --------------- | ------------------------------------------------------------------ |
 | -           | Úvod            | Nadpis, dve tlačidlá, tri fakty (od 390 €, prvý návrh do 3 dní, odpoveď do 24 hodín), vpravo snímka reštaurácie a mobil salónu |
 | `#ukazky`   | Ukážky          | Deväť snímok ukážkových webov a odkazy na odvetvia v galérii       |
-| `#sluzby`   | Služby          | Nový web, nový vzhľad starého webu, rezervácie, objednávky a e-shop |
-| `#cennik`   | Cenník          | Štyri balíčky (Starter, Standard, Pro, E-shop) s bežnou cenou na trhu, doplnky a „Vaša zostava“ so súčtom a odoslaním e-mailom, cez WhatsApp alebo SMS |
+| `#sluzby`   | Služby          | Štyri: nový web, e-shop, nový vzhľad starého webu, rezervácie a objednávky |
+| `#cennik`   | Cenník          | Štyri balíčky (Starter, Standard, Pro, E-shop za pevnú cenu) s bežnou cenou na trhu, pod nimi Komplet na mieru s cenou dohodou, doplnky a „Vaša zostava“ so súčtom a odoslaním e-mailom, cez WhatsApp alebo SMS |
 | `#postup`   | Postup          | Štyri kroky od prvej správy po spustenie, pri každom čo treba od klienta |
 | `#vyhody`   | O mne           | Kto web robí a na čo sa dá spoľahnúť                                |
-| `#otazky`   | Časté otázky    | Desať natívnych `<details>`, fungujú aj bez JavaScriptu             |
+| `#otazky`   | Časté otázky    | Dvanásť natívnych `<details>`, fungujú aj bez JavaScriptu           |
 | `#kontakt`  | Kontakt         | Žltý pás: adresa, tlačidlá e-mail, telefón, WhatsApp a SMS, čo mi napísať a adresa podpory |
 | -           | Pätička         | Obe adresy, GitHub, ochrana osobných údajov, automatický rok        |
 | -           | Lišta na mobile | Zavolať, WhatsApp a Napísať dopyt pod 960 px šírky                  |
@@ -285,7 +285,8 @@ Navigácia po hlavnej stránke je same-page cez hash odkazy; do galérie vedú s
 | **Starter**  | od 390 €   |
 | **Standard** | od 650 €   |
 | **Pro**      | od 1 190 € |
-| **E-shop**   | od 1 490 € |
+| **E-shop**   | 1 490 € (pevná cena, do 100 produktov) |
+| **Komplet na mieru** | cena dohodou |
 
 | Doplnok                  | Cena                                |
 | ------------------------ | ----------------------------------- |
