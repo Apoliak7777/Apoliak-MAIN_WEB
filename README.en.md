@@ -8,14 +8,14 @@
 
 # 🅰️ Apoliak - MAIN WEB
 
-**A static site for a freelance practice building websites and online shops for small businesses, with a gallery of 56 fully clickable demo websites. Plain HTML, CSS and vanilla JavaScript.**
+**A static site for a freelance practice building websites and online shops for small businesses, with a gallery of 59 fully clickable demo websites. Plain HTML, CSS and vanilla JavaScript.**
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
 ![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-222222?style=flat-square&logo=githubpages&logoColor=white)
 ![No dependencies](https://img.shields.io/badge/dependencies-0-22c55e?style=flat-square)
-![Demos](https://img.shields.io/badge/demo%20sites-56-ffd23f?style=flat-square)
+![Demos](https://img.shields.io/badge/demo%20sites-59-ffd23f?style=flat-square)
 ![License](https://img.shields.io/badge/license-GPL--3.0-blue?style=flat-square)
 
 [Live site](https://apoliak.online) - [Demo gallery](https://apoliak.online/ukazky/) - [Quick start](#-quick-start) - [Structure](#-project-structure)
@@ -43,7 +43,7 @@
 
 Apoliak MAIN WEB is a hand-written static site presenting custom website work for small businesses - restaurants, cafés, salons, garages, medical practices and the like. It covers the demos, the services, pricing with a price calculator, how a project runs, a short "about me", an FAQ and the contact details. Slovak sits at the root of the site; the Czech, Hungarian, Polish, English, German and Italian versions live in `/cs/` to `/it/`.
 
-A major part of the site is a gallery of **56 demo websites**. Each one is a standalone page for a fictional business with its own colour scheme, layout and a working interactive feature, so a visitor can click through and see what their own site could look like.
+A major part of the site is a gallery of **59 demo websites**. Each one is a standalone page for a fictional business with its own colour scheme, layout and a working interactive feature, so a visitor can click through and see what their own site could look like.
 
 The project deliberately uses no framework, no bundler and no build step. These are plain files that open straight in a browser and deploy by copying them onto any static host. It runs on GitHub Pages under a custom domain defined in the `CNAME` file.
 
@@ -53,7 +53,7 @@ The site makes not a single external network request: no CDN, no third-party web
 
 ## ✨ Features
 
-- 🏪 **56 demo websites** - complete sites for fictional businesses, each a single self-contained HTML file with its own palette, typography and working interaction (see [Demo websites](#-demo-websites)).
+- 🏪 **59 demo websites** - complete sites for fictional businesses, each a single self-contained HTML file with its own palette, typography and working interaction (see [Demo websites](#-demo-websites)).
 - 🔎 **Filterable gallery** - `ukazky/index.html` sorts the demos by category; the filters toggle `hidden` on the cards, keep `aria-pressed` in sync and announce how many demos are showing in a live text.
 - 🖼️ **Live previews in the gallery** - the frame on every card runs the demo itself in a 1280 px wide `<iframe>` (1000 px in a narrow frame), scaled down with `transform: scale()`; `script.js` derives the factor from the frame's real width. A preview can therefore never go stale against its demo, and every language version of the gallery shows its own translated demos. The frames are `loading="lazy"`, `pointer-events: none` and out of the tab order.
 - 📸 **Home page with demo screenshots** - the intro shows a screenshot of the restaurant demo and the salon demo on a phone, the `#ukazky` section nine more screenshots (WebP at 800 and 1280 px, swiped sideways on mobile) and links to industries that preselect a gallery filter (`ukazky/#remeslo`). `node _PRACA/nahlady_domov.js` regenerates the screenshots and the sharing previews (a language version with `--jazyk cs` and so on; screenshots of the translated demos go to `cs/domov/obrazky/`).
@@ -64,7 +64,7 @@ The site makes not a single external network request: no CDN, no third-party web
 - ♿ **WCAG AA accessibility** - contrast ratios are verified and noted next to the tokens; the page has a skip link, a single `h1`, visible focus states and `scroll-padding-top` so anchors do not land under the sticky header.
 - 🐢 **No entrance animations** - the content is visible as soon as the page loads, and nothing moves, tilts or rotates on its own. With `prefers-reduced-motion` the short button and card transitions and the smooth scrolling to anchors are switched off as well.
 - 🔍 **SEO and sharing** - canonical URL, Open Graph and Twitter Card tags, 1200 × 630 sharing previews (`domov/og-domov.png` and `cs/domov/og-domov.png` … `it/domov/og-domov.png` for the home page, `og-image.png` and `og-image-cs.png` … `og-image-it.png` for the gallery, all light like the site), schema.org `ProfessionalService` structured data, `sitemap.xml`, `robots.txt`, an `llms.txt` site summary for AI assistants, an IndexNow key for instant change notifications to Bing and an inline SVG favicon.
-- 🌍 **Slovak, Czech, Hungarian, Polish, English, German and Italian on one domain** - the Czech version lives in `/cs/` (rate 25 CZK/€), the Hungarian one in `/hu/` (rate 400 HUF/€), the Polish one in `/pl/` (rate 4.35 PLN/€), the English one in `/en/` (written for Ireland, prices stay in euro), the German one in `/de/` (written for Germany and Austria, prices stay in euro) and the Italian one in `/it/` (written for Italy, prices stay in euro). Each includes all 56 demos, with prices converted and local facts in place of Slovak ones. The language switcher sits in the header, search engines get `hreflang` in the head and in `sitemap.xml`. The Slovak files stay the source of truth - the translations are generated from them, so the versions cannot drift apart.
+- 🌍 **Slovak, Czech, Hungarian, Polish, English, German and Italian on one domain** - the Czech version lives in `/cs/` (rate 25 CZK/€), the Hungarian one in `/hu/` (rate 400 HUF/€), the Polish one in `/pl/` (rate 4.35 PLN/€), the English one in `/en/` (written for Ireland, prices stay in euro), the German one in `/de/` (written for Germany and Austria, prices stay in euro) and the Italian one in `/it/` (written for Italy, prices stay in euro). Each includes all 59 demos, with prices converted and local facts in place of Slovak ones. The language switcher sits in the header, search engines get `hreflang` in the head and in `sitemap.xml`. The Slovak files stay the source of truth - the translations are generated from them, so the versions cannot drift apart.
 - 🚧 **Custom 404 page** - `404.html` in the same design, linking back to the home page and the gallery.
 - 🔒 **Privacy policy** - a dedicated `ochrana-osobnych-udajov.html` page.
 - 📅 **Automatic year in the footer** - `domov/domov.js` and `script.js` write the current year into `#rok`, so it never needs a manual update.
@@ -116,7 +116,7 @@ Apoliak-MAIN_WEB/
 ├── script.js                     # shared script for those pages (5 KB)
 ├── ukazky/                       # "ukazky" = demos
 │   ├── index.html                # demo gallery with filtering (55 KB)
-│   ├── restauracia/index.html    # 56 standalone demo sites,
+│   ├── restauracia/index.html    # 59 standalone demo sites,
 │   ├── kaviaren/index.html       # each one a self-contained file
 │   ├── cukraren/index.html
 │   ├── penzion/index.html
@@ -136,40 +136,40 @@ Apoliak-MAIN_WEB/
 │   ├── reality/index.html
 │   ├── uctovnictvo/index.html
 │   └── advokat/index.html
-├── cs/                           # Czech version of the whole site, all 56 demos
+├── cs/                           # Czech version of the whole site, all 59 demos
 │   ├── index.html                # home page in Czech
 │   ├── domov/                    # screenshots of the translated demos and the sharing preview
-│   ├── ukazky/                   # gallery and all 56 demos in Czech
+│   ├── ukazky/                   # gallery and all 59 demos in Czech
 │   ├── 404.html
 │   └── ochrana-osobnych-udajov.html
-├── hu/                           # Hungarian version of the whole site, all 56 demos
+├── hu/                           # Hungarian version of the whole site, all 59 demos
 │   ├── index.html                # home page in Hungarian
 │   ├── domov/                    # screenshots of the translated demos and the sharing preview
-│   ├── ukazky/                   # gallery and all 56 demos in Hungarian
+│   ├── ukazky/                   # gallery and all 59 demos in Hungarian
 │   ├── 404.html
 │   └── ochrana-osobnych-udajov.html
-├── pl/                           # Polish version of the whole site, all 56 demos
+├── pl/                           # Polish version of the whole site, all 59 demos
 │   ├── index.html                # home page in Polish
 │   ├── domov/                    # screenshots of the translated demos and the sharing preview
-│   ├── ukazky/                   # gallery and all 56 demos in Polish
+│   ├── ukazky/                   # gallery and all 59 demos in Polish
 │   ├── 404.html
 │   └── ochrana-osobnych-udajov.html
-├── en/                           # English version of the whole site, all 56 demos (for Ireland)
+├── en/                           # English version of the whole site, all 59 demos (for Ireland)
 │   ├── index.html                # home page in English
 │   ├── domov/                    # screenshots of the translated demos and the sharing preview
-│   ├── ukazky/                   # gallery and all 56 demos in English
+│   ├── ukazky/                   # gallery and all 59 demos in English
 │   ├── 404.html
 │   └── ochrana-osobnych-udajov.html
-├── de/                           # German version of the whole site, all 56 demos (Germany and Austria)
+├── de/                           # German version of the whole site, all 59 demos (Germany and Austria)
 │   ├── index.html                # home page in German
 │   ├── domov/                    # screenshots of the translated demos and the sharing preview
-│   ├── ukazky/                   # gallery and all 56 demos in German
+│   ├── ukazky/                   # gallery and all 59 demos in German
 │   ├── 404.html
 │   └── ochrana-osobnych-udajov.html
-├── it/                           # Italian version of the whole site, all 56 demos (Italy)
+├── it/                           # Italian version of the whole site, all 59 demos (Italy)
 │   ├── index.html                # home page in Italian
 │   ├── domov/                    # screenshots of the translated demos and the sharing preview
-│   ├── ukazky/                   # gallery and all 56 demos in Italian
+│   ├── ukazky/                   # gallery and all 59 demos in Italian
 │   ├── 404.html
 │   └── ochrana-osobnych-udajov.html
 ├── 404.html                      # custom page for unknown addresses
@@ -249,7 +249,7 @@ Content lives directly in the HTML:
 | -           | Footer         | Both addresses, GitHub, privacy policy, automatic year          |
 | -           | Mobile bar     | Call, WhatsApp and Send an enquiry below 960 px wide            |
 
-Navigation across the home page is same-page via hash links; the screenshots, the industry links and the "Všetkých 56 ukážok" button lead to the gallery. The gallery, the demos, the 404 and the privacy page are separate addresses. The language versions have the same home page in translation, with the calculator and screenshots of the translated demos.
+Navigation across the home page is same-page via hash links; the screenshots, the industry links and the "Všetkých 59 ukážok" button lead to the gallery. The gallery, the demos, the 404 and the privacy page are separate addresses. The language versions have the same home page in translation, with the calculator and screenshots of the translated demos.
 
 ### Pricing shown on the site
 
@@ -272,10 +272,11 @@ Navigation across the home page is same-page via hash links; the screenshots, th
 
 ## 🏪 Demo websites
 
-56 complete sites for fictional businesses - **not real clients and not references**. Each demo is a single self-contained HTML file with its own colours and layout, a sticky strip linking back to `apoliak.online`, and one working interactive feature.
+59 complete sites for fictional businesses - **not real clients and not references**. Each demo is a single self-contained HTML file with its own colours and layout, a sticky strip linking back to `apoliak.online`, and one working interactive feature.
 
 | Folder         | Business                                 | Category             | Interactive feature                            |
 | -------------- | ---------------------------------------- | -------------------- | ---------------------------------------------- |
+| `catering` | Catering Podnos (event catering) | Food and lodging | Event menu by number of guests, with quantities and price |
 | `cukraren`     | Pekáreň a cukráreň Kôrka (bakery)        | Food and lodging     | Cake builder with price and pickup date        |
 | `kaviaren`     | Lipová (café and pizzeria)               | Food and lodging     | Pizza builder with live price                  |
 | `penzion`      | Penzión Hrebeň (guest house)             | Food and lodging     | Booking with night and price calculation       |
@@ -304,6 +305,7 @@ Navigation across the home page is same-page via hash links; the screenshots, th
 | `zamocnictvo`  | Kovanie Šesťhran (metalwork)             | Trades and building  | Gate configurator with drawn preview           |
 | `ambulancia`   | Zubná ambulancia Vrbová (dental)         | Health               | Treatment booking                              |
 | `optika`       | Optika Meridián (optician)               | Health               | Eye test booking                               |
+| `psycholog` | Poradňa Prístav (counselling practice) | Health | Therapist match by topic and the next free appointment |
 | `veterina`     | Veterinárna klinika Alveron (vet)        | Health               | Booking by animal species                      |
 | `autobazar` | Autobazár Míľa (used car dealer) | Retail | Trade-in price estimate and cars for sale |
 | `farma`        | Dvor Rozsocha (farm shop)                | Retail               | Produce box builder and seasonal calendar      |
@@ -313,6 +315,7 @@ Navigation across the home page is same-page via hash links; the screenshots, th
 | `velkoobchod`  | Paleta Vzor (wholesaler)                 | Retail               | B2B price list with quantity tiers             |
 | `advokat`      | Advokátska kancelária Meritum (law firm) | Firms and offices    | Enquiry with fee estimate                      |
 | `architekt` | Ateliér Pôdorys (architecture studio) | Firms and offices | Clickable floor plan with a budget for each room |
+| `personalka` | Agentúra Smena (staffing agency) | Firms and offices | Job offers with filters and a quick reply button |
 | `poistovaci`   | Štít maklér (insurance broker)           | Firms and offices    | Three-way insurance quote comparison           |
 | `poradca`      | Kompas financie (financial adviser)      | Firms and offices    | Compound interest savings calculator           |
 | `projektant`   | Rysá projekcia (design and surveying)    | Firms and offices    | Building permit document guide                 |
@@ -361,7 +364,7 @@ After a domain change, update `CNAME`, the canonical URL, the Open Graph address
 - **The demo sites are designs for fictional businesses** - names, addresses, opening hours and prices are illustrative. They collect no data, their forms, bookings and carts submit nowhere, and their state is lost on reload.
 - **The demos carry no photographs at all** - typography, colour and geometry do all the work. On a real commission the client supplies photos, which then replace those areas.
 - **Content is duplicated across the HTML** - prices, contact details and copy are hardcoded in several places (markup, meta tags, JSON-LD). Changing them means walking through every occurrence by hand.
-- **Each demo carries its own copy of the styles and scripts** inside its file. That is intentional for portability, but a shared change has to be made 56 times.
+- **Each demo carries its own copy of the styles and scripts** inside its file. That is intentional for portability, but a shared change has to be made 59 times.
 - **No automated checks** - the repo contains no tests, linters, formatter config or GitHub Actions workflow. Quality rests on manual review.
 - **There are no third-party fallbacks offline**, nor are any needed - the site uses no external resources at all.
 
