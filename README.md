@@ -265,7 +265,7 @@ Obsahové veci sa menia priamo v HTML:
 
 | Kotva       | Sekcia          | Obsah                                                              |
 | ----------- | --------------- | ------------------------------------------------------------------ |
-| -           | Úvod            | Nadpis, dve tlačidlá, tri fakty (od 250 €, prvý návrh do 3 dní, odpoveď do 24 hodín), vpravo snímka reštaurácie a mobil salónu |
+| -           | Úvod            | Nadpis, dve tlačidlá, tri fakty (od 390 €, prvý návrh do 3 dní, odpoveď do 24 hodín), vpravo snímka reštaurácie a mobil salónu |
 | `#ukazky`   | Ukážky          | Deväť snímok ukážkových webov a odkazy na odvetvia v galérii       |
 | `#sluzby`   | Služby          | Nový web, nový vzhľad starého webu, rezervácie, objednávky a e-shop |
 | `#cennik`   | Cenník          | Štyri balíčky (Starter, Standard, Pro, E-shop) s bežnou cenou na trhu, doplnky a „Vaša zostava“ so súčtom a odoslaním e-mailom, cez WhatsApp alebo SMS |
@@ -282,10 +282,10 @@ Navigácia po hlavnej stránke je same-page cez hash odkazy; do galérie vedú s
 
 | Balík        | Cena       |
 | ------------ | ---------- |
-| **Starter**  | od 250 €   |
-| **Standard** | od 490 €   |
-| **Pro**      | od 890 €   |
-| **E-shop**   | od 1 190 € |
+| **Starter**  | od 390 €   |
+| **Standard** | od 650 €   |
+| **Pro**      | od 1 190 € |
+| **E-shop**   | od 1 490 € |
 
 | Doplnok                  | Cena                                |
 | ------------------------ | ----------------------------------- |

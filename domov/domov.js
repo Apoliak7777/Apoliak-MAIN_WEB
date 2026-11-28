@@ -82,7 +82,7 @@
   // Akcia do dňa data-akcia-do (vrátane, miestny čas). Percento zľavy má každý balík vo vlastnom
   // data-akcia-percent (čím väčší web, tým väčšia zľava) a platí na celú jednorazovú sumu vrátane doplnkov.
   // Zľava sa zaokrúhľuje nahor na 5 € v prospech zákazníka, takže je vždy aspoň sľúbené percento
-  // (250 → 225, 490 → 415, 890 → 710, 1 190 → 950). Po skončení akcie web sám skryje pás a preškrtnuté ceny
+  // (390 → 350, 650 → 550, 1 190 → 950, 1 490 → 1 190; bežné ceny = cenník od 1. 1. 2027). Po skončení akcie web sám skryje pás a preškrtnuté ceny
   // a v kartách ukáže bežné ceny, aj keby statické HTML ešte nebolo upravené.
   var akciaKoniec = d.akciaDo ? new Date(d.akciaDo + "T23:59:59") : null;
   var akcia = akciaKoniec !== null && new Date() <= akciaKoniec;
