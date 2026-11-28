@@ -79,15 +79,20 @@
     return Math.min(n, MAX_PODSTRANOK);
   }
 
-  // Akcia: zľava v % z data-akcia-percent do dňa data-akcia-do (vrátane). Zľava sa zaokrúhľuje nahor na 5 €
-  // v prospech zákazníka, takže je vždy aspoň sľúbených 10 % (490 → 440, 890 → 800). Po skončení akcie web
-  // sám skryje pás a preškrtnuté ceny a v kartách ukáže bežné ceny, aj keby statické HTML ešte nebolo upravené.
-  var akciaPercent = Number(d.akciaPercent) || 0;
+  // Akcia do dňa data-akcia-do (vrátane, miestny čas). Percento zľavy má každý balík vo vlastnom
+  // data-akcia-percent (čím väčší web, tým väčšia zľava) a platí na celú jednorazovú sumu vrátane doplnkov.
+  // Zľava sa zaokrúhľuje nahor na 5 € v prospech zákazníka, takže je vždy aspoň sľúbené percento
+  // (250 → 225, 490 → 415, 890 → 710, 1 190 → 950). Po skončení akcie web sám skryje pás a preškrtnuté ceny
+  // a v kartách ukáže bežné ceny, aj keby statické HTML ešte nebolo upravené.
   var akciaKoniec = d.akciaDo ? new Date(d.akciaDo + "T23:59:59") : null;
-  var akcia = akciaPercent > 0 && akciaKoniec !== null && new Date() <= akciaKoniec;
+  var akcia = akciaKoniec !== null && new Date() <= akciaKoniec;
 
-  function zlavaZ(suma) {
-    return akcia ? Math.ceil(suma * akciaPercent / 100 / 5) * 5 : 0;
+  function percentAkcie(balik) {
+    return akcia ? Number(balik.dataset.akciaPercent) || 0 : 0;
+  }
+
+  function zlavaZ(suma, percent) {
+    return percent > 0 ? Math.ceil(suma * percent / 500) * 5 : 0;
   }
 
   if (!akcia) {
@@ -136,10 +141,11 @@
       polozky.push([d.tAi, dosad(d.tSuma, { s: eur(cenaAi) })]);
     }
     // zľava ide len z jednorazových položiek, mesačná údržba v súčte nie je
-    var zlava = zlavaZ(sucet);
+    var percent = percentAkcie(balik);
+    var zlava = zlavaZ(sucet, percent);
     if (zlava > 0) {
       sucet -= zlava;
-      polozky.push([d.tZlava, dosad(d.tZlavaSuma, { s: eur(zlava) }), "zostava-zlava"]);
+      polozky.push([dosad(d.tZlava, { p: percent }), dosad(d.tZlavaSuma, { s: eur(zlava) }), "zostava-zlava"]);
     }
     if (udrzba.checked) polozky.push([d.tUdrzba, d.tUdrzbaCena]);
 
