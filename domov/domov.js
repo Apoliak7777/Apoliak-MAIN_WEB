@@ -79,6 +79,34 @@
     return Math.min(n, MAX_PODSTRANOK);
   }
 
+  // Akcia: zľava v % z data-akcia-percent do dňa data-akcia-do (vrátane). Zľava sa zaokrúhľuje nahor na 5 €
+  // v prospech zákazníka, takže je vždy aspoň sľúbených 10 % (490 → 440, 890 → 800). Po skončení akcie web
+  // sám skryje pás a preškrtnuté ceny a v kartách ukáže bežné ceny, aj keby statické HTML ešte nebolo upravené.
+  var akciaPercent = Number(d.akciaPercent) || 0;
+  var akciaKoniec = d.akciaDo ? new Date(d.akciaDo + "T23:59:59") : null;
+  var akcia = akciaPercent > 0 && akciaKoniec !== null && new Date() <= akciaKoniec;
+
+  function zlavaZ(suma) {
+    return akcia ? Math.ceil(suma * akciaPercent / 100 / 5) * 5 : 0;
+  }
+
+  if (!akcia) {
+    // bežnú cenu (už preloženú) vezme z preškrtnutej ceny v karte a dá ju do veľkej ceny namiesto akciovej;
+    // mení len textový uzol s číslom, takže „od“ / „-tól“ / „from“ ostane na svojom mieste v každom jazyku
+    Array.prototype.forEach.call(kalk.querySelectorAll(".balik"), function (b) {
+      var cena = b.querySelector(".balik-cena");
+      var predtym = b.querySelector(".balik-akcia del");
+      if (!cena || !predtym) return;
+      var bezna = predtym.textContent.trim();
+      Array.prototype.forEach.call(cena.childNodes, function (uzol) {
+        if (uzol.nodeType === 3 && /\d/.test(uzol.nodeValue)) uzol.nodeValue = uzol.nodeValue.replace(/\S(.*\S)?/, bezna);
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-akcia]"), function (el) {
+      el.parentNode.removeChild(el);
+    });
+  }
+
   function prepocitaj() {
     var balik = kalk.querySelector(".balik-volba:checked") || document.getElementById("b-standard");
     var nazov = balik.dataset.nazov;
@@ -107,6 +135,12 @@
       sucet += cenaAi;
       polozky.push([d.tAi, dosad(d.tSuma, { s: eur(cenaAi) })]);
     }
+    // zľava ide len z jednorazových položiek, mesačná údržba v súčte nie je
+    var zlava = zlavaZ(sucet);
+    if (zlava > 0) {
+      sucet -= zlava;
+      polozky.push([d.tZlava, dosad(d.tZlavaSuma, { s: eur(zlava) }), "zostava-zlava"]);
+    }
     if (udrzba.checked) polozky.push([d.tUdrzba, d.tUdrzbaCena]);
 
     riadky.textContent = "";
@@ -114,6 +148,7 @@
       var r = document.createElement("div");
       var dt = document.createElement("dt");
       var dd = document.createElement("dd");
+      if (p[2]) r.className = p[2];
       dt.textContent = p[0];
       dd.textContent = p[1];
       r.appendChild(dt);
