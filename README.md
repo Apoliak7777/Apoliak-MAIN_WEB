@@ -289,10 +289,10 @@ Navigácia po hlavnej stránke je same-page cez hash odkazy; do galérie vedú s
 
 | Doplnok                  | Cena                                |
 | ------------------------ | ----------------------------------- |
-| Ďalšia podstránka        | 35 €                                |
-| Texty                    | 19 € / stránka (v balíčku Pro v cene) |
-| Údržba a drobné úpravy   | od 9 € / mesiac, voliteľná          |
-| Rýchla oprava do 48 h    | 35 €                                |
+| Ďalšia podstránka        | 60 €                                |
+| Texty                    | 25 € / stránka (v balíčku Pro v cene) |
+| Údržba a drobné úpravy   | od 29 € / mesiac, voliteľná         |
+| Rýchla oprava do 48 h    | 40 €                                |
 
 ---
 

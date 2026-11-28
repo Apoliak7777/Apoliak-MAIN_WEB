@@ -238,7 +238,7 @@ Content lives directly in the HTML:
 
 | Anchor      | Section        | Content                                                        |
 | ----------- | -------------- | -------------------------------------------------------------- |
-| -           | Intro          | Headline, two buttons, three facts (from €250, first draft in 3 days, reply within 24 hours), a restaurant screenshot and the salon on a phone on the right |
+| -           | Intro          | Headline, two buttons, three facts (from €390, first draft in 3 days, reply within 24 hours), a restaurant screenshot and the salon on a phone on the right |
 | `#ukazky`   | Demos          | Nine screenshots of demo sites and links to industries in the gallery |
 | `#sluzby`   | Services       | A new site, a new look for an old site, bookings, orders and e-shops |
 | `#cennik`   | Pricing        | Four packages (Starter, Standard, Pro, E-shop) with the usual market price, add-ons and "Your set-up" with the total, sent by e-mail, WhatsApp or SMS |
@@ -255,17 +255,17 @@ Navigation across the home page is same-page via hash links; the screenshots, th
 
 | Package      | Price     |
 | ------------ | --------- |
-| **Starter**  | from €250   |
-| **Standard** | from €490   |
-| **Pro**      | from €890   |
-| **E-shop**   | from €1,190 |
+| **Starter**  | from €390   |
+| **Standard** | from €650   |
+| **Pro**      | from €1,190 |
+| **E-shop**   | from €1,490 |
 
 | Add-on                      | Price                                   |
 | --------------------------- | --------------------------------------- |
-| Extra subpage               | €35                                     |
-| Copywriting                 | €19 / page (included in the Pro package) |
-| Maintenance and small edits | from €9 / month, optional               |
-| Rush fix within 48 h        | €35                                     |
+| Extra subpage               | €60                                     |
+| Copywriting                 | €25 / page (included in the Pro package) |
+| Maintenance and small edits | from €29 / month, optional              |
+| Rush fix within 48 h        | €40                                     |
 
 ---
 
