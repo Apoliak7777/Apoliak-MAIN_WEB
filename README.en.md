@@ -264,7 +264,7 @@ Navigation across the home page is same-page via hash links; the screenshots, th
 | --------------------------- | --------------------------------------- |
 | Extra subpage               | €60                                     |
 | Copywriting                 | €25 / page (included in the Pro package) |
-| Maintenance and small edits | from €29 / month, optional              |
+| Maintenance and small edits | €5 / month, small edit €5, optional     |
 | Rush fix within 48 h        | €40                                     |
 
 ---

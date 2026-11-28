@@ -147,7 +147,7 @@
       sucet -= zlava;
       polozky.push([dosad(d.tZlava, { p: percent }), dosad(d.tZlavaSuma, { s: eur(zlava) }), "zostava-zlava"]);
     }
-    if (udrzba.checked) polozky.push([d.tUdrzba, d.tUdrzbaCena]);
+    if (udrzba.checked) polozky.push([d.tUdrzba, d.tUdrzbaCena, "zostava-udrzba"]);
 
     riadky.textContent = "";
     polozky.forEach(function (p) {
@@ -156,7 +156,17 @@
       var dd = document.createElement("dd");
       if (p[2]) r.className = p[2];
       dt.textContent = p[0];
-      dd.textContent = p[1];
+      if (p[2] === "zostava-udrzba" && p[1].indexOf(" + ") > 0) {
+        // údržba „5 € / mesiac + 5 € / úprava“: na úzkom mobile sa zalomí len medzi dvoma cenami, nie uprostred ceny
+        p[1].split(" + ").forEach(function (cast, i) {
+          var s = document.createElement("span");
+          s.textContent = (i ? "+ " : "") + cast;
+          if (i) dd.appendChild(document.createTextNode(" "));
+          dd.appendChild(s);
+        });
+      } else {
+        dd.textContent = p[1];
+      }
       r.appendChild(dt);
       r.appendChild(dd);
       riadky.appendChild(r);
