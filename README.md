@@ -63,7 +63,7 @@ Stránka nerobí ani jeden externý network request: žiadne CDN, žiadne cudzie
 - ✉️ **Priamy kontakt namiesto formulára** - stránka nemá formulár. Ten by cez `mailto:` slúboval odoslanie, ktoré vie splniť len u návštevníka s nastaveným e-mailovým programom; kto má poštu vo webovom prehliadači, tomu by kliknutie neurobilo nič. Namiesto neho stojí adresa veľkým písmom, tlačidlá na e-mail, telefón, WhatsApp a SMS a zoznam toho, čo do správy napísať. WhatsApp je obyčajný odkaz na `wa.me` s predvyplnenou vetou v jazyku stránky (na mobile ikona v spodnej lište), e-mailové šablóny sa pýtajú aj na to, odkiaľ o mne záujemca vie.
 - ♿ **Prístupnosť podľa WCAG AA** - kontrastné pomery sú overené a zapísané pri tokenoch, stránka má skip-link, jeden `h1`, viditeľné focus stavy a `scroll-padding-top`, aby kotvy nekončili pod sticky hlavičkou.
 - 🐢 **Bez nabiehacích animácií** - obsah je viditeľný hneď po načítaní, nič sa samo nehýbe, nenakláňa ani nestrieda. Pri `prefers-reduced-motion` sa vypnú aj krátke prechody tlačidiel a kariet a plynulé posúvanie ku kotvám.
-- 🔍 **SEO a zdieľanie** - canonical URL, Open Graph aj Twitter Card, náhľady pri zdieľaní v rozmere 1200 × 630 (`domov/og-domov.png` a `cs/domov/og-domov.png` … `it/domov/og-domov.png` pre hlavnú stránku, `og-image.png` a `og-image-cs.png` … `og-image-it.png` pre galériu, všetky svetlé ako web), štruktúrované dáta schema.org `ProfessionalService`, `sitemap.xml`, `robots.txt` a inline SVG favicon.
+- 🔍 **SEO a zdieľanie** - canonical URL, Open Graph aj Twitter Card, náhľady pri zdieľaní v rozmere 1200 × 630 (`domov/og-domov.png` a `cs/domov/og-domov.png` … `it/domov/og-domov.png` pre hlavnú stránku, `og-image.png` a `og-image-cs.png` … `og-image-it.png` pre galériu, všetky svetlé ako web), štruktúrované dáta schema.org `ProfessionalService`, `sitemap.xml`, `robots.txt`, súhrn webu pre AI asistentov `llms.txt`, kľúč IndexNow na rýchle nahlásenie zmien Bingu a inline SVG favicon.
 - 🌍 **Slovenčina, čeština, maďarčina, poľština, angličtina, nemčina a taliančina na jednej doméne** - česká verzia je v `/cs/` (kurz 25 Kč/€), maďarská v `/hu/` (kurz 400 Ft/€), poľská v `/pl/` (kurz 4,35 zł/€), anglická v `/en/` (pre Írsko, ceny ostávajú v eurách), nemecká v `/de/` (pre Nemecko a Rakúsko, ceny ostávajú v eurách), talianska v `/it/` (pre Taliansko, ceny ostávajú v eurách), všetky vrátane 44 ukážok, s prepočítanými cenami a miestnymi reáliami. Prepínač jazyka je v hlavičke, vyhľadávače dostávajú `hreflang` v hlavičke aj v `sitemap.xml`. Slovenské súbory ostávajú zdrojom pravdy - preklady sa z nich generujú, takže sa verzie nemôžu rozísť.
 - 🚧 **Vlastná 404 stránka** - `404.html` v rovnakom dizajne s odkazmi späť na hlavnú stránku a do galérie.
 - 🔒 **Zásady ochrany osobných údajov** - samostatná stránka `ochrana-osobnych-udajov.html`.
@@ -207,6 +207,8 @@ Apoliak-MAIN_WEB/
 ├── og-image-it.png               # to isté pre taliansku verziu
 ├── sitemap.xml                   # mapa stránok (všetkých sedem jazykových verzií + hreflang)
 ├── robots.txt                    # pravidlá pre roboty
+├── llms.txt                      # súhrn webu a cenníka pre AI asistentov
+├── 8b341cded4c8f0f2ca98befb8dee9b8f.txt  # kľúč IndexNow (rýchle nahlásenie zmien Bingu)
 ├── CNAME                         # vlastná doména pre GitHub Pages
 ├── .nojekyll                     # vypnutie Jekyll spracovania na Pages
 ├── LICENSE                       # plný text GNU GPL v3

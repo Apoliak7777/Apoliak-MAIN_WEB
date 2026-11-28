@@ -38,8 +38,10 @@
   var d = kalk.dataset;
   var cenaPodstranka = Number(d.cenaPodstranka);
   var cenaTexty = Number(d.cenaTexty);
+  var cenaAi = Number(d.cenaAi);
   var podstranky = document.getElementById("d-podstranky");
   var texty = document.getElementById("d-texty");
+  var ai = document.getElementById("d-ai");
   var udrzba = document.getElementById("d-udrzba");
   var riadky = document.getElementById("z-riadky");
   var spolu = document.getElementById("z-spolu");
@@ -100,6 +102,10 @@
           dosad(d.tSuma, { s: eur(stranok * cenaTexty) })
         ]);
       }
+    }
+    if (ai && ai.checked) {
+      sucet += cenaAi;
+      polozky.push([d.tAi, dosad(d.tSuma, { s: eur(cenaAi) })]);
     }
     if (udrzba.checked) polozky.push([d.tUdrzba, d.tUdrzbaCena]);
 
