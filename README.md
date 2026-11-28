@@ -8,14 +8,14 @@
 
 # 🅰️ Apoliak - MAIN WEB
 
-**Statický web freelance tvorby webov a e-shopov pre malé podniky, aj s galériou 59 preklikateľných ukážkových webov. Čisté HTML, CSS a vanilla JavaScript.**
+**Statický web freelance tvorby webov a e-shopov pre malé podniky, aj s galériou 63 preklikateľných ukážkových webov. Čisté HTML, CSS a vanilla JavaScript.**
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
 ![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-222222?style=flat-square&logo=githubpages&logoColor=white)
 ![Bez závislostí](https://img.shields.io/badge/závislosti-0-22c55e?style=flat-square)
-![Ukážky](https://img.shields.io/badge/uk%C3%A1%C5%BEkov%C3%A9%20weby-59-ffd23f?style=flat-square)
+![Ukážky](https://img.shields.io/badge/uk%C3%A1%C5%BEkov%C3%A9%20weby-63-ffd23f?style=flat-square)
 ![License](https://img.shields.io/badge/license-GPL--3.0-blue?style=flat-square)
 
 [Živý web](https://apoliak.online) - [Galéria ukážok](https://apoliak.online/ukazky/) - [Rýchly štart](#-rýchly-štart) - [Štruktúra](#-štruktúra-projektu)
@@ -43,7 +43,7 @@
 
 Apoliak MAIN WEB je ručne písaný statický web, ktorý prezentuje tvorbu webstránok na mieru pre malé podniky - reštaurácie, kaviarne, salóny, autoservisy, ambulancie a podobné prevádzky. Obsahuje ukážky, služby, cenník s kalkulačkou, postup spolupráce, krátke „O mne“, časté otázky a kontakt. Slovenčina je na koreni webu, česká, maďarská, poľská, anglická, nemecká a talianska verzia ležia v `/cs/` až `/it/`.
 
-Podstatnou časťou webu je galéria **59 ukážkových webov**. Každý je samostatná stránka vymysleného podniku s vlastnou farebnosťou, rozložením a funkčným interaktívnym prvkom, takže návštevník si vie priamo preklikať, ako môže vyzerať jeho vlastný web.
+Podstatnou časťou webu je galéria **63 ukážkových webov**. Každý je samostatná stránka vymysleného podniku s vlastnou farebnosťou, rozložením a funkčným interaktívnym prvkom, takže návštevník si vie priamo preklikať, ako môže vyzerať jeho vlastný web.
 
 Projekt zámerne nepoužíva žiadny framework, bundler ani build krok. Sú to obyčajné súbory, ktoré sa dajú otvoriť priamo v prehliadači a nasadiť skopírovaním na akýkoľvek statický hosting. Beží na GitHub Pages pod vlastnou doménou definovanou v súbore `CNAME`.
 
@@ -53,7 +53,7 @@ Stránka nerobí ani jeden externý network request: žiadne CDN, žiadne cudzie
 
 ## ✨ Funkcie
 
-- 🏪 **59 ukážkových webov** - kompletné weby vymyslených podnikov, každý ako jeden sebestačný HTML súbor s vlastnou paletou, typografiou a funkčnou interakciou (pozri [Ukážkové weby](#-ukážkové-weby)).
+- 🏪 **63 ukážkových webov** - kompletné weby vymyslených podnikov, každý ako jeden sebestačný HTML súbor s vlastnou paletou, typografiou a funkčnou interakciou (pozri [Ukážkové weby](#-ukážkové-weby)).
 - 🔎 **Galéria s filtrovaním** - `ukazky/index.html` triedi ukážky podľa kategórie; filtre prepínajú `hidden` na kartách, držia `aria-pressed` v synchrone a hlásia počet zobrazených ukážok do živého textu.
 - 🖼️ **Živé náhľady v galérii** - v ráme každej karty beží samotná ukážka v `<iframe>` široká 1280 px (v úzkom ráme 1000 px), zmenšená cez `transform: scale()`; mierku dopočíta `script.js` z reálnej šírky rámu. Náhľad tak nemôže zostarnúť voči ukážke a každá jazyková verzia galérie ukazuje svoje preložené ukážky. Rámy sú `loading="lazy"`, `pointer-events: none` a mimo poradia tabulátora.
 - 📸 **Hlavná stránka so snímkami ukážok** - úvod ukazuje snímku reštaurácie a mobil salónu, sekcia `#ukazky` deväť ďalších snímok (WebP 800 a 1280 px, na mobile sa posúvajú do strany) a odkazy na odvetvia, ktoré v galérii predvolia filter (`ukazky/#remeslo`). Snímky aj náhľady pri zdieľaní prerobí `node _PRACA/nahlady_domov.js` (jazykovú verziu `--jazyk cs` a pod., snímky preložených ukážok idú do `cs/domov/obrazky/`).
@@ -64,7 +64,7 @@ Stránka nerobí ani jeden externý network request: žiadne CDN, žiadne cudzie
 - ♿ **Prístupnosť podľa WCAG AA** - kontrastné pomery sú overené a zapísané pri tokenoch, stránka má skip-link, jeden `h1`, viditeľné focus stavy a `scroll-padding-top`, aby kotvy nekončili pod sticky hlavičkou.
 - 🐢 **Bez nabiehacích animácií** - obsah je viditeľný hneď po načítaní, nič sa samo nehýbe, nenakláňa ani nestrieda. Pri `prefers-reduced-motion` sa vypnú aj krátke prechody tlačidiel a kariet a plynulé posúvanie ku kotvám.
 - 🔍 **SEO a zdieľanie** - canonical URL, Open Graph aj Twitter Card, náhľady pri zdieľaní v rozmere 1200 × 630 (`domov/og-domov.png` a `cs/domov/og-domov.png` … `it/domov/og-domov.png` pre hlavnú stránku, `og-image.png` a `og-image-cs.png` … `og-image-it.png` pre galériu, všetky svetlé ako web), štruktúrované dáta schema.org `ProfessionalService`, `sitemap.xml`, `robots.txt`, súhrn webu pre AI asistentov `llms.txt`, kľúč IndexNow na rýchle nahlásenie zmien Bingu a inline SVG favicon.
-- 🌍 **Slovenčina, čeština, maďarčina, poľština, angličtina, nemčina a taliančina na jednej doméne** - česká verzia je v `/cs/` (kurz 25 Kč/€), maďarská v `/hu/` (kurz 400 Ft/€), poľská v `/pl/` (kurz 4,35 zł/€), anglická v `/en/` (pre Írsko, ceny ostávajú v eurách), nemecká v `/de/` (pre Nemecko a Rakúsko, ceny ostávajú v eurách), talianska v `/it/` (pre Taliansko, ceny ostávajú v eurách), všetky vrátane 59 ukážok, s prepočítanými cenami a miestnymi reáliami. Prepínač jazyka je v hlavičke, vyhľadávače dostávajú `hreflang` v hlavičke aj v `sitemap.xml`. Slovenské súbory ostávajú zdrojom pravdy - preklady sa z nich generujú, takže sa verzie nemôžu rozísť.
+- 🌍 **Slovenčina, čeština, maďarčina, poľština, angličtina, nemčina a taliančina na jednej doméne** - česká verzia je v `/cs/` (kurz 25 Kč/€), maďarská v `/hu/` (kurz 400 Ft/€), poľská v `/pl/` (kurz 4,35 zł/€), anglická v `/en/` (pre Írsko, ceny ostávajú v eurách), nemecká v `/de/` (pre Nemecko a Rakúsko, ceny ostávajú v eurách), talianska v `/it/` (pre Taliansko, ceny ostávajú v eurách), všetky vrátane 63 ukážok, s prepočítanými cenami a miestnymi reáliami. Prepínač jazyka je v hlavičke, vyhľadávače dostávajú `hreflang` v hlavičke aj v `sitemap.xml`. Slovenské súbory ostávajú zdrojom pravdy - preklady sa z nich generujú, takže sa verzie nemôžu rozísť.
 - 🚧 **Vlastná 404 stránka** - `404.html` v rovnakom dizajne s odkazmi späť na hlavnú stránku a do galérie.
 - 🔒 **Zásady ochrany osobných údajov** - samostatná stránka `ochrana-osobnych-udajov.html`.
 - 📅 **Automatický rok v pätičke** - `domov/domov.js` a `script.js` zapíšu aktuálny rok do `#rok`, netreba ho ručne aktualizovať.
@@ -128,6 +128,7 @@ Apoliak-MAIN_WEB/
 │   ├── catering/index.html
 │   ├── cestovka/index.html
 │   ├── cukraren/index.html
+│   ├── developer/index.html
 │   ├── doprava/index.html
 │   ├── elektrikar/index.html
 │   ├── farma/index.html
@@ -146,6 +147,7 @@ Apoliak-MAIN_WEB/
 │   ├── laboratorium/index.html
 │   ├── obec/index.html
 │   ├── odpady/index.html
+│   ├── opatrovanie/index.html
 │   ├── optika/index.html
 │   ├── penzion/index.html
 │   ├── personalka/index.html
@@ -166,49 +168,51 @@ Apoliak-MAIN_WEB/
 │   ├── skolka/index.html
 │   ├── stavebna/index.html
 │   ├── strojarstvo/index.html
+│   ├── svadby/index.html
 │   ├── taxi/index.html
 │   ├── uctovnictvo/index.html
 │   ├── upratovanie/index.html
 │   ├── velkoobchod/index.html
 │   ├── veterina/index.html
+│   ├── vinarstvo/index.html
 │   ├── wellness/index.html
 │   ├── zabava/index.html
 │   ├── zahradnik/index.html
 │   └── zamocnictvo/index.html
-├── cs/                           # česká verzia celého webu vrátane 59 ukážok
+├── cs/                           # česká verzia celého webu vrátane 63 ukážok
 │   ├── index.html                # hlavná stránka po česky
 │   ├── domov/                    # snímky preložených ukážok a náhľad pri zdieľaní
-│   ├── ukazky/                   # galéria a všetkých 59 ukážok po česky
+│   ├── ukazky/                   # galéria a všetkých 63 ukážok po česky
 │   ├── 404.html
 │   └── ochrana-osobnych-udajov.html
-├── hu/                           # maďarská verzia celého webu vrátane 59 ukážok
+├── hu/                           # maďarská verzia celého webu vrátane 63 ukážok
 │   ├── index.html                # hlavná stránka po maďarsky
 │   ├── domov/                    # snímky preložených ukážok a náhľad pri zdieľaní
-│   ├── ukazky/                   # galéria a všetkých 59 ukážok po maďarsky
+│   ├── ukazky/                   # galéria a všetkých 63 ukážok po maďarsky
 │   ├── 404.html
 │   └── ochrana-osobnych-udajov.html
-├── pl/                           # poľská verzia celého webu vrátane 59 ukážok
+├── pl/                           # poľská verzia celého webu vrátane 63 ukážok
 │   ├── index.html                # hlavná stránka po poľsky
 │   ├── domov/                    # snímky preložených ukážok a náhľad pri zdieľaní
-│   ├── ukazky/                   # galéria a všetkých 59 ukážok po poľsky
+│   ├── ukazky/                   # galéria a všetkých 63 ukážok po poľsky
 │   ├── 404.html
 │   └── ochrana-osobnych-udajov.html
-├── en/                           # anglická verzia celého webu vrátane 59 ukážok (pre Írsko)
+├── en/                           # anglická verzia celého webu vrátane 63 ukážok (pre Írsko)
 │   ├── index.html                # hlavná stránka po anglicky
 │   ├── domov/                    # snímky preložených ukážok a náhľad pri zdieľaní
-│   ├── ukazky/                   # galéria a všetkých 59 ukážok po anglicky
+│   ├── ukazky/                   # galéria a všetkých 63 ukážok po anglicky
 │   ├── 404.html
 │   └── ochrana-osobnych-udajov.html
-├── de/                           # nemecká verzia celého webu vrátane 59 ukážok (pre Nemecko a Rakúsko)
+├── de/                           # nemecká verzia celého webu vrátane 63 ukážok (pre Nemecko a Rakúsko)
 │   ├── index.html                # hlavná stránka po nemecky
 │   ├── domov/                    # snímky preložených ukážok a náhľad pri zdieľaní
-│   ├── ukazky/                   # galéria a všetkých 59 ukážok po nemecky
+│   ├── ukazky/                   # galéria a všetkých 63 ukážok po nemecky
 │   ├── 404.html
 │   └── ochrana-osobnych-udajov.html
-├── it/                           # talianska verzia celého webu vrátane 59 ukážok (pre Taliansko)
+├── it/                           # talianska verzia celého webu vrátane 63 ukážok (pre Taliansko)
 │   ├── index.html                # hlavná stránka po taliansky
 │   ├── domov/                    # snímky preložených ukážok a náhľad pri zdieľaní
-│   ├── ukazky/                   # galéria a všetkých 59 ukážok po taliansky
+│   ├── ukazky/                   # galéria a všetkých 63 ukážok po taliansky
 │   ├── 404.html
 │   └── ochrana-osobnych-udajov.html
 ├── 404.html                      # vlastná stránka pre neexistujúce adresy
@@ -288,7 +292,7 @@ Obsahové veci sa menia priamo v HTML:
 | -           | Pätička         | Obe adresy, GitHub, ochrana osobných údajov, automatický rok        |
 | -           | Lišta na mobile | Zavolať, WhatsApp a Napísať dopyt pod 960 px šírky                  |
 
-Navigácia po hlavnej stránke je same-page cez hash odkazy; do galérie vedú snímky, odkazy na odvetvia a tlačidlo „Všetkých 59 ukážok“. Galéria, ukážky, 404 a stránka ochrany údajov sú samostatné adresy. Jazykové verzie majú tú istú hlavnú stránku v preklade, s kalkulačkou aj snímkami preložených ukážok.
+Navigácia po hlavnej stránke je same-page cez hash odkazy; do galérie vedú snímky, odkazy na odvetvia a tlačidlo „Všetkých 63 ukážok“. Galéria, ukážky, 404 a stránka ochrany údajov sú samostatné adresy. Jazykové verzie majú tú istú hlavnú stránku v preklade, s kalkulačkou aj snímkami preložených ukážok.
 
 ### Cenník na webe
 
@@ -311,7 +315,7 @@ Navigácia po hlavnej stránke je same-page cez hash odkazy; do galérie vedú s
 
 ## 🏪 Ukážkové weby
 
-59 kompletných webov vymyslených podnikov - **nejde o reálnych klientov ani referencie**. Každá ukážka je jeden sebestačný HTML súbor s vlastnou farebnosťou a rozložením, so sticky pásikom s odkazom späť na `apoliak.online` a s funkčným interaktívnym prvkom.
+63 kompletných webov vymyslených podnikov - **nejde o reálnych klientov ani referencie**. Každá ukážka je jeden sebestačný HTML súbor s vlastnou farebnosťou a rozložením, so sticky pásikom s odkazom späť na `apoliak.online` a s funkčným interaktívnym prvkom.
 
 | Priečinok      | Podnik                        | Kategória           | Interaktívny prvok |
 | -------------- | ----------------------------- | ------------------- | ------------------ |
@@ -320,6 +324,7 @@ Navigácia po hlavnej stránke je same-page cez hash odkazy; do galérie vedú s
 | `kaviaren` | Lipová | Gastro a ubytovanie | Konfigurátor pizze |
 | `penzion` | Penzión Hrebeň | Gastro a ubytovanie | Rezervácia s prepočtom počtu nocí a celkovej ceny vrátane… |
 | `restauracia` | Reštaurácia Dubová | Gastro a ubytovanie | Jedálny lístok sa prepína po kategóriách a rezerváciu… |
+| `vinarstvo` | Vinárstvo Pod Vŕškom | Gastro a ubytovanie | Víno k jedlu, degustácia na voľný termín a prepínač 7 jazykov |
 | `autoskola` | Autoškola Rondel | Služby | Prihláška s prepočtom ceny kurzu podľa skupiny vodičského… |
 | `barber` | Holičstvo Ostrie | Služby | Objednanie podľa vybranej služby a jej dĺžky |
 | `cestovka` | CK Batoh | Služby | Cena zájazdu pre celú rodinu so zálohou |
@@ -330,6 +335,7 @@ Navigácia po hlavnej stránke je same-page cez hash odkazy; do galérie vedú s
 | `pohrebnictvo` | Pohrebná služba Lúč | Služby | Prvé kroky po úmrtí a príprava rozlúčky s orientačnou cenou |
 | `pozicovna` | Požičovňa Páka | Služby | Kalendár voľných dní s cenou prenájmu a kauciou |
 | `salon` | Salón Brezová | Služby | Rezervácia termínu s okamžitým súhrnom vybraných úkonov |
+| `svadby` | Majer pod Gaštanmi | Služby | Kalendár voľných sobôt a cena svadby so zálohou |
 | `upratovanie` | Upratovanie Blysk | Služby | Cena upratovania za návštevu aj za mesiac |
 | `wellness` | Wellness Salvia | Služby | Rezervácia procedúry so súhrnom |
 | `zabava` | Kolkáreň Deviatka | Služby | Rezervácia dráhy |
@@ -343,10 +349,12 @@ Navigácia po hlavnej stránke je same-page cez hash odkazy; do galérie vedú s
 | `stavebna` | Stavebná firma KVADER | Remeslo a stavba | Kalkulačka ceny podľa plochy a rozsahu prác |
 | `zamocnictvo` | Kovanie Šesťhran | Remeslo a stavba | Konfigurátor brány s náhľadom |
 | `ambulancia` | Zubná ambulancia Vrbová | Zdravie | Objednanie ošetrenia s výberom výkonu a rozlíšením |
+| `opatrovanie` | Opatrovanie Dlaň | Zdravie | Týždenný rozpis návštev a mesačná cena opatrovania |
 | `optika` | Optika Meridián | Zdravie | Objednanie na meranie zraku s výberom typu vyšetrenia a… |
 | `psycholog` | Poradňa Prístav | Zdravie | Výber psychológa podľa témy a najbližší voľný termín |
 | `veterina` | Veterinárna klinika Alveron | Zdravie | Objednanie podľa druhu a veľkosti zvieraťa |
 | `autobazar` | Autobazár Míľa | Obchod a predaj | Odhad výkupnej ceny auta a ponuka áut |
+| `developer` | Javorový háj | Obchod a predaj | Klikací dom: voľné byty po podlažiach s cenou |
 | `farma` | Dvor Rozsocha | Obchod a predaj | Skladačka debničky so sezónnym kalendárom |
 | `kvetinarstvo` | Kvetinárstvo Steblo | Obchod a predaj | Plne funkčný nákupný košík |
 | `praziaren` | Pražiareň Žeravá | Obchod a predaj | E-shop s filtrom, variantmi, košíkom a pokladňou |
@@ -403,7 +411,7 @@ Po zmene domény treba upraviť `CNAME`, canonical URL, Open Graph adresy a `sit
 - **Ukážkové weby sú návrhy vymyslených podnikov** - názvy, adresy, otváracie hodiny aj ceny sú ilustračné. Nezbierajú žiadne údaje, ich formuláre, rezervácie ani košíky nikam nič neodosielajú a po obnovení stránky sa stav stráca.
 - **Ukážky nemajú ani jednu fotografiu** - všetko nesie typografia, farba a geometria. Pri reálnej zákazke fotografie dodáva klient a nahrádzajú tieto plochy.
 - **Obsah je duplikovaný v HTML** - ceny, kontakt aj texty sú zapísané natvrdo na viacerých miestach (markup, meta tagy, JSON-LD). Zmena znamená prejsť všetky výskyty ručne.
-- **Každá ukážka má vlastnú kópiu štýlov aj skriptov** vo svojom súbore. Je to zámer, aby bola prenositeľná, ale znamená to, že spoločná zmena sa musí urobiť 59-krát.
+- **Každá ukážka má vlastnú kópiu štýlov aj skriptov** vo svojom súbore. Je to zámer, aby bola prenositeľná, ale znamená to, že spoločná zmena sa musí urobiť 63-krát.
 - **Žiadne automatické kontroly** - v repe nie sú testy, lintery, formatter config ani GitHub Actions workflow. Kvalita stojí na manuálnej kontrole.
 - **Bez pripojenia nie sú fallbacky tretích strán**, ale ani nie sú potrebné - stránka nepoužíva žiadne externé zdroje.
 
