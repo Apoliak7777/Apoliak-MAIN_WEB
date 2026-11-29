@@ -35,11 +35,15 @@
   var MAIL = "kontakt@apoliak.online";
   var TEL = "421902464022";
   var MAX_PODSTRANOK = 30;
+  var MAX_JAZYKOV = 8;
   var d = kalk.dataset;
   var cenaPodstranka = Number(d.cenaPodstranka);
   var cenaTexty = Number(d.cenaTexty);
   var cenaAi = Number(d.cenaAi);
+  var cenaJazykPodstranka = Number(d.cenaJazykPodstranka) || 0;
   var podstranky = document.getElementById("d-podstranky");
+  var jazykyPole = document.getElementById("d-jazyky");
+  var jazykCena = document.getElementById("d-jazyk-cena");
   var texty = document.getElementById("d-texty");
   var ai = document.getElementById("d-ai");
   var udrzba = document.getElementById("d-udrzba");
@@ -73,11 +77,14 @@
     return druh === "one" ? t[0] : druh === "few" ? t[1] : t[2];
   }
 
-  function pocetPodstranok() {
-    var n = parseInt(podstranky.value, 10);
+  function pocet(pole, max) {
+    var n = parseInt(pole.value, 10);
     if (isNaN(n) || n < 0) return 0;
-    return Math.min(n, MAX_PODSTRANOK);
+    return Math.min(n, max);
   }
+
+  function pocetPodstranok() { return pocet(podstranky, MAX_PODSTRANOK); }
+  function pocetJazykov() { return jazykyPole ? pocet(jazykyPole, MAX_JAZYKOV) : 0; }
 
   // Akcia do dňa data-akcia-do (vrátane, miestny čas). Percento zľavy má každý balík vo vlastnom
   // data-akcia-percent (čím väčší web, tým väčšia zľava) a platí na celú jednorazovú sumu vrátane doplnkov.
@@ -144,6 +151,15 @@
         sucet += n * cenaPodstranka;
         polozky.push([dosad(d.tPodstranky, { p: n }), dosad(d.tSuma, { s: eur(n * cenaPodstranka) })]);
       }
+      // ďalší jazyk: cena podľa balíka (data-cena-jazyk = štvrtina ceny nahor na 5 €) a 15 € za každú ďalšiu podstránku;
+      // cenu za jazyk ukáže aj pri počítadle, aby bola vidno ešte pred pridaním jazyka
+      var zaJazyk = (Number(balik.dataset.cenaJazyk) || 0) + n * cenaJazykPodstranka;
+      if (jazykCena && zaJazyk > 0) jazykCena.textContent = dosad(d.tJazykCena, { c: eur(zaJazyk) });
+      var j = pocetJazykov();
+      if (j > 0 && zaJazyk > 0) {
+        sucet += j * zaJazyk;
+        polozky.push([dosad(d.tJazyky, { p: j, c: eur(zaJazyk) }), dosad(d.tSuma, { s: eur(j * zaJazyk) })]);
+      }
       if (texty.checked) {
         if (balik.dataset.textyVCene === "1") {
           polozky.push([d.tTextyPro, d.tVCene]);
@@ -173,7 +189,10 @@
       sprava = [uvod[0], "", uvod[1], "- " + dosad(pevna ? d.mBalicekPevna : d.mBalicek, { n: nazov, s: eur(zaklad) })];
       polozky.slice(1).forEach(function (p) { sprava.push("- " + p[0] + " (" + p[1] + ")"); });
       sprava.push(dosad(pevna ? d.mSpoluPevna : d.mSpolu, { s: eur(sucet) }), "");
-      d.mPolia.split("|").forEach(function (pole) { sprava.push(pole + " "); });
+      var polia = d.mPolia.split("|");
+      // pri ďalších jazykoch sa v správe hneď za činnosťou spýta, ktoré to majú byť
+      if (j > 0 && d.mJazyky) polia.splice(1, 0, d.mJazyky);
+      polia.forEach(function (pole) { sprava.push(pole + " "); });
       var zostava = polozky.map(function (p) { return p[0]; }).join(", ");
       sms = dosad(pevna ? d.mSmsPevna : d.mSms, { zostava: zostava, s: eur(sucet) });
     }
@@ -214,16 +233,20 @@
   }
 
   kalk.addEventListener("change", prepocitaj);
-  podstranky.addEventListener("input", prepocitaj);
-  podstranky.addEventListener("blur", function () {
-    podstranky.value = pocetPodstranok();
-    prepocitaj();
-  });
-  Array.prototype.forEach.call(kalk.querySelectorAll(".pocitadlo-btn"), function (btn) {
-    btn.addEventListener("click", function () {
-      var n = pocetPodstranok() + Number(btn.dataset.krok);
-      podstranky.value = Math.max(0, Math.min(MAX_PODSTRANOK, n));
+  // počítadlá (podstránky, jazyky): tlačidlá menia pole vo svojom vlastnom .pocitadlo
+  [[podstranky, MAX_PODSTRANOK], [jazykyPole, MAX_JAZYKOV]].forEach(function (par) {
+    var pole = par[0], max = par[1];
+    if (!pole) return;
+    pole.addEventListener("input", prepocitaj);
+    pole.addEventListener("blur", function () {
+      pole.value = pocet(pole, max);
       prepocitaj();
+    });
+    Array.prototype.forEach.call(pole.parentNode.querySelectorAll(".pocitadlo-btn"), function (btn) {
+      btn.addEventListener("click", function () {
+        pole.value = Math.max(0, Math.min(max, pocet(pole, max) + Number(btn.dataset.krok)));
+        prepocitaj();
+      });
     });
   });
 
