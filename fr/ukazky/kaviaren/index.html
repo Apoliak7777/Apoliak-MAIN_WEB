@@ -1,0 +1,2303 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- jazyky:hreflang -->
+<link rel="alternate" hreflang="sk" href="https://apoliak.online/ukazky/kaviaren/">
+<link rel="alternate" hreflang="cs" href="https://apoliak.online/cs/ukazky/kaviaren/">
+<link rel="alternate" hreflang="hu" href="https://apoliak.online/hu/ukazky/kaviaren/">
+<link rel="alternate" hreflang="pl" href="https://apoliak.online/pl/ukazky/kaviaren/">
+<link rel="alternate" hreflang="en" href="https://apoliak.online/en/ukazky/kaviaren/">
+<link rel="alternate" hreflang="de" href="https://apoliak.online/de/ukazky/kaviaren/">
+<link rel="alternate" hreflang="it" href="https://apoliak.online/it/ukazky/kaviaren/">
+<link rel="alternate" hreflang="es" href="https://apoliak.online/es/ukazky/kaviaren/">
+<link rel="alternate" hreflang="fr" href="https://apoliak.online/fr/ukazky/kaviaren/">
+<link rel="alternate" hreflang="x-default" href="https://apoliak.online/ukazky/kaviaren/">
+<!-- /jazyky:hreflang -->
+<title>Le Tilleul — café et pizzeria</title>
+<meta name="description" content="Le Tilleul — café et pizzeria. Carte et prix, formule du midi, horaires, pizza à composer, bons cadeaux et réservation de table. Site d'exemple conçu et développé par Apoliak.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Le Tilleul — café et pizzeria">
+<meta property="og:description" content="Carte et prix, formule du midi, horaires et réservations. Site d'exemple d'Apoliak, apoliak.online.">
+<meta property="og:locale" content="fr_FR">
+<meta name="theme-color" content="#1F1C18">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='4'%20fill='%231F1C18'/%3E%3Crect%20x='14'%20y='14'%20width='36'%20height='4'%20fill='%238C3A22'/%3E%3Crect%20x='14'%20y='26'%20width='36'%20height='2'%20fill='%23E7E1D6'/%3E%3Crect%20x='14'%20y='34'%20width='24'%20height='2'%20fill='%23E7E1D6'/%3E%3Crect%20x='14'%20y='42'%20width='30'%20height='2'%20fill='%23E7E1D6'/%3E%3C/svg%3E">
+<style>
+/* ==========================================================================
+   LIPOVÁ — kaviareň a pizzeria. Ukážkový web (apoliak.online).
+   Jeden súbor, nula externých požiadaviek.
+   Paleta: piesková a krémová neutrálna základňa + jeden tehlový akcent.
+   ========================================================================== */
+
+:root{
+  --bg:#F4F0E8;
+  --bg-alt:#EAE4D8;
+  --surface:#FCFAF6;
+  --ink:#1F1C18;
+  --muted:#5F5850;
+  --line:#D5CCBC;
+  --line-soft:#E2DACB;
+  --accent:#8C3A22;
+  --accent-dark:#6F2C18;
+  --accent-tint:#D18E72;     /* akcent na tmavom podklade */
+  --on-dark:#E7E1D6;
+  --on-dark-muted:#B5AC9E;
+  --dark-line:#3A342C;
+  --dark-card:#26221D;
+
+  --radius:3px;
+  --wrap:1160px;
+  --bar-h:76px;              /* výšku spodného pásika dopočíta JS */
+
+  --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,"Liberation Sans",sans-serif;
+  --serif:Georgia,"Iowan Old Style","Times New Roman",Times,serif;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:104px;
+  -webkit-text-size-adjust:100%;
+  overflow-x:hidden;
+}
+@media (max-width:620px){ html{scroll-padding-top:132px} }
+
+body{
+  margin:0;
+  padding-bottom:var(--bar-h);
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16.5px;
+  line-height:1.68;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* clip nevytvára rolovací kontext, takže nerozbíja sticky hlavičku */
+@supports (overflow-x:clip){ html,body{overflow-x:clip} }
+
+@media (min-width:700px){ :root{--bar-h:52px} }
+
+h1,h2,h3,h4{margin:0;font-family:var(--serif);font-weight:600;line-height:1.15;letter-spacing:-.012em;text-wrap:balance}
+h1{font-size:clamp(2.3rem,5.8vw,4.3rem);line-height:1.04;letter-spacing:-.024em}
+h2{font-size:clamp(1.6rem,3.1vw,2.45rem);line-height:1.08;letter-spacing:-.018em}
+h3{font-size:clamp(1.08rem,1.6vw,1.24rem)}
+p{margin:0 0 1em}
+a{color:inherit}
+ul,ol{margin:0;padding:0}
+figure{margin:0}
+
+.wrap{width:min(100% - 40px,var(--wrap));margin-inline:auto}
+@media (max-width:520px){ .wrap{width:min(100% - 28px,var(--wrap))} }
+
+.vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+:where(a,button,input,select,textarea,summary):focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:2px;
+}
+.section--dark :where(a,button):focus-visible{outline-color:var(--accent-tint)}
+
+/* ---------- HLAVIČKA ---------- */
+.site-head{
+  position:sticky;top:0;z-index:40;
+  background:var(--bg);
+  border-bottom:1px solid var(--line);
+}
+.site-head__wrap{position:relative}
+.site-head__in{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1rem;min-height:64px}
+
+.brand{display:inline-flex;flex-direction:column;text-decoration:none;flex:0 0 auto}
+.brand__name{font-family:var(--serif);font-size:1.3rem;letter-spacing:.12em;text-transform:uppercase;line-height:1}
+.brand__sub{margin-top:.3rem;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+
+.site-nav{margin-left:auto;display:flex;align-items:center;gap:1.4rem}
+.nav-list{list-style:none;display:flex;align-items:center;gap:1.35rem;flex-wrap:wrap}
+.nav-list a{
+  text-decoration:none;font-size:.93rem;color:var(--ink);
+  padding:.25rem 0;border-bottom:1px solid transparent;
+}
+.nav-list a:hover{border-bottom-color:var(--ink)}
+.nav-list a[aria-current="true"]{border-bottom-color:var(--accent);color:var(--accent)}
+
+/* Hlavná akcia a telefón: v hlavičke na každej šírke, nikdy nie v hamburgeri. */
+.head-act{display:flex;align-items:center;gap:.7rem;flex:0 0 auto;margin-left:1.1rem}
+.head-tel{
+  font-weight:600;font-size:.95rem;font-variant-numeric:tabular-nums;white-space:nowrap;
+  color:var(--ink);text-decoration:none;
+  border-bottom:1px solid var(--accent);padding-bottom:2px;
+}
+.head-tel:hover{color:var(--accent)}
+
+.nav-toggle{
+  display:none;align-items:center;gap:.5rem;flex:0 0 auto;
+  background:transparent;color:var(--ink);
+  border:1px solid var(--line);border-radius:var(--radius);
+  padding:.5rem .8rem;font:inherit;font-size:.9rem;cursor:pointer;
+}
+.nav-toggle svg{width:18px;height:18px}
+.nav-toggle .ico-close{display:none}
+.js .nav-toggle[aria-expanded="true"] .ico-open{display:none}
+.js .nav-toggle[aria-expanded="true"] .ico-close{display:block}
+
+@media (max-width:1120px){
+  .site-nav{gap:1.05rem}
+  .nav-list{gap:1.05rem}
+  .nav-list a{font-size:.88rem}
+}
+@media (max-width:1000px){
+  .js .nav-toggle{display:inline-flex}
+  .js .site-nav{
+    position:absolute;left:0;right:0;top:100%;
+    display:none;
+    background:var(--surface);
+    border-bottom:1px solid var(--line);
+    padding:.4rem 20px 1.1rem;
+    margin:0;
+  }
+  .js .site-nav[data-open="true"]{display:block}
+  .nav-list{flex-direction:column;align-items:stretch;gap:0}
+  .nav-list li{border-bottom:1px solid var(--line-soft)}
+  .nav-list a{display:block;padding:.75rem 0;font-size:1rem}
+  .js .head-act{margin-left:auto}
+}
+
+/* Na mobile ide hlavička do dvoch riadkov, aby tlačidlo aj telefón ostali viditeľné. */
+@media (max-width:620px){
+  .site-head__in{min-height:0;padding:.6rem 0;row-gap:.55rem}
+  .brand{flex:1 1 auto;min-width:0}
+  .head-act{order:3;flex:1 0 100%;margin-left:0;gap:.5rem}
+  .head-act .btn{flex:1 1 auto}
+  .head-tel{
+    flex:1 1 auto;text-align:center;padding:.5rem .5rem;
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  }
+}
+
+/* ---------- TLAČIDLÁ ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--accent);color:#fff;
+  border:1px solid var(--accent);border-radius:var(--radius);
+  padding:.72rem 1.35rem;
+  font:inherit;font-size:.94rem;font-weight:600;letter-spacing:.01em;
+  text-decoration:none;cursor:pointer;
+  transition:background .15s ease,border-color .15s ease,color .15s ease;
+}
+.btn:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+.btn--outline{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn--outline:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn--light{background:transparent;color:var(--on-dark);border-color:var(--on-dark-muted)}
+.btn--light:hover{background:var(--on-dark);color:var(--ink);border-color:var(--on-dark)}
+/* Hlavná akcia na tmavom podklade: svetlý akcent + tmavý text (kontrast 6,3:1). */
+.btn--accent-light{background:var(--accent-tint);color:var(--ink);border-color:var(--accent-tint)}
+.btn--accent-light:hover{background:var(--on-dark);color:var(--ink);border-color:var(--on-dark)}
+.btn--sm{padding:.5rem 1rem;font-size:.88rem}
+.btn--wide{width:100%}
+
+/* ---------- SEKCIE ---------- */
+.section{padding:clamp(3.2rem,6.5vw,5.6rem) 0}
+.section + .section{border-top:1px solid var(--line)}
+.section--alt{background:var(--bg-alt);border-top:1px solid var(--line)}
+.section--dark{background:var(--ink);color:var(--on-dark);border-top:1px solid var(--ink)}
+.section--dark h2,.section--dark h3,.section--dark h4{color:var(--on-dark)}
+
+.eyebrow{
+  margin:0 0 1rem;
+  font-size:.71rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--accent);
+}
+.section--dark .eyebrow{color:var(--accent-tint)}
+.eyebrow__n{
+  color:var(--muted);font-variant-numeric:tabular-nums;
+}
+.eyebrow__n::after{
+  content:"";display:inline-block;vertical-align:middle;
+  width:22px;height:1px;background:var(--line);
+  margin:0 .8rem 0 .8rem;
+}
+.section--dark .eyebrow__n{color:var(--on-dark-muted)}
+.section--dark .eyebrow__n::after{background:var(--dark-line)}
+
+.lead{max-width:62ch;color:var(--muted);font-size:1.04rem}
+.section--dark .lead{color:var(--on-dark-muted)}
+
+.sec-head{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:1.6rem 3rem;align-items:end;
+  padding-bottom:1.8rem;margin-bottom:clamp(2.4rem,4vw,3.4rem);
+  border-bottom:1px solid var(--line);
+}
+.sec-head .lead{margin:0}
+.section--dark .sec-head{border-bottom-color:var(--dark-line)}
+@media (max-width:820px){ .sec-head{grid-template-columns:1fr;align-items:start} }
+
+.sub-head{margin:clamp(2.6rem,5vw,3.8rem) 0 1.5rem;padding-bottom:.8rem;border-bottom:1px solid var(--line)}
+.sub-head h3{font-family:var(--sans);font-size:.82rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.section--dark .sub-head{border-bottom-color:var(--dark-line)}
+
+.card{
+  background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--radius);
+  padding:clamp(1.2rem,2.4vw,1.7rem);
+}
+.card h3{font-family:var(--sans);font-size:.8rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:.7rem}
+.card p{margin:0 0 .7rem;color:var(--muted);font-size:.95rem}
+.card p:last-child{margin-bottom:0}
+.section--dark .card{background:var(--dark-card);border-color:var(--dark-line)}
+.section--dark .card p{color:var(--on-dark-muted)}
+
+/* ==========================================================================
+   DIZAJNOVÉ KOMPOZÍCIE / OBRAZOVÉ MIESTA
+   Vrstvené gradienty, geometria, vlásočnicové vzory a typografické panely.
+   Každá kompozícia je <figure class="obraz art …"> a je pripravená na to,
+   aby sa neskôr nahradila fotografiou (viď komentáre FOTO v HTML).
+   ========================================================================== */
+.art{
+  position:relative;display:flex;overflow:hidden;isolation:isolate;
+  border:1px solid var(--line);border-radius:var(--radius);
+  background:linear-gradient(158deg,#F2ECE0 0%,#E9E1D1 52%,#E1D8C5 100%);
+  color:var(--ink);
+}
+.art--dark{
+  background:linear-gradient(163deg,#2C2721 0%,#211D19 54%,#181512 100%);
+  border-color:var(--dark-line);color:var(--on-dark);
+}
+.art__in{
+  position:relative;z-index:3;flex:1 1 auto;min-width:0;
+  display:flex;flex-direction:column;gap:1.1rem;
+  padding:clamp(1.3rem,2.6vw,2.1rem);
+}
+
+/* vrstvy vzorov */
+.art__l{position:absolute;inset:0;z-index:1;pointer-events:none}
+/* Sýtosť vzorov je zámerne nízka: aj v mieste čiary musí text
+   nad plochou splniť kontrast WCAG AA. */
+.art__l--grid{
+  background-image:
+    repeating-linear-gradient(0deg, rgba(31,28,24,.06) 0 1px, transparent 1px 34px),
+    repeating-linear-gradient(90deg, rgba(31,28,24,.06) 0 1px, transparent 1px 34px);
+}
+.art--dark .art__l--grid{
+  background-image:
+    repeating-linear-gradient(0deg, rgba(231,225,214,.06) 0 1px, transparent 1px 34px),
+    repeating-linear-gradient(90deg, rgba(231,225,214,.06) 0 1px, transparent 1px 34px);
+}
+.art__l--hatch{background-image:repeating-linear-gradient(45deg, rgba(31,28,24,.06) 0 1px, transparent 1px 10px)}
+.art--dark .art__l--hatch{background-image:repeating-linear-gradient(45deg, rgba(231,225,214,.06) 0 1px, transparent 1px 10px)}
+.art__l--dots{background-image:radial-gradient(rgba(31,28,24,.07) 1px, transparent 1.2px);background-size:15px 15px}
+.art--dark .art__l--dots{background-image:radial-gradient(rgba(231,225,214,.08) 1px, transparent 1.2px);background-size:15px 15px}
+.art__l--slash{background:linear-gradient(112deg, rgba(31,28,24,.055) 0 44%, rgba(31,28,24,0) 44.3%)}
+.art--dark .art__l--slash{background:linear-gradient(112deg, rgba(231,225,214,.06) 0 44%, rgba(231,225,214,0) 44.3%)}
+.art__l--warm{background:linear-gradient(196deg, rgba(140,58,34,.09) 0%, rgba(140,58,34,0) 58%)}
+.art--dark .art__l--warm{background:linear-gradient(196deg, rgba(209,142,114,.10) 0%, rgba(209,142,114,0) 58%)}
+.art__l--rule{
+  background-image:
+    linear-gradient(to bottom, rgba(31,28,24,.16) 0 1px, transparent 1px),
+    linear-gradient(to top, rgba(31,28,24,.16) 0 1px, transparent 1px);
+  margin:clamp(1.3rem,2.6vw,2.1rem) 0;
+}
+.art--dark .art__l--rule{
+  background-image:
+    linear-gradient(to bottom, rgba(231,225,214,.18) 0 1px, transparent 1px),
+    linear-gradient(to top, rgba(231,225,214,.18) 0 1px, transparent 1px);
+}
+
+/* zrno cez SVG feTurbulence, vložené ako data URI */
+.art__l--grain{
+  opacity:.055;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:180px 180px;
+}
+.art--dark .art__l--grain{opacity:.085}
+
+/* geometria */
+.art__ring{position:absolute;z-index:2;border-radius:50%;pointer-events:none}
+.art__ring{border:1px solid rgba(140,58,34,.30);width:min(80%,380px);aspect-ratio:1;right:-16%;bottom:-30%}
+.art__ring--sm{width:min(54%,250px);right:8%;bottom:-12%;border-color:rgba(31,28,24,.16)}
+.art--dark .art__ring{border-color:rgba(209,142,114,.32)}
+.art--dark .art__ring--sm{border-color:rgba(231,225,214,.18)}
+.art__bar{position:absolute;z-index:2;background:var(--accent);width:44px;height:2px;left:clamp(1.3rem,2.6vw,2.1rem);bottom:clamp(1.3rem,2.6vw,2.1rem)}
+.art--dark .art__bar{background:var(--accent-tint)}
+
+/* typografia v ploche */
+.art__eyebrow{margin:0;font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.art--dark .art__eyebrow{color:var(--accent-tint)}
+.art__num{
+  margin:0;font-family:var(--serif);font-weight:600;
+  font-size:clamp(2.9rem,8vw,4.7rem);line-height:.98;letter-spacing:-.025em;
+  font-variant-numeric:tabular-nums;
+}
+.art__num small{display:block;font-family:var(--sans);font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-top:.75rem;color:var(--accent)}
+.art--dark .art__num small{color:var(--accent-tint)}
+.art__word{margin:0;font-family:var(--serif);font-size:clamp(1.9rem,4.4vw,2.9rem);line-height:1.06;letter-spacing:-.02em}
+.art__cap{margin:0;font-size:.95rem;color:var(--muted);max-width:34ch}
+.art--dark .art__cap{color:var(--on-dark-muted)}
+.art__foot{margin:auto 0 0;padding-top:1rem;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.art--dark .art__foot{color:var(--on-dark-muted)}
+
+.art__rows{list-style:none;display:grid;gap:0;margin:auto 0 0}
+.art__rows li{
+  display:grid;grid-template-columns:minmax(3.9rem,auto) minmax(0,1fr);
+  gap:.2rem .9rem;align-items:baseline;
+  padding:.72rem 0;border-top:1px solid rgba(31,28,24,.16);
+}
+.art--dark .art__rows li{border-top-color:rgba(231,225,214,.18)}
+.art__rows b{font-family:var(--serif);font-size:1.28rem;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.art__rows span{font-size:.93rem;color:var(--muted)}
+.art--dark .art__rows span{color:var(--on-dark-muted)}
+@media (max-width:400px){
+  .art__rows li{grid-template-columns:1fr}
+  .art__rows span{margin-top:.1rem}
+}
+
+/* rozmery plôch */
+.art--wide{min-height:clamp(250px,26vw,330px)}
+.art--square{min-height:250px}
+.art--tall{min-height:clamp(290px,30vw,380px)}
+
+/* ---------- ÚVOD ---------- */
+.hero{padding:clamp(3rem,7.5vw,6.6rem) 0 clamp(2.6rem,5vw,4.2rem)}
+.hero__head{text-align:center}
+.hero__meta{font-size:.71rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 1.5rem}
+.hero__rule{display:block;width:52px;height:1px;background:var(--accent);margin:0 auto 1.7rem}
+.hero h1{max-width:22ch;margin:0 auto 1.4rem}
+.hero__text{max-width:56ch;margin:0 auto 2.3rem;color:var(--muted);font-size:clamp(1.02rem,1.35vw,1.14rem)}
+.hero__cta{display:flex;gap:.7rem;flex-wrap:wrap}
+.hero .hero__cta{justify-content:center}
+.hero__map{margin:1.5rem 0 0;font-size:.94rem}
+
+/* ---------- PÁS S ÚDAJMI ---------- */
+.facts{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  text-align:left;
+  margin-top:clamp(2.8rem,6vw,4.6rem);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.facts a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--accent);white-space:nowrap}
+.facts a:hover{color:var(--accent)}
+.facts > div{padding:1.5rem 1.6rem 1.5rem 0;border-right:1px solid var(--line)}
+.facts > div:last-child{border-right:0}
+.facts > div + div{padding-left:1.6rem}
+.facts dt{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem}
+.facts dd{margin:0;font-size:1rem;font-weight:600}
+.facts dd small{display:block;font-weight:400;font-size:.86rem;color:var(--muted);margin-top:.2rem}
+@media (max-width:900px){
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .facts > div{border-bottom:1px solid var(--line)}
+  .facts > div:nth-child(2n){border-right:0}
+  .facts > div:nth-child(2n+1){padding-left:0}
+  .facts > div:nth-child(2n){padding-left:1.6rem}
+  .facts > div:nth-last-child(-n+2){border-bottom:0}
+}
+@media (max-width:520px){
+  .facts{grid-template-columns:1fr}
+  .facts > div{border-right:0;padding-left:0!important;padding-right:0;border-bottom:1px solid var(--line)}
+  .facts > div:last-child{border-bottom:0}
+}
+
+/* ---------- CENNÍK ---------- */
+.price-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(2.4rem,4vw,3.4rem) clamp(1.6rem,3vw,3rem)}
+@media (max-width:1000px){ .price-cols{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:680px){ .price-cols{grid-template-columns:1fr} }
+
+.price-col h3{
+  padding-bottom:.7rem;margin-bottom:.4rem;
+  border-bottom:1px solid var(--ink);
+  font-family:var(--sans);font-size:.82rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+}
+.price-list{list-style:none}
+.price-list li{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;
+  gap:.4rem 1rem;align-items:baseline;
+  padding:.75rem 0;border-bottom:1px solid var(--line-soft);
+}
+.price-list .name{font-weight:600}
+.price-list .desc{display:block;font-weight:400;font-size:.88rem;color:var(--muted);margin-top:.15rem}
+.price-list .meta{
+  display:block;font-weight:400;font-size:.8rem;color:var(--muted);
+  margin-top:.25rem;letter-spacing:.02em;font-variant-numeric:tabular-nums;
+}
+.price-list .price{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.price-note{margin:1.1rem 0 0;font-size:.88rem;color:var(--muted)}
+.price-note a{color:var(--accent);font-weight:600}
+
+/* ---------- ALERGÉNY ---------- */
+.aleg{
+  margin-top:clamp(2.2rem,4vw,3.2rem);
+  border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--surface);padding:clamp(1.2rem,2.4vw,1.7rem);
+}
+.aleg h3{font-family:var(--sans);font-size:.8rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:1rem}
+.aleg ol{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.55rem 1.6rem}
+@media (max-width:900px){ .aleg ol{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:520px){ .aleg ol{grid-template-columns:1fr} }
+.aleg li{font-size:.92rem;color:var(--muted);display:flex;gap:.6rem;align-items:baseline}
+.aleg li b{
+  flex:0 0 auto;min-width:1.5rem;color:var(--ink);font-weight:700;
+  font-variant-numeric:tabular-nums;
+}
+.aleg p{margin:1.1rem 0 0;font-size:.88rem;color:var(--muted)}
+
+/* ---------- OBRAZOVÉ MIESTA S CENOU ---------- */
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2vw,1.5rem)}
+@media (max-width:900px){ .gal{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:620px){ .gal{grid-template-columns:1fr} }
+.gal__item{display:flex;flex-direction:column;min-width:0}
+.gal__item .obraz{flex:1 1 auto}
+.gal__buy{
+  display:flex;align-items:center;justify-content:space-between;gap:.8rem 1rem;flex-wrap:wrap;
+  margin:.9rem 0 0;
+}
+.gal__price{font-family:var(--serif);font-size:1.5rem;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.gal__cap{margin:.8rem 0 0;font-size:.92rem;color:var(--muted)}
+.section--dark .gal__cap{color:var(--on-dark-muted)}
+
+/* ---------- ODKAZ NA MAPU ---------- */
+.maplink{
+  display:inline-flex;align-items:center;gap:.45rem;
+  color:var(--accent);font-weight:600;text-decoration:none;
+  border-bottom:1px solid var(--accent);
+}
+.maplink:hover{color:var(--accent-dark);border-bottom-color:var(--accent-dark)}
+.maplink--dark{color:var(--accent-tint);border-bottom-color:var(--accent-tint)}
+.maplink--dark:hover{color:var(--on-dark);border-bottom-color:var(--on-dark)}
+
+/* ---------- DENNÉ MENU ---------- */
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.day{background:var(--bg);padding:1.3rem 1.2rem;display:flex;flex-direction:column;gap:.8rem}
+.day__name{margin:0;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.day[data-today="true"]{background:var(--surface);box-shadow:inset 3px 0 0 var(--accent)}
+.day__today{background:var(--accent);color:#fff;border-radius:2px;padding:.1rem .4rem;font-size:.62rem;letter-spacing:.1em}
+.day dl{margin:0;display:grid;gap:.6rem}
+.day dt{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.day dd{margin:.1rem 0 0;font-size:.95rem}
+.day__price{margin:auto 0 0;padding-top:.8rem;border-top:1px solid var(--line);font-weight:700;font-variant-numeric:tabular-nums}
+@media (max-width:1000px){ .days{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:560px){ .days{grid-template-columns:1fr} }
+
+/* ---------- KONFIGURÁTOR AKO OBJEDNÁVKOVÝ FORMULÁR ---------- */
+.config{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(1.4rem,3vw,2.6rem);align-items:start}
+@media (max-width:900px){ .config{grid-template-columns:1fr} }
+
+.config__sheet{
+  background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--radius);
+  padding:clamp(1.2rem,3vw,2.3rem);
+  min-width:0;
+}
+.config__sheet-head{
+  display:flex;justify-content:space-between;align-items:baseline;
+  gap:.4rem 1.4rem;flex-wrap:wrap;
+  padding-bottom:1rem;margin-bottom:clamp(1.6rem,3vw,2.2rem);
+  border-bottom:1px solid var(--ink);
+}
+.config__sheet-head b{font-size:.8rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.config__sheet-head span{font-size:.85rem;color:var(--muted)}
+
+.config fieldset{border:0;margin:0 0 clamp(1.8rem,3vw,2.6rem);padding:0;min-width:0}
+.config fieldset:last-of-type{margin-bottom:0}
+.config legend{
+  padding:0 0 .6rem;margin-bottom:.7rem;width:100%;
+  font-size:.76rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--ink);
+  border-bottom:1px solid var(--line);
+}
+.config legend .num{color:var(--accent);margin-right:.6rem;font-variant-numeric:tabular-nums}
+.config legend .hint{float:right;font-weight:400;letter-spacing:.04em;text-transform:none;color:var(--muted);font-size:.78rem}
+.config__foot{
+  margin:clamp(1.8rem,3vw,2.4rem) 0 0;padding-top:1.1rem;
+  border-top:1px solid var(--line);
+  font-size:.86rem;color:var(--muted);max-width:66ch;
+}
+
+.choices{list-style:none;display:grid;gap:0}
+.choices li{border-bottom:1px solid var(--line-soft)}
+.choice{display:flex;align-items:center;gap:.8rem;padding:.7rem .2rem;cursor:pointer;position:relative}
+.choice input{position:absolute;opacity:0;width:1px;height:1px}
+.choice .box{
+  flex:0 0 auto;width:1.05rem;height:1.05rem;
+  border:1px solid var(--muted);border-radius:2px;background:var(--surface);
+  position:relative;transition:background .14s ease,border-color .14s ease;
+}
+.choice input[type="radio"] + .box{border-radius:50%}
+.choice input:checked + .box{background:var(--accent);border-color:var(--accent)}
+.choice input[type="radio"]:checked + .box::after{
+  content:"";position:absolute;left:50%;top:50%;
+  width:.34rem;height:.34rem;border-radius:50%;background:#fff;transform:translate(-50%,-50%);
+}
+.choice input[type="checkbox"]:checked + .box::after{
+  content:"";position:absolute;left:50%;top:48%;
+  width:.5rem;height:.26rem;
+  border-left:2px solid #fff;border-bottom:2px solid #fff;
+  transform:translate(-50%,-65%) rotate(-45deg);
+}
+.choice input:focus-visible + .box{outline:2px solid var(--accent);outline-offset:2px}
+.choice .txt{flex:1 1 auto}
+.choice .sub{display:block;font-size:.85rem;color:var(--muted)}
+.choice .val{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.92rem;white-space:nowrap}
+.tops-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2rem}
+@media (max-width:560px){ .tops-grid{grid-template-columns:1fr} }
+
+.summary{
+  position:sticky;top:96px;
+  background:var(--surface);
+  border:1px solid var(--line);border-top:2px solid var(--accent);
+  border-radius:0 0 var(--radius) var(--radius);
+  padding:1.5rem 1.6rem 1.6rem;
+}
+.summary h3{font-family:var(--sans);font-size:.76rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-bottom:1.1rem}
+.summary dl{margin:0;display:grid;gap:0}
+.summary .row{
+  display:flex;justify-content:space-between;gap:1rem;align-items:baseline;
+  font-size:.93rem;padding:.6rem 0;border-bottom:1px solid var(--line-soft);
+}
+.summary .row dt{color:var(--muted)}
+.summary .row dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.summary__tops{font-size:.88rem;color:var(--muted);margin:.9rem 0 0}
+.summary__total{
+  display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
+  margin:1.2rem 0 0;padding-top:1.2rem;border-top:1px solid var(--ink);
+}
+.summary__total span{font-size:.76rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.summary__total b{font-family:var(--serif);font-size:2rem;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1}
+.summary__hint{margin:1rem 0 1.3rem;font-size:.84rem;color:var(--muted)}
+@media (max-width:900px){ .summary{position:static} }
+
+/* ---------- PREVÁDZKA ---------- */
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.8rem,4vw,3.4rem);align-items:center}
+.split--top{align-items:start}
+@media (max-width:860px){ .split{grid-template-columns:1fr} }
+.split > div > p{max-width:64ch}
+.plain-list{list-style:none;display:grid;gap:1.1rem;margin-top:1.6rem}
+.plain-list li{padding-left:1.1rem;border-left:1px solid var(--line)}
+.plain-list b{display:block;margin-bottom:.15rem}
+.plain-list p{margin:0;color:var(--muted);font-size:.94rem}
+.section--dark .plain-list li{border-left-color:var(--dark-line)}
+.section--dark .plain-list p{color:var(--on-dark-muted)}
+
+.art-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:2.6rem}
+@media (max-width:680px){ .art-row{grid-template-columns:1fr} }
+
+.roles{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem 2.4rem;margin-top:1.4rem}
+@media (max-width:680px){ .roles{grid-template-columns:1fr} }
+.roles li{padding-top:.9rem;border-top:1px solid var(--line)}
+.roles b{display:block;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:.25rem}
+.roles p{margin:0;font-size:.94rem;color:var(--muted)}
+
+/* ---------- DENNÝ RYTMUS ---------- */
+.rhythm{list-style:none;display:grid;gap:0;border-top:1px solid var(--line)}
+.rhythm li{
+  display:grid;grid-template-columns:minmax(5rem,7.5rem) minmax(0,1fr);
+  gap:.5rem clamp(1.2rem,3vw,3rem);align-items:baseline;
+  padding:clamp(1.2rem,2.2vw,1.7rem) 0;border-bottom:1px solid var(--line-soft);
+}
+.rhythm b{
+  font-family:var(--serif);font-weight:600;
+  font-size:clamp(1.5rem,2.6vw,2.05rem);line-height:1.05;
+  font-variant-numeric:tabular-nums;letter-spacing:-.02em;
+}
+.rhythm h3{font-family:var(--sans);font-size:.8rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:.45rem}
+.rhythm p{margin:0;color:var(--muted);font-size:.95rem;max-width:62ch}
+@media (max-width:520px){ .rhythm li{grid-template-columns:1fr;gap:.2rem} }
+
+/* ---------- HODINY ---------- */
+.hours-wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.6rem,3.5vw,3rem);align-items:start}
+@media (max-width:860px){ .hours-wrap{grid-template-columns:1fr} }
+.table-scroll{overflow-x:auto}
+table.hours{width:100%;min-width:300px;border-collapse:collapse;background:var(--surface);border:1px solid var(--line)}
+table.hours caption{caption-side:bottom;text-align:left;padding-top:.8rem;font-size:.85rem;color:var(--muted)}
+table.hours th,table.hours td{padding:.72rem 1rem;text-align:left;border-bottom:1px solid var(--line-soft);font-size:.95rem}
+table.hours thead th{
+  font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;
+  border-bottom:1px solid var(--line);
+}
+table.hours tbody th{font-weight:600;white-space:nowrap}
+table.hours td{font-variant-numeric:tabular-nums;white-space:nowrap}
+table.hours tbody tr:last-child th,table.hours tbody tr:last-child td{border-bottom:0}
+table.hours tr[data-today="true"]{background:var(--bg-alt)}
+table.hours tr[data-today="true"] th{box-shadow:inset 3px 0 0 var(--accent)}
+
+.status{
+  display:inline-flex;align-items:center;gap:.6rem;
+  border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);
+  padding:.5rem .9rem;margin:0 0 1.2rem;font-size:.92rem;font-weight:600;
+}
+.status__dot{width:.5rem;height:.5rem;border-radius:50%;background:var(--accent);flex:0 0 auto}
+.info-box{border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem 1.5rem;background:var(--surface)}
+.info-box h3{font-family:var(--sans);font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:.9rem}
+.info-box ul{list-style:none;display:grid;gap:.6rem}
+.info-box li{padding-left:.9rem;position:relative;font-size:.94rem;color:var(--muted)}
+.info-box li::before{content:"";position:absolute;left:0;top:.72em;width:5px;height:1px;background:var(--accent)}
+
+/* ---------- MRIEŽKY OBSAHU ---------- */
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2vw,1.4rem)}
+@media (max-width:900px){ .grid-3{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:620px){ .grid-3{grid-template-columns:1fr} }
+
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(2rem,4vw,3.6rem)}
+@media (max-width:780px){ .faq{grid-template-columns:1fr} }
+.faq > div{padding:1.5rem 0;border-top:1px solid var(--line)}
+.faq h3{font-size:1.06rem;margin-bottom:.5rem}
+.faq p{margin:0;color:var(--muted);font-size:.95rem}
+
+.jobs{list-style:none;display:grid;gap:0}
+.jobs li{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;
+  gap:.4rem 2rem;align-items:baseline;
+  padding:1.25rem 0;border-top:1px solid var(--line);
+}
+@media (max-width:560px){ .jobs li{grid-template-columns:1fr} }
+.jobs h3{font-family:var(--sans);font-size:1.02rem;font-weight:700;letter-spacing:.01em;margin-bottom:.3rem}
+.jobs p{margin:0;color:var(--muted);font-size:.94rem;max-width:62ch}
+.jobs .tag{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);white-space:nowrap}
+.section--dark .jobs li{border-top-color:var(--dark-line)}
+.section--dark .jobs p{color:var(--on-dark-muted)}
+.section--dark .jobs .tag{color:var(--accent-tint)}
+
+.social{list-style:none;display:grid;gap:.75rem;margin-top:1rem}
+.social li{padding-top:.75rem;border-top:1px solid var(--dark-line);font-size:.95rem;color:var(--on-dark-muted)}
+.social b{display:inline-block;min-width:9.5rem;color:var(--on-dark);font-weight:600}
+
+/* ---------- FORMULÁR ---------- */
+.order{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.8rem,4vw,3.2rem);align-items:start}
+@media (max-width:860px){ .order{grid-template-columns:1fr} }
+.form-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(1.3rem,3vw,2rem)}
+.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}
+@media (max-width:620px){ .field-grid{grid-template-columns:1fr} }
+.field{display:flex;flex-direction:column;gap:.35rem;min-width:0}
+.field--full{grid-column:1 / -1}
+.field label{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.field .req{color:var(--accent)}
+.field input,.field select,.field textarea{
+  font:inherit;font-size:.98rem;color:var(--ink);background:var(--bg);
+  border:1px solid var(--line);border-radius:var(--radius);
+  padding:.66rem .8rem;width:100%;max-width:100%;
+  transition:border-color .14s ease,background .14s ease;
+}
+.field input:hover,.field select:hover,.field textarea:hover{border-color:var(--muted)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);background:var(--surface);outline:none}
+.field textarea{resize:vertical;min-height:104px}
+.field__hint{font-size:.82rem;color:var(--muted)}
+.form-foot{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap;margin-top:1.6rem}
+.form-foot p{margin:0;font-size:.85rem;color:var(--muted);max-width:36ch}
+.form-note{margin-top:1.3rem;border:1px solid var(--accent);border-left-width:3px;border-radius:var(--radius);padding:.95rem 1.1rem;display:none}
+.form-note[data-shown="true"]{display:block}
+.form-note h3{font-family:var(--sans);font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:.4rem;color:var(--accent)}
+.form-note p{margin:0;font-size:.94rem}
+
+.aside-list{display:grid;gap:1.4rem}
+.aside-box{border-top:1px solid var(--line);padding-top:1.2rem}
+.aside-box h3{font-family:var(--sans);font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:.5rem}
+.aside-box p{margin:0;color:var(--muted);font-size:.94rem}
+.aside-box .big{display:block;font-family:var(--serif);font-size:1.55rem;color:var(--ink);margin-bottom:.4rem;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.aside-box .big a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--accent)}
+.aside-box .big a:hover{color:var(--accent)}
+
+/* ---------- KONTAKT ---------- */
+.contact{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(1.8rem,4vw,3.4rem);align-items:start}
+@media (max-width:860px){ .contact{grid-template-columns:1fr} }
+.contact-list{margin:2rem 0 0;display:grid;gap:1.3rem}
+.contact-list dt{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--on-dark-muted);margin-bottom:.25rem}
+.contact-list dd{margin:0;font-size:1.05rem}
+.contact-list a{color:var(--on-dark);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.contact-list a:hover{color:var(--accent-tint)}
+.contact-list small{display:block;font-size:.82rem;color:var(--on-dark-muted);margin-top:.2rem}
+
+/* ---------- AUTOR UKÁŽKY ---------- */
+.author{background:var(--surface);border-top:1px solid var(--line);padding:clamp(3rem,6vw,5rem) 0}
+.author__in{border-left:3px solid var(--accent);padding-left:clamp(1.2rem,3vw,2.4rem)}
+.author__tag{font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin:0 0 .8rem}
+.author h2{margin-bottom:.9rem}
+.author__lead{max-width:62ch;color:var(--muted)}
+.author__points{
+  list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:1.4rem 2.4rem;margin:2.2rem 0 0;
+}
+@media (max-width:680px){ .author__points{grid-template-columns:1fr;gap:1.1rem} }
+.author__points li{padding-top:1rem;border-top:1px solid var(--line)}
+.author__points b{display:block;font-family:var(--serif);font-size:1.5rem;font-weight:600;letter-spacing:-.01em;line-height:1.1;margin-bottom:.3rem}
+.author__points span{font-size:.92rem;color:var(--muted)}
+.author__contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.2rem;margin:2.2rem 0 0;border-top:1px solid var(--line);padding-top:1.6rem}
+.author__contacts dt{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem}
+.author__contacts dd{margin:0;font-size:1.02rem;font-weight:600;overflow-wrap:anywhere}
+.author__contacts a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent)}
+.author__contacts a:hover{color:var(--accent-dark)}
+.author__contacts .sms{display:inline-block;margin-top:.35rem;font-size:.85rem;font-weight:400;color:var(--muted);border-bottom-color:var(--line)}
+.author__price{margin:1.8rem 0 0;font-size:1.02rem;font-weight:600}
+
+/* ---------- PÄTA ---------- */
+.site-foot{background:var(--ink);color:var(--on-dark-muted);padding:2.6rem 0 3rem;font-size:.92rem}
+.foot-grid{display:flex;justify-content:space-between;gap:1.6rem 2.4rem;flex-wrap:wrap}
+.foot-grid .brand__name{color:var(--on-dark)}
+.foot-grid .brand__sub{color:var(--on-dark-muted)}
+.foot-links{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem 2rem}
+@media (max-width:520px){ .foot-links{grid-template-columns:1fr} }
+.foot-links a{color:var(--on-dark);text-decoration:none}
+.foot-links a:hover{text-decoration:underline}
+.foot-grid p a{color:var(--on-dark);text-decoration:underline;text-underline-offset:3px;font-variant-numeric:tabular-nums}
+.foot-act{margin-top:1.3rem;display:flex;gap:.6rem;flex-wrap:wrap}
+.foot-pay{margin:1.3rem 0 0;padding-top:1.1rem;border-top:1px solid var(--dark-line);max-width:34ch}
+.foot-pay b{display:block;font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--on-dark);margin-bottom:.35rem}
+.foot-note{margin:2.2rem 0 0;padding-top:1.4rem;border-top:1px solid var(--dark-line);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.85rem}
+.foot-note a{color:var(--on-dark);text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- SPODNÝ PÁSIK UKÁŽKY ---------- */
+.demobar{
+  position:fixed;left:0;right:0;bottom:0;z-index:60;
+  background:var(--ink);color:var(--on-dark);
+  border-top:1px solid var(--dark-line);
+}
+.demobar__in{
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
+  gap:.35rem 1.1rem;padding:.62rem 0;
+  font-size:.84rem;text-align:center;
+}
+.demobar__tag{
+  font-size:.66rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--accent-tint);white-space:nowrap;
+  border:1px solid rgba(209,142,114,.45);border-radius:2px;padding:.16rem .5rem;
+}
+.demobar__claim{color:var(--on-dark-muted)}
+.demobar a{color:var(--on-dark);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.demobar a:hover{color:var(--accent-tint)}
+.demobar__tel{font-variant-numeric:tabular-nums}
+
+/* ---------- JEMNÝ NÁBEH PRI SCROLLOVANÍ ---------- */
+.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+.js .reveal.is-in{opacity:1;transform:none}
+
+/* ---------- BEZ JAVASCRIPTU ---------- */
+html:not(.js) .nav-toggle{display:none}
+html:not(.js) .site-head{position:static}
+html:not(.js) .summary{position:static}
+html:not(.js) #toOrder{display:none}
+html:not(.js) .status{display:none}
+
+/* ---------- REDUKOVANÝ POHYB ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none}
+  *,*::before,*::after{
+    animation-duration:.001ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.001ms!important;
+  }
+}
+
+/* ---------- TLAČ ---------- */
+@media print{
+  .demobar,.site-head,.nav-toggle,.btn{display:none}
+  body{padding-bottom:0;background:#fff}
+  .art{display:none}
+  .js .reveal{opacity:1;transform:none}
+}
+
+/* ---------- POISTKA NA FARBU TLAČIDIEL ----------
+   Kontextové pravidlá typu ".contact-list a" alebo ".author__contacts a"
+   majú rovnakú špecificitu ako ".btn". Tento blok je posledný, takže
+   tlačidlo si vždy udrží svoju farbu textu.                              */
+a.btn,button.btn{color:#fff}
+a.btn:hover,button.btn:hover{color:#fff}
+a.btn--outline,button.btn--outline{color:var(--ink)}
+a.btn--outline:hover,button.btn--outline:hover{color:var(--bg)}
+a.btn--light,button.btn--light{color:var(--on-dark)}
+a.btn--light:hover,button.btn--light:hover{color:var(--ink)}
+a.btn--accent-light,button.btn--accent-light{color:var(--ink)}
+a.btn--accent-light:hover,button.btn--accent-light:hover{color:var(--ink)}
+
+/* preskočenie na obsah pre klávesnicu a čítačky */
+.skip{position:absolute;left:-9999px;top:0;z-index:200;background:#1F1C18;color:#FCFAF6;padding:12px 18px;border-radius:0 0 8px 0;font-weight:600;text-decoration:none}
+.skip:focus{left:8px;top:8px}
+
+
+/* zástupný text namiesto vymysleného kontaktu */
+.ukazka-kontakt{font-style:normal;opacity:.75;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;cursor:help}
+
+/* ==========================================================================
+   Prerobené 28.10.2026: skutočné fotky (Unsplash) namiesto kreslených plôch,
+   bez štítkov veľkými písmenami, strojového písma, zrna a nabiehania.
+   Pôvodné pravidlá vyššie ostali, tu sa len prebíjajú.
+   ========================================================================== */
+:root{--mono:var(--sans)}
+*,*::before,*::after{text-transform:none!important;letter-spacing:normal!important}
+.reveal,.rv{opacity:1!important;transform:none!important;transition:none!important}
+.hero-foto{margin:0}
+.hero-foto img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
+.obraz--foto{background:none!important;aspect-ratio:auto!important;min-height:0!important;padding:0!important}
+.obraz--foto::before,.obraz--foto::after{display:none!important}
+.obraz--foto img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.hero-dvojica{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,4vw,60px);align-items:center}
+@media (max-width:960px){.hero-dvojica{grid-template-columns:1fr}}
+.hero-dvojica .hero-text{text-align:left}
+.hero-dvojica .hero__rule,.hero-dvojica h1,.hero-dvojica .hero__text{margin-left:0}
+.hero .hero-dvojica .hero__cta{justify-content:flex-start}
+/* doplnok po kontrole (skupina 3) */
+/* karta s adresou bez vzorov a kruhov */
+.art{background:var(--surface)!important}
+.art--dark{background:var(--dark-card)!important}
+.art__l,.art__ring,.art__bar{display:none!important}
+.art--tall{min-height:0}
+</style>
+<!-- prepocet meny --><script data-preklad="nie">function __k(x){var v=Math.round(x);return v.toLocaleString('fr-FR');}function __f(x){return x.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2});}function __p(x){return x;}function __c(x){return x;}var __m="€";</script>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');</script>
+
+<a class="skip" href="#top">Aller au contenu</a>
+
+<!-- ============ HLAVIČKA ============ -->
+<header class="site-head">
+  <div class="wrap site-head__wrap">
+    <div class="site-head__in">
+      <a class="brand" href="#top">
+        <span class="brand__name">Le Tilleul</span> <span class="brand__sub">Café et pizzeria</span>
+      </a>
+
+      <nav class="site-nav" id="mainnav" aria-label="Navigation principale">
+        <ul class="nav-list">
+          <li><a href="#ponuka">La carte</a></li>
+          <li><a href="#denne">Formule du midi</a></li>
+          <li><a href="#konfigurator">Pizza à composer</a></li>
+          <li><a href="#prevadzka">Le lieu</a></li>
+          <li><a href="#hodiny">Horaires</a></li>
+          <li><a href="#otazky">Questions</a></li>
+          <li><a href="#kontakt">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="head-act">
+        <a class="btn btn--sm" href="#objednavka">Commander</a>
+        <span class="ukazka-kontakt" title="Site d'exemple : le numéro est volontairement omis pour que personne n'appelle un numéro qui n'est pas le sien.">votre numéro ici</span>
+      </div>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mainnav">
+        <svg class="ico-open" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <svg class="ico-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Menu
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ ÚVOD ============ -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero__head">
+    <div class="hero-dvojica">
+    <div class="hero-text">
+      <p class="hero__meta">8, rue du Tilleul, 44000 Nantes</p>
+      <span class="hero__rule" aria-hidden="true"></span>
+      <h1>Café et pizzeria rue du Tilleul</h1>
+      <p class="hero__text">Petit-déjeuner jusqu'à 11:00, formule du midi de 11:00 &ndash; 14:30 à 8,90 &euro;, pizza au four à bois jusqu'à 21:15, le vendredi et le samedi jusqu'à 22:15.</p>
+      <div class="hero__cta">
+        <a class="btn" href="#objednavka">Commander</a>
+        <a class="btn btn--outline" href="#ponuka">Carte et prix</a>
+        <span class="ukazka-kontakt" title="Site d'exemple : le numéro est volontairement omis pour que personne n'appelle un numéro qui n'est pas le sien.">votre numéro ici</span>
+      </div>
+      <p class="hero__map"><a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=8+rue+du+Tilleul%2C+44000+Nantes" target="_blank" rel="noopener">Voir le 8, rue du Tilleul sur la carte</a></p>
+    </div>
+    <!-- foto z Unsplash: photo-1648462908676-8305f0eff8e0 -->
+<figure class="hero-foto"><img src="/ukazky/kaviaren/foto/kaviaren-hero-1200.webp" srcset="/ukazky/kaviaren/foto/kaviaren-hero-640.webp 640w, /ukazky/kaviaren/foto/kaviaren-hero-1200.webp 1200w" sizes="(min-width: 960px) 560px, 100vw" width="1200" height="900" alt="Café avec grandes fenêtres, tables et plantes"></figure>
+    </div>
+    </div>
+
+    <dl class="facts">
+      <div>
+        <dt>Ouvert</dt>
+        <dd>Lun. &ndash; jeu. 7:30 &ndash; 22:00<small>ven. jusqu'à 23:00, sam. 9:00 &ndash; 23:00, dim. 9:00 &ndash; 21:00</small></dd>
+      </div>
+      <div>
+        <dt>Formule du midi</dt>
+        <dd>11:00 &ndash; 14:30<small>Soupe, plat et boisson à 8,90 &euro;</small></dd>
+      </div>
+      <div>
+        <dt>Réservations et à emporter</dt>
+        <dd><span class="ukazka-kontakt" title="Site d'exemple : le numéro est volontairement omis pour que personne n'appelle un numéro qui n'est pas le sien.">votre numéro ici</span><small>Les commandes à emporter sont en général prêtes en 15 minutes</small></dd>
+      </div>
+      <div>
+        <dt>Paiement</dt>
+        <dd>Carte et espèces<small>Titres-restaurant acceptés</small></dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<!-- ============ PONUKA A CENY ============ -->
+<section class="section section--alt" id="ponuka">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow"><span class="eyebrow__n">01</span>Tarifs</p>
+        <h2>Carte et prix</h2>
+      </div>
+      <p class="lead">Prix nets, service compris. La pizza fait 33 cm de diamètre ; la grande taille de 45 cm coûte 3,20 &euro; de plus. Chaque plat indique son poids et ses numéros d'allergènes ; la liste se trouve sous la carte.</p>
+    </div>
+
+    <div class="price-cols reveal">
+      <div class="price-col">
+        <h3>Café et boissons</h3>
+        <ul class="price-list">
+          <li><span class="name">Expresso<span class="desc">Assemblage Brésil et Éthiopie</span><span class="meta">30 ml &middot; sans allergène</span></span><span class="price">1,60 &euro;</span></li>
+          <li><span class="name">Doppio<span class="desc">Double expresso</span><span class="meta">60 ml &middot; sans allergène</span></span><span class="price">2,10 &euro;</span></li>
+          <li><span class="name">Cappuccino<span class="desc">Expresso et mousse de lait</span><span class="meta">180 ml &middot; allergènes 7</span></span><span class="price">2,70 &euro;</span></li>
+          <li><span class="name">Flat white<span class="desc">Double ristretto et lait</span><span class="meta">200 ml &middot; allergènes 7</span></span><span class="price">2,90 &euro;</span></li>
+          <li><span class="name">Latte<span class="desc">Grand verre</span><span class="meta">300 ml &middot; allergènes 7</span></span><span class="price">2,90 &euro;</span></li>
+          <li><span class="name">Café filtre<span class="desc">Méthode douce, café du jour</span><span class="meta">250 ml &middot; sans allergène</span></span><span class="price">3,20 &euro;</span></li>
+          <li><span class="name">Cold brew<span class="desc">Infusé 16 heures</span><span class="meta">250 ml &middot; sans allergène</span></span><span class="price">3,40 &euro;</span></li>
+          <li><span class="name">Limonade maison<span class="desc">Fleur de sureau ou concombre</span><span class="meta">0,4 l &middot; sans allergène</span></span><span class="price">3,20 &euro;</span></li>
+          <li><span class="name">Thé en vrac<span class="desc">Six variétés, en théière</span><span class="meta">0,5 l &middot; sans allergène</span></span><span class="price">2,60 &euro;</span></li>
+          <li><span class="name">Chocolat chaud<span class="desc">Noir</span><span class="meta">0,25 l &middot; allergènes 7</span></span><span class="price">3,10 &euro;</span></li>
+        </ul>
+        <p class="price-note">Boisson végétale +0,40 &euro;, sirop +0,30 &euro;.</p>
+      </div>
+
+      <div class="price-col">
+        <h3>Pizza</h3>
+        <ul class="price-list">
+          <li><span class="name">Margherita<span class="desc">Base tomate, mozzarella, basilic</span><span class="meta">380 g &middot; allergènes 1, 7</span></span><span class="price">7,20 &euro;</span></li>
+          <li><span class="name">Bianca<span class="desc">Ricotta, ail, romarin, huile d'olive</span><span class="meta">390 g &middot; allergènes 1, 7</span></span><span class="price">8,40 &euro;</span></li>
+          <li><span class="name">Funghi<span class="desc">Champignons, thym, base crème</span><span class="meta">420 g &middot; allergènes 1, 7</span></span><span class="price">8,90 &euro;</span></li>
+          <li><span class="name">Ortolana<span class="desc">Légumes grillés, olives, roquette</span><span class="meta">450 g &middot; allergènes 1, 7</span></span><span class="price">9,20 &euro;</span></li>
+          <li><span class="name">Salame piccante<span class="desc">Salami piquant, piment, origan</span><span class="meta">440 g &middot; allergènes 1, 7</span></span><span class="price">9,40 &euro;</span></li>
+          <li><span class="name">Napoletana<span class="desc">Anchois, câpres, origan</span><span class="meta">430 g &middot; allergènes 1, 4, 7</span></span><span class="price">9,60 &euro;</span></li>
+          <li><span class="name">Quattro formaggi<span class="desc">Mozzarella, gorgonzola, parmesan, fromage de brebis</span><span class="meta">470 g &middot; allergènes 1, 7</span></span><span class="price">10,80 &euro;</span></li>
+          <li><span class="name">Prosciutto e rucola<span class="desc">Jambon cru, roquette, parmesan</span><span class="meta">430 g &middot; allergènes 1, 7</span></span><span class="price">10,90 &euro;</span></li>
+          <li><span class="name">Pistacchio<span class="desc">Pesto de pistache, mozzarella, ricotta</span><span class="meta">460 g &middot; allergènes 1, 7, 8</span></span><span class="price">11,50 &euro;</span></li>
+          <li><span class="name">Légumes sans fromage<span class="desc">Végane, poivron grillé et courgette</span><span class="meta">410 g &middot; allergènes 1</span></span><span class="price">8,80 &euro;</span></li>
+        </ul>
+        <p class="price-note">Le poids vaut pour 33 cm. Taille 45 cm +3,20 &euro;. Pâte sans gluten +1,50 &euro;. Votre propre composition se fait dans le <a href="#konfigurator">configurateur</a>.</p>
+      </div>
+
+      <div class="price-col">
+        <h3>En accompagnement</h3>
+        <ul class="price-list">
+          <li><span class="name">Croissant<span class="desc">Cuit ici chaque matin</span><span class="meta">70 g &middot; allergènes 1, 3, 7</span></span><span class="price">2,10 &euro;</span></li>
+          <li><span class="name">Focaccia au romarin<span class="desc">Pâte à pizza, sel de mer</span><span class="meta">220 g &middot; allergènes 1</span></span><span class="price">4,20 &euro;</span></li>
+          <li><span class="name">Olives et pain<span class="desc">Pain au levain, olives, huile d'olive</span><span class="meta">180 g &middot; allergènes 1</span></span><span class="price">3,80 &euro;</span></li>
+          <li><span class="name">Tiramisu<span class="desc">Sans alcool</span><span class="meta">140 g &middot; allergènes 1, 3, 7</span></span><span class="price">4,50 &euro;</span></li>
+          <li><span class="name">Cheesecake à la ricotta<span class="desc">Aux fruits de saison</span><span class="meta">130 g &middot; allergènes 1, 3, 7</span></span><span class="price">4,60 &euro;</span></li>
+          <li><span class="name">Café en grains<span class="desc">Paquet pour la maison, grains entiers</span><span class="meta">250 g &middot; sans allergène</span></span><span class="price">9,90 &euro;</span></li>
+        </ul>
+        <p class="price-note">Emballage à emporter +0,30 &euro;.</p>
+      </div>
+
+      <div class="price-col">
+        <h3>Petit-déjeuner jusqu'à 11:00</h3>
+        <ul class="price-list">
+          <li><span class="name">Œufs brouillés (trois œufs)<span class="desc">Avec pain au levain</span><span class="meta">260 g &middot; allergènes 1, 3, 7</span></span><span class="price">6,40 &euro;</span></li>
+          <li><span class="name">Tartine à l'avocat<span class="desc">Pain au levain, tomates cerises, graines de sésame</span><span class="meta">280 g &middot; allergènes 1, 11</span></span><span class="price">6,90 &euro;</span></li>
+          <li><span class="name">Tartines ricotta et miel<span class="desc">Deux tranches</span><span class="meta">180 g &middot; allergènes 1, 7</span></span><span class="price">5,40 &euro;</span></li>
+          <li><span class="name">Yaourt et granola<span class="desc">Granola maison, fruits de saison</span><span class="meta">300 g &middot; allergènes 1, 7, 8</span></span><span class="price">4,80 &euro;</span></li>
+          <li><span class="name">Porridge d'avoine<span class="desc">À l'eau ou au lait</span><span class="meta">300 g &middot; allergènes 1, au lait aussi 7</span></span><span class="price">4,20 &euro;</span></li>
+          <li><span class="name">Assiette petit-déjeuner<span class="desc">Œuf, fromage, légumes, pain</span><span class="meta">380 g &middot; allergènes 1, 3, 7</span></span><span class="price">8,60 &euro;</span></li>
+        </ul>
+        <p class="price-note">Petit-déjeuner servi de 7:30 à 11:00, le week-end jusqu'à 12:00.</p>
+      </div>
+
+      <div class="price-col">
+        <h3>Salades et soupes</h3>
+        <ul class="price-list">
+          <li><span class="name">Soupe du jour<span class="desc">Aussi hors formule</span><span class="meta">0,33 l &middot; allergènes indiqués chaque jour dans la formule du midi</span></span><span class="price">3,60 &euro;</span></li>
+          <li><span class="name">Caprese<span class="desc">Mozzarella, tomates, basilic</span><span class="meta">280 g &middot; allergènes 7</span></span><span class="price">7,40 &euro;</span></li>
+          <li><span class="name">Salade roquette et poire<span class="desc">Noix, parmesan, miel</span><span class="meta">260 g &middot; allergènes 7, 8</span></span><span class="price">7,90 &euro;</span></li>
+          <li><span class="name">Salade de courgette rôtie<span class="desc">Pois chiches, ricotta, vinaigrette au citron</span><span class="meta">300 g &middot; allergènes 7</span></span><span class="price">8,20 &euro;</span></li>
+          <li><span class="name">Bruschetta<span class="desc">Trois tranches, tomates et ail</span><span class="meta">210 g &middot; allergènes 1</span></span><span class="price">5,20 &euro;</span></li>
+          <li><span class="name">Pain en plus<span class="desc">Pain au levain, deux tranches</span><span class="meta">90 g &middot; allergènes 1</span></span><span class="price">1,40 &euro;</span></li>
+        </ul>
+        <p class="price-note">Les salades existent aussi en grande portion comme plat principal, +2,00 &euro;.</p>
+      </div>
+
+      <div class="price-col">
+        <h3>Vins, bières et softs</h3>
+        <ul class="price-list">
+          <li><span class="name">Vin blanc ou rouge<span class="desc">Verre</span><span class="meta">0,15 l &middot; allergènes 12</span></span><span class="price">3,40 &euro;</span></li>
+          <li><span class="name">Vin, bouteille<span class="desc">Trois références</span><span class="meta">0,75 l &middot; allergènes 12</span></span><span class="price">16,50 &euro;</span></li>
+          <li><span class="name">Prosecco<span class="desc">Verre</span><span class="meta">0,15 l &middot; allergènes 12</span></span><span class="price">4,20 &euro;</span></li>
+          <li><span class="name">Bière pression<span class="desc">Blonde</span><span class="meta">0,5 l &middot; allergènes 1</span></span><span class="price">2,60 &euro;</span></li>
+          <li><span class="name">Bière sans alcool<span class="desc">Bouteille</span><span class="meta">0,33 l &middot; allergènes 1</span></span><span class="price">2,40 &euro;</span></li>
+          <li><span class="name">Eau minérale<span class="desc">Légèrement pétillante</span><span class="meta">0,33 l &middot; sans allergène</span></span><span class="price">1,80 &euro;</span></li>
+          <li><span class="name">Jus de fruits<span class="desc">Orange ou pomme</span><span class="meta">0,25 l &middot; sans allergène</span></span><span class="price">2,20 &euro;</span></li>
+        </ul>
+        <p class="price-note">La carafe d'eau est offerte avec le repas.</p>
+      </div>
+    </div>
+
+    <div class="aleg reveal">
+      <h3>Allergènes selon les numéros de la carte</h3>
+      <ol>
+        <li><b>1</b>Céréales contenant du gluten</li>
+        <li><b>3</b>Œufs</li>
+        <li><b>4</b>Poisson</li>
+        <li><b>7</b>Lait</li>
+        <li><b>8</b>Fruits à coque</li>
+        <li><b>9</b>Céleri</li>
+        <li><b>11</b>Graines de sésame</li>
+        <li><b>12</b>Anhydride sulfureux et sulfites</li>
+      </ol>
+      <p>Les numéros figurent à chaque ligne de la carte et pour chaque jour de la formule du midi. S'il vous faut un plat sans un ingrédient précis, dites-le en commandant, le service vérifiera la composition avec vous.</p>
+    </div>
+
+    <div class="sub-head reveal"><h3>Pizza au four &ndash; poids, allergènes et prix</h3></div>
+    <div class="gal reveal">
+      <div class="gal__item">
+        <!-- foto z Unsplash: photo-1565299624946-b28f40a0ae38 -->
+        <figure class="obraz--foto obraz art art--square"><img src="/ukazky/kaviaren/foto/kaviaren-f1-1200.webp" srcset="/ukazky/kaviaren/foto/kaviaren-f1-640.webp 640w, /ukazky/kaviaren/foto/kaviaren-f1-1200.webp 1200w" sizes="(min-width: 960px) 600px, 100vw" width="1200" height="900" alt="" loading="lazy" decoding="async"></figure>
+        <p class="gal__buy"><span class="gal__price">7,20 &euro;</span><a class="btn btn--sm" href="#objednavka">Commander</a></p>
+      </div>
+
+      <div class="gal__item">
+        <!-- foto z Unsplash: photo-1622880833523-7cf1c0bd4296 -->
+        <figure class="obraz--foto obraz art art--dark art--square"><img src="/ukazky/kaviaren/foto/kaviaren-f2-1200.webp" srcset="/ukazky/kaviaren/foto/kaviaren-f2-640.webp 640w, /ukazky/kaviaren/foto/kaviaren-f2-1200.webp 1200w" sizes="(min-width: 960px) 600px, 100vw" width="1200" height="900" alt="" loading="lazy" decoding="async"></figure>
+        <p class="gal__buy"><span class="gal__price">9,40 &euro;</span><a class="btn btn--sm" href="#objednavka">Commander</a></p>
+      </div>
+
+      <div class="gal__item">
+        <!-- foto z Unsplash: photo-1769458313988-2cd932ab2777 -->
+        <figure class="obraz--foto obraz art art--square"><img src="/ukazky/kaviaren/foto/kaviaren-f3-1200.webp" srcset="/ukazky/kaviaren/foto/kaviaren-f3-640.webp 640w, /ukazky/kaviaren/foto/kaviaren-f3-1200.webp 1200w" sizes="(min-width: 960px) 600px, 100vw" width="1200" height="900" alt="" loading="lazy" decoding="async"></figure>
+        <p class="gal__buy"><span class="gal__price">10,80 &euro;</span><a class="btn btn--sm" href="#objednavka">Commander</a></p>
+      </div>
+    </div>
+
+    <div class="split split--top reveal" style="margin-top:clamp(2.6rem,5vw,4rem)">
+      <div class="card">
+        <h3>La carte au fil des saisons</h3>
+        <p>D'avril à octobre, nous proposons des limonades aux herbes fraîches et du café glacé ; en hiver, du vin chaud et un chocolat épais. La salade et le cheesecake suivent les fruits de saison, les ingrédients changent donc au cours de l'année.</p>
+        <p>Le café en grains change tous les deux mois. L'assemblage du moment est écrit sur l'ardoise du comptoir et vendu aussi en paquet pour la maison.</p>
+      </div>
+      <div class="card">
+        <h3>Régimes et allergènes</h3>
+        <p>La pâte sans gluten est préparée sur une planche séparée, pour 1,50 &euro; de plus, mais la cuisine n'est pas sans gluten et nous ne pouvons pas garantir l'absence de traces de farine.</p>
+        <p>Les plats véganes sont signalés : la pizza aux légumes sans fromage, le porridge à l'eau et la salade de courgette rôtie sans ricotta. Nous avons des boissons à l'avoine et à l'amande pour 0,40 &euro;.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ DENNÉ MENU ============ -->
+<section class="section" id="denne">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow"><span class="eyebrow__n">02</span>Du lundi au vendredi, 11:00 &ndash; 14:30</p>
+        <h2>Formule du midi</h2>
+      </div>
+      <p class="lead">Les 8,90 &euro; comprennent la soupe, le plat et un petit café ou une limonade. Formule servie jusqu'à 14:30 ou jusqu'à épuisement.</p>
+    </div>
+
+    <div class="days reveal">
+      <div class="day" data-dow="1">
+        <p class="day__name">Lundi</p>
+        <dl>
+          <div><dt>Soupe</dt><dd>Velouté de tomates rôties et croûtons</dd></div>
+          <div><dt>Plat</dt><dd>Margherita aux tomates cerises</dd></div>
+          <div><dt>Allergènes</dt><dd>1, 7</dd></div>
+        </dl>
+        <p class="day__price">8,90 &euro;</p>
+      </div>
+      <div class="day" data-dow="2">
+        <p class="day__name">Mardi</p>
+        <dl>
+          <div><dt>Soupe</dt><dd>Soupe à l'ail, fromage et thym</dd></div>
+          <div><dt>Plat</dt><dd>Funghi base crème</dd></div>
+          <div><dt>Allergènes</dt><dd>1, 7</dd></div>
+        </dl>
+        <p class="day__price">8,90 &euro;</p>
+      </div>
+      <div class="day" data-dow="3">
+        <p class="day__name">Mercredi</p>
+        <dl>
+          <div><dt>Soupe</dt><dd>Soupe de lentilles aux légumes racines</dd></div>
+          <div><dt>Plat</dt><dd>Salame piccante à l'origan</dd></div>
+          <div><dt>Allergènes</dt><dd>1, 7, 9</dd></div>
+        </dl>
+        <p class="day__price">8,90 &euro;</p>
+      </div>
+      <div class="day" data-dow="4">
+        <p class="day__name">Jeudi</p>
+        <dl>
+          <div><dt>Soupe</dt><dd>Velouté de petits pois à la menthe</dd></div>
+          <div><dt>Plat</dt><dd>Ortolana à la courgette grillée</dd></div>
+          <div><dt>Allergènes</dt><dd>1, 7</dd></div>
+        </dl>
+        <p class="day__price">8,90 &euro;</p>
+      </div>
+      <div class="day" data-dow="5">
+        <p class="day__name">Vendredi</p>
+        <dl>
+          <div><dt>Soupe</dt><dd>Velouté de potiron aux graines grillées</dd></div>
+          <div><dt>Plat</dt><dd>Pistacchio à la ricotta</dd></div>
+          <div><dt>Allergènes</dt><dd>1, 7, 8</dd></div>
+        </dl>
+        <p class="day__price">8,90 &euro;</p>
+      </div>
+    </div>
+
+    <div class="grid-3 reveal" style="margin-top:clamp(2.2rem,4vw,3.2rem)">
+      <div class="card">
+        <h3>Option sans viande tous les jours</h3>
+        <p>Le plat de la formule est toujours sans viande, ou nous proposons une alternative sans viande au même prix. Il suffit de le dire en commandant.</p>
+      </div>
+      <div class="card">
+        <h3>Formule à emporter</h3>
+        <p>La formule du midi existe aussi à emporter. L'emballage coûte 0,30 &euro;, la soupe est servie dans un pot séparé. Pour le midi, nous conseillons de commander avant 10:30.</p>
+      </div>
+      <div class="card">
+        <h3>Le menu de la semaine</h3>
+        <p>Le menu de la semaine suivante est affiché le jeudi sur la porte et sur l'ardoise du comptoir. La soupe est aussi servie seule à 3,60 &euro;.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ KONFIGURÁTOR PIZZE ============ -->
+<section class="section section--alt" id="konfigurator">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow"><span class="eyebrow__n">03</span>Bon de commande</p>
+        <h2>Votre pizza à composer</h2>
+      </div>
+      <p class="lead">Choisissez la taille, la base, les garnitures et le nombre de pizzas. Le prix se recalcule au fur et à mesure. Un bouton reporte la composition dans le formulaire de réservation ci-dessous.</p>
+    </div>
+
+    <form class="config" id="pizzaConfig" novalidate>
+      <div class="config__sheet">
+        <p class="config__sheet-head">
+          <b>Bon de commande &middot; pizza à composer</b>
+          <span>Prix nets, service compris</span>
+        </p>
+        <fieldset>
+          <legend><span class="num" aria-hidden="true">1</span>Taille</legend>
+          <ul class="choices">
+            <li>
+              <label class="choice">
+                <input type="radio" name="size" value="26" data-price="650" data-mult="1" data-label="26 cm">
+                <span class="box" aria-hidden="true"></span>
+                <span class="txt">26 cm<span class="sub">Pour une personne</span></span>
+                <span class="val">6,50 &euro;</span>
+              </label>
+            </li>
+            <li>
+              <label class="choice">
+                <input type="radio" name="size" value="33" data-price="820" data-mult="1" data-label="33 cm" checked>
+                <span class="box" aria-hidden="true"></span>
+                <span class="txt">33 cm<span class="sub">Taille normale</span></span>
+                <span class="val">8,20 &euro;</span>
+              </label>
+            </li>
+            <li>
+              <label class="choice">
+                <input type="radio" name="size" value="45" data-price="1140" data-mult="1.5" data-label="45 cm">
+                <span class="box" aria-hidden="true"></span>
+                <span class="txt">45 cm<span class="sub">À partager à deux</span></span>
+                <span class="val">11,40 &euro;</span>
+              </label>
+            </li>
+          </ul>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="num" aria-hidden="true">2</span>Base</legend>
+          <ul class="choices">
+            <li>
+              <label class="choice">
+                <input type="radio" name="base" value="tomate" data-price="0" checked>
+                <span class="box" aria-hidden="true"></span>
+                <span class="txt">Tomate</span>
+                <span class="val">inclus</span>
+              </label>
+            </li>
+            <li>
+              <label class="choice">
+                <input type="radio" name="base" value="crème" data-price="40">
+                <span class="box" aria-hidden="true"></span>
+                <span class="txt">Crème</span>
+                <span class="val">+0,40 &euro;</span>
+              </label>
+            </li>
+            <li>
+              <label class="choice">
+                <input type="radio" name="base" value="pesto au basilic" data-price="120">
+                <span class="box" aria-hidden="true"></span>
+                <span class="txt">Pesto au basilic</span>
+                <span class="val">+1,20 &euro;</span>
+              </label>
+            </li>
+          </ul>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="num" aria-hidden="true">3</span>Garnitures <span class="hint">Autant que vous voulez</span></legend>
+          <ul class="choices tops-grid">
+            <li><label class="choice"><input type="checkbox" name="top" value="mozzarella" data-price="90"><span class="box" aria-hidden="true"></span><span class="txt">Mozzarella</span><span class="val">0,90 &euro;</span></label></li>
+            <li><label class="choice"><input type="checkbox" name="top" value="tomates cerises" data-price="80"><span class="box" aria-hidden="true"></span><span class="txt">Tomates cerises</span><span class="val">0,80 &euro;</span></label></li>
+            <li><label class="choice"><input type="checkbox" name="top" value="champignons" data-price="80"><span class="box" aria-hidden="true"></span><span class="txt">Champignons</span><span class="val">0,80 &euro;</span></label></li>
+            <li><label class="choice"><input type="checkbox" name="top" value="salami piquant" data-price="130"><span class="box" aria-hidden="true"></span><span class="txt">Salami piquant</span><span class="val">1,30 &euro;</span></label></li>
+            <li><label class="choice"><input type="checkbox" name="top" value="jambon cru" data-price="160"><span class="box" aria-hidden="true"></span><span class="txt">Jambon cru</span><span class="val">1,60 &euro;</span></label></li>
+            <li><label class="choice"><input type="checkbox" name="top" value="roquette" data-price="70"><span class="box" aria-hidden="true"></span><span class="txt">Roquette</span><span class="val">0,70 &euro;</span></label></li>
+            <li><label class="choice"><input type="checkbox" name="top" value="ricotta" data-price="110"><span class="box" aria-hidden="true"></span><span class="txt">Ricotta</span><span class="val">1,10 &euro;</span></label></li>
+            <li><label class="choice"><input type="checkbox" name="top" value="olives" data-price="80"><span class="box" aria-hidden="true"></span><span class="txt">Olives</span><span class="val">0,80 &euro;</span></label></li>
+            <li><label class="choice"><input type="checkbox" name="top" value="pistaches" data-price="140"><span class="box" aria-hidden="true"></span><span class="txt">Pistaches</span><span class="val">1,40 &euro;</span></label></li>
+            <li><label class="choice"><input type="checkbox" name="top" value="piment" data-price="40"><span class="box" aria-hidden="true"></span><span class="txt">Piment</span><span class="val">0,40 &euro;</span></label></li>
+            <li><label class="choice"><input type="checkbox" name="top" value="maïs" data-price="60"><span class="box" aria-hidden="true"></span><span class="txt">Maïs</span><span class="val">0,60 &euro;</span></label></li>
+            <li><label class="choice"><input type="checkbox" name="top" value="oignon rouge" data-price="50"><span class="box" aria-hidden="true"></span><span class="txt">Oignon rouge</span><span class="val">0,50 &euro;</span></label></li>
+          </ul>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="num" aria-hidden="true">4</span>Nombre de pizzas <span class="hint">Même composition</span></legend>
+          <ul class="choices">
+            <li>
+              <label class="choice">
+                <input type="radio" name="qty" value="1" checked>
+                <span class="box" aria-hidden="true"></span>
+                <span class="txt">1 pizza</span>
+                <span class="val">pour une personne</span>
+              </label>
+            </li>
+            <li>
+              <label class="choice">
+                <input type="radio" name="qty" value="2">
+                <span class="box" aria-hidden="true"></span>
+                <span class="txt">2 pizzas</span>
+                <span class="val">pour deux personnes</span>
+              </label>
+            </li>
+            <li>
+              <label class="choice">
+                <input type="radio" name="qty" value="4">
+                <span class="box" aria-hidden="true"></span>
+                <span class="txt">4 pizzas<span class="sub">Prévenez une heure avant</span></span>
+                <span class="val">pour un groupe</span>
+              </label>
+            </li>
+          </ul>
+        </fieldset>
+
+        <p class="config__foot">La pâte sans gluten coûte 1,50 &euro; de plus par pizza ; il suffit de l'indiquer dans le message du formulaire. La pizza à composer est préparée aux heures de cuisine ; à midi, l'attente peut être plus longue.</p>
+      </div>
+
+      <aside class="summary" aria-label="Récapitulatif de la commande">
+        <h3>Récapitulatif de la commande</h3>
+        <dl>
+          <div class="row"><dt>Taille</dt><dd id="sumSize">33 cm</dd></div>
+          <div class="row"><dt>Base</dt><dd id="sumBaseName">Tomate</dd></div>
+          <div class="row"><dt>Prix de la pizza</dt><dd id="sumBase">8,20 &euro;</dd></div>
+          <div class="row"><dt id="sumTopsLabel">Garnitures (0)</dt><dd id="sumTops">0,00 &euro;</dd></div>
+          <div class="row"><dt>Prix par pizza</dt><dd id="sumUnit">8,20 &euro;</dd></div>
+          <div class="row"><dt>Nombre de pizzas</dt><dd id="sumQty">1</dd></div>
+        </dl>
+        <p class="summary__tops" id="sumTopsList">Pas encore de garniture.</p>
+        <p class="summary__total"><span>Total</span><b id="sumTotal">8,20 &euro;</b></p>
+        <p class="summary__hint" id="sumHint">En 45 cm, les garnitures comptent 1,5 fois.</p>
+        <p class="vh" role="status" aria-live="polite" id="liveTotal">Total 8,20 euros</p>
+        <button class="btn btn--wide" type="button" id="toOrder">Reporter dans la commande</button>
+      </aside>
+    </form>
+  </div>
+</section>
+<!-- ============ PREVÁDZKA ============ -->
+<section class="section" id="prevadzka">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow"><span class="eyebrow__n">04</span>Le lieu</p>
+        <h2>Le lieu, la salle et la cuisine</h2>
+      </div>
+      <p class="lead">Un café de 42 places assises avec une terrasse de 24 places dans la cour. La pâte lève 48 heures au froid, la pizza cuit au four à bois à 430 degrés.</p>
+    </div>
+
+    <div class="split reveal">
+      <div>
+        <p>Le matin, nous fonctionnons comme un café, à partir de onze heures nous servons la formule du midi, l'après-midi et le soir la pizza au four. La cuisine prend les dernières commandes 45 minutes avant la fermeture du café.</p>
+        <ul class="plain-list">
+          <li>
+            <b>Capacité et terrasse</b>
+            <p>42 places à l'intérieur, 24 en terrasse dans la cour. La terrasse est ouverte d'avril à octobre.</p>
+          </li>
+          <li>
+            <b>Commandes à emporter</b>
+            <p>Par téléphone ou via le formulaire. En général en 15 minutes, à midi et le vendredi soir en 25.</p>
+          </li>
+          <li>
+            <b>Grands groupes</b>
+            <p>Au-delà de 8 personnes, réservez au moins la veille. Pour les déjeuners d'entreprise, nous fixons une heure et un menu.</p>
+          </li>
+          <li>
+            <b>Accessibilité</b>
+            <p>L'entrée rue du Tilleul est de plain-pied, une rampe mène de la cour à la terrasse.</p>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <!-- foto z Unsplash: photo-1532460734809-e7f8475ca917 -->
+        <figure class="obraz--foto obraz art art--wide"><img src="/ukazky/kaviaren/foto/kaviaren-f4-1200.webp" srcset="/ukazky/kaviaren/foto/kaviaren-f4-640.webp 640w, /ukazky/kaviaren/foto/kaviaren-f4-1200.webp 1200w" sizes="(min-width: 960px) 600px, 100vw" width="1200" height="900" alt="" loading="lazy" decoding="async"></figure>
+      </div>
+    </div>
+
+    <div class="art-row reveal">
+      <!-- foto z Unsplash: photo-1579751626657-72bc17010498 -->
+      <figure class="obraz--foto obraz art art--dark art--square"><img src="/ukazky/kaviaren/foto/kaviaren-f5-1200.webp" srcset="/ukazky/kaviaren/foto/kaviaren-f5-640.webp 640w, /ukazky/kaviaren/foto/kaviaren-f5-1200.webp 1200w" sizes="(min-width: 960px) 600px, 100vw" width="1200" height="900" alt="" loading="lazy" decoding="async"></figure>
+
+      <!-- foto z Unsplash: photo-1761783768352-e7f42bfa9988 -->
+      <figure class="obraz--foto obraz art art--square"><img src="/ukazky/kaviaren/foto/kaviaren-f6-1200.webp" srcset="/ukazky/kaviaren/foto/kaviaren-f6-640.webp 640w, /ukazky/kaviaren/foto/kaviaren-f6-1200.webp 1200w" sizes="(min-width: 960px) 600px, 100vw" width="1200" height="900" alt="" loading="lazy" decoding="async"></figure>
+
+      <!-- foto z Unsplash: photo-1788108175471-2d8a893df2cb -->
+      <figure class="obraz--foto obraz art art--square"><img src="/ukazky/kaviaren/foto/kaviaren-f7-1200.webp" srcset="/ukazky/kaviaren/foto/kaviaren-f7-640.webp 640w, /ukazky/kaviaren/foto/kaviaren-f7-1200.webp 1200w" sizes="(min-width: 960px) 600px, 100vw" width="1200" height="900" alt="" loading="lazy" decoding="async"></figure>
+    </div>
+
+    <div class="sub-head reveal"><h3>La salle et ceux qui y travaillent</h3></div>
+    <div class="split split--top reveal">
+      <div>
+        <p>La salle principale a de grandes fenêtres sur la rue et une longue table en chêne pour dix personnes, qu'on peut réunir ou séparer. Près de la fenêtre, quatre tables pour deux avec prises ; au fond, un coin plus calme avec des banquettes. Le comptoir est juste à l'entrée : vous récupérez votre commande à emporter sans traverser la salle.</p>
+        <p>La terrasse dans la cour est séparée de la rue par un passage, et aucune voiture n'entre dans la cour. Il y a 90 centimètres entre les tables : un fauteuil roulant ou une poussette passent sans problème.</p>
+
+        <!-- foto z Unsplash: photo-1720694924759-2a2daaa98987 -->
+        <figure class="obraz--foto obraz art art--wide" style="margin-top:1.8rem"><img src="/ukazky/kaviaren/foto/kaviaren-f8-1200.webp" srcset="/ukazky/kaviaren/foto/kaviaren-f8-640.webp 640w, /ukazky/kaviaren/foto/kaviaren-f8-1200.webp 1200w" sizes="(min-width: 960px) 600px, 100vw" width="1200" height="900" alt="" loading="lazy" decoding="async"></figure>
+      </div>
+      <div>
+        <ul class="roles">
+          <li>
+            <b>Barista</b>
+            <p>Le matin, il est à la machine à levier, prépare le café filtre du jour et s'occupe de la mouture et des réglages.</p>
+          </li>
+          <li>
+            <b>Pizzaïolo</b>
+            <p>Il étale la pâte, gère le four à bois et tient le rythme pendant le coup de feu du soir.</p>
+          </li>
+          <li>
+            <b>Cuisine &ndash; préparation</b>
+            <p>Prépare les bases, les légumes et les soupes de la formule du midi, et le matin aussi le petit-déjeuner.</p>
+          </li>
+          <li>
+            <b>Service</b>
+            <p>Il se répartit en deux zones, la salle et la terrasse. À midi, une personne de plus s'occupe des commandes à emporter.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ GALÉRIA PRIESTORU ============ -->
+<section class="section section--dark" id="galeria">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow"><span class="eyebrow__n">05</span>La salle et la terrasse</p>
+        <h2>À quoi ça ressemble chez nous</h2>
+      </div>
+      <p class="lead">La salle compte 42 places, la terrasse dans la cour 24. Sous chaque photo, une information utile pour préparer votre visite.</p>
+    </div>
+
+    <div class="gal reveal">
+      <div class="gal__item">
+        <!-- foto z Unsplash: photo-1579018183467-a60b8dc9dd78 -->
+        <figure class="obraz--foto obraz art art--square"><img src="/ukazky/kaviaren/foto/kaviaren-f9-1200.webp" srcset="/ukazky/kaviaren/foto/kaviaren-f9-640.webp 640w, /ukazky/kaviaren/foto/kaviaren-f9-1200.webp 1200w" sizes="(min-width: 960px) 600px, 100vw" width="1200" height="900" alt="" loading="lazy" decoding="async"></figure>
+        <p class="gal__cap">La table en chêne pour dix personnes se réunit ou se sépare. Près de la fenêtre, quatre tables pour deux avec prise.</p>
+      </div>
+
+      <div class="gal__item">
+        <!-- foto z Unsplash: photo-1726418490645-f5b88d2f18ea -->
+        <figure class="obraz--foto obraz art art--dark art--square"><img src="/ukazky/kaviaren/foto/kaviaren-f10-1200.webp" srcset="/ukazky/kaviaren/foto/kaviaren-f10-640.webp 640w, /ukazky/kaviaren/foto/kaviaren-f10-1200.webp 1200w" sizes="(min-width: 960px) 600px, 100vw" width="1200" height="900" alt="" loading="lazy" decoding="async"></figure>
+        <p class="gal__cap">Le croissant est cuit sur place chaque matin, il coûte 2,10 &euro;. Petit-déjeuner jusqu'à 11:00, le week-end jusqu'à 12:00.</p>
+      </div>
+
+      <div class="gal__item">
+        <!-- foto z Unsplash: photo-1654722440303-caad3a39431c -->
+        <figure class="obraz--foto obraz art art--square"><img src="/ukazky/kaviaren/foto/kaviaren-f11-1200.webp" srcset="/ukazky/kaviaren/foto/kaviaren-f11-640.webp 640w, /ukazky/kaviaren/foto/kaviaren-f11-1200.webp 1200w" sizes="(min-width: 960px) 600px, 100vw" width="1200" height="900" alt="" loading="lazy" decoding="async"></figure>
+        <p class="gal__cap">Une rampe mène de la cour à la terrasse. Les chiens sont les bienvenus en terrasse, nous leur donnons de l'eau sur demande.</p>
+      </div>
+
+      <div class="gal__item">
+        <!-- foto z Unsplash: photo-1598908314732-07113901949e -->
+        <figure class="obraz--foto obraz art art--dark art--square"><img src="/ukazky/kaviaren/foto/kaviaren-f12-1200.webp" srcset="/ukazky/kaviaren/foto/kaviaren-f12-640.webp 640w, /ukazky/kaviaren/foto/kaviaren-f12-1200.webp 1200w" sizes="(min-width: 960px) 600px, 100vw" width="1200" height="900" alt="" loading="lazy" decoding="async"></figure>
+        <p class="gal__cap">La commande à emporter se récupère juste à la porte. À midi et le vendredi soir, comptez jusqu'à 25 minutes ; l'emballage coûte 0,30 &euro;.</p>
+      </div>
+
+      <div class="gal__item">
+        <!-- foto z Unsplash: photo-1763889831889-3f735612ce34 -->
+        <figure class="obraz--foto obraz art art--square"><img src="/ukazky/kaviaren/foto/kaviaren-f13-1200.webp" srcset="/ukazky/kaviaren/foto/kaviaren-f13-640.webp 640w, /ukazky/kaviaren/foto/kaviaren-f13-1200.webp 1200w" sizes="(min-width: 960px) 600px, 100vw" width="1200" height="900" alt="" loading="lazy" decoding="async"></figure>
+        <p class="gal__cap">Il y a des prises à la grande table et près de la fenêtre. Entre 11:00 et 14:30, merci de laisser les grandes tables pour les repas.</p>
+      </div>
+
+      <div class="gal__item">
+        <!-- foto z Unsplash: photo-1571757392712-7c1052de7ce5 -->
+        <figure class="obraz--foto obraz art art--dark art--square"><img src="/ukazky/kaviaren/foto/kaviaren-f14-1200.webp" srcset="/ukazky/kaviaren/foto/kaviaren-f14-640.webp 640w, /ukazky/kaviaren/foto/kaviaren-f14-1200.webp 1200w" sizes="(min-width: 960px) 600px, 100vw" width="1200" height="900" alt="" loading="lazy" decoding="async"></figure>
+        <p class="gal__cap">La taille 45 cm coûte 3,20 &euro; de plus pour chaque pizza de la carte. Votre propre composition se fait dans le configurateur.</p>
+      </div>
+    </div>
+
+    <div class="hero__cta" style="margin-top:clamp(2.2rem,4vw,3rem)">
+      <a class="btn btn--accent-light" href="#objednavka">Commander</a>
+      <span class="ukazka-kontakt" title="Site d'exemple : le numéro est volontairement omis pour que personne n'appelle un numéro qui n'est pas le sien.">votre numéro ici</span>
+    </div>
+  </div>
+</section>
+<!-- ============ DENNÝ RYTMUS ============ -->
+<section class="section section--alt" id="rytmus">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow"><span class="eyebrow__n">06</span>La journée type</p>
+        <h2>Le rythme de la journée</h2>
+      </div>
+      <p class="lead">Café, déjeuners et four du soir se succèdent à heures fixes. De quoi organiser votre visite et le retrait de votre commande.</p>
+    </div>
+
+    <ol class="rhythm reveal">
+      <li>
+        <b>7:30</b>
+        <div>
+          <h3>Ouverture</h3>
+          <p>Première tournée de café filtre, machine à levier réglée sur l'assemblage du jour. Les viennoiseries du matin sont au comptoir jusqu'à épuisement.</p>
+        </div>
+      </li>
+      <li>
+        <b>8:00</b>
+        <div>
+          <h3>Petit-déjeuner complet</h3>
+          <p>Œufs brouillés, pain au levain, yaourt et granola, porridge. La carte du petit-déjeuner est servie jusqu'à 11:00, le week-end jusqu'à 12:00.</p>
+        </div>
+      </li>
+      <li>
+        <b>11:00</b>
+        <div>
+          <h3>La formule du midi démarre</h3>
+          <p>Soupe, plat et boisson à 8,90 &euro;. Pour une commande à emporter, mieux vaut commander avant 10:30 pour ne pas attendre.</p>
+        </div>
+      </li>
+      <li>
+        <b>14:30</b>
+        <div>
+          <h3>Fin du service du midi</h3>
+          <p>Les grandes tables se libèrent, le lieu repasse en mode café. Soupes et salades tant qu'il en reste.</p>
+        </div>
+      </li>
+      <li>
+        <b>17:00</b>
+        <div>
+          <h3>Le four à plein régime</h3>
+          <p>Le four à bois tient 430 degrés, la pizza est prête en 90 secondes. Le vendredi et le samedi, la réservation est conseillée.</p>
+        </div>
+      </li>
+      <li>
+        <b>21:15</b>
+        <div>
+          <h3>Dernière commande en cuisine</h3>
+          <p>Le vendredi et le samedi jusqu'à 22:15. Ensuite, le café ne sert plus que boissons et desserts jusqu'à la fermeture.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+<!-- ============ AKO SA K NÁM DOSTANETE ============ -->
+<section class="section" id="doprava">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow"><span class="eyebrow__n">07</span>Comment venir</p>
+        <h2>Nous trouver</h2>
+      </div>
+      <p class="lead">Nous sommes à l'angle de la rue du Tilleul et de la rue du Verger, avec une entrée directe rue du Tilleul. La terrasse est dans la cour derrière le bâtiment, accessible par le passage à côté de l'entrée.</p>
+    </div>
+
+    <div class="split reveal">
+      <div>
+        <p style="margin:1.2rem 0 0"><a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=8+rue+du+Tilleul%2C+44000+Nantes" target="_blank" rel="noopener">Ouvrir le 8, rue du Tilleul sur la carte</a></p>
+      </div>
+
+      <div>
+        <ul class="plain-list" style="margin-top:0">
+          <li>
+            <b>En bus</b>
+            <p>L'arrêt le plus proche est à 30 mètres de l'entrée, rue du Tilleul, du même côté : pas de rue à traverser. Depuis l'arrêt, allez vers l'angle de la rue du Verger.</p>
+          </li>
+          <li>
+            <b>En voiture</b>
+            <p>On ne peut pas s'arrêter devant le café ; les places libres les plus proches sont rue du Verger. En semaine de 8:00 à 18:00, elles sont payantes, le soir et le week-end gratuites. Pour récupérer une commande, un arrêt rapide est possible dans le passage de la cour.</p>
+          </li>
+          <li>
+            <b>À vélo</b>
+            <p>Un range-vélos de six places se trouve à l'entrée. Une trottinette ou un vélo pliant peuvent rester dans le passage, mais pas dans l'allée entre les tables.</p>
+          </li>
+          <li>
+            <b>Accessibilité</b>
+            <p>L'entrée depuis la rue est de plain-pied, la porte offre un passage de 90 cm. Une rampe mène de la cour à la terrasse. Les toilettes accessibles sont au rez-de-chaussée, juste derrière le comptoir.</p>
+          </li>
+          <li>
+            <b>Avec des enfants</b>
+            <p>Deux chaises hautes et une table à langer aux toilettes. Près de la fenêtre, on peut garer une poussette sans gêner le passage.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ OTVÁRACIE HODINY ============ -->
+<section class="section section--alt" id="hodiny">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow"><span class="eyebrow__n">08</span>Horaires du lieu</p>
+        <h2>Horaires d'ouverture</h2>
+      </div>
+      <p class="lead">La cuisine prend les dernières commandes 45 minutes avant la fermeture du café. Les changements les jours fériés sont annoncés à l'avance sur la porte.</p>
+    </div>
+
+    <div class="hours-wrap reveal">
+      <div>
+        <p class="status" id="statusBadge">
+          <span class="status__dot" aria-hidden="true"></span>
+          <span id="statusText">Les horaires figurent dans le tableau</span>
+        </p>
+        <div class="table-scroll">
+          <table class="hours">
+            <caption>La formule du midi est servie du lundi au vendredi de 11:00 à 14:30.</caption>
+            <thead>
+              <tr><th scope="col">Jour</th><th scope="col">Café</th><th scope="col">Cuisine</th></tr>
+            </thead>
+            <tbody>
+              <tr data-dow="1"><th scope="row">Lundi</th><td>7:30 &ndash; 22:00</td><td>11:00 &ndash; 21:15</td></tr>
+              <tr data-dow="2"><th scope="row">Mardi</th><td>7:30 &ndash; 22:00</td><td>11:00 &ndash; 21:15</td></tr>
+              <tr data-dow="3"><th scope="row">Mercredi</th><td>7:30 &ndash; 22:00</td><td>11:00 &ndash; 21:15</td></tr>
+              <tr data-dow="4"><th scope="row">Jeudi</th><td>7:30 &ndash; 22:00</td><td>11:00 &ndash; 21:15</td></tr>
+              <tr data-dow="5"><th scope="row">Vendredi</th><td>7:30 &ndash; 23:00</td><td>11:00 &ndash; 22:15</td></tr>
+              <tr data-dow="6"><th scope="row">Samedi</th><td>9:00 &ndash; 23:00</td><td>12:00 &ndash; 22:15</td></tr>
+              <tr data-dow="0"><th scope="row">Dimanche</th><td>9:00 &ndash; 21:00</td><td>12:00 &ndash; 20:15</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <h3>Infos pratiques</h3>
+        <ul>
+          <li>La formule du midi est servie de 11:00 à 14:30 ou jusqu'à épuisement.</li>
+          <li>Petit-déjeuner jusqu'à 11:00, le week-end jusqu'à 12:00.</li>
+          <li>Les commandes à emporter sont en général prêtes en 15 minutes.</li>
+          <li>La terrasse est ouverte d'avril à octobre, selon la météo.</li>
+          <li>Groupes de plus de 8 personnes : réservation au moins la veille.</li>
+          <li>Paiement par carte, en espèces et en titres-restaurant.</li>
+          <li>Wifi disponible, le mot de passe est sur la table.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid-3 reveal" style="margin-top:clamp(2.2rem,4vw,3.2rem)">
+      <div class="card">
+        <h3>Jours fériés et été</h3>
+        <p>Les jours fériés, horaires du week-end, donc à partir de 9:00. En juillet et août, la terrasse ouvre dès 10:00 et la formule du midi est servie une demi-heure de plus.</p>
+      </div>
+      <div class="card">
+        <h3>Affluence et attente</h3>
+        <p>Le plus de monde, c'est entre 12:00 et 13:00, puis le vendredi après 18:30. À ces heures-là, nous conseillons de réserver ou de commander à l'avance.</p>
+      </div>
+      <div class="card">
+        <h3>Travailler avec un ordinateur portable</h3>
+        <p>Le matin et l'après-midi, à la grande table et près de la fenêtre, il y a une prise à chaque place. Entre 11:00 et 14:30, merci de laisser les grandes tables pour les repas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ POUKAZY, FIRMY A SKUPINY ============ -->
+<section class="section section--dark" id="akcie">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow"><span class="eyebrow__n">09</span>Bons cadeaux et événements</p>
+        <h2>Bons cadeaux, déjeuners d'entreprise et privatisations</h2>
+      </div>
+      <p class="lead">Le bon cadeau s'achète au comptoir pendant les heures d'ouverture. Les déjeuners d'entreprise et les privatisations se règlent via le formulaire, pour que vous ayez les conditions par écrit.</p>
+    </div>
+
+    <div class="split reveal">
+      <div>
+        <ul class="plain-list" style="margin-top:0">
+          <li>
+            <b>Bon cadeau</b>
+            <p>D'une valeur de 20, 30 ou 50 &euro;. Valable 12 mois à compter de l'émission sur toute la carte, café en grains compris. Établi sur-le-champ, nominatif ou non. Il n'est pas échangeable contre des espèces, le solde reste dessus jusqu'à épuisement.</p>
+          </li>
+          <li>
+            <b>Déjeuners d'entreprise</b>
+            <p>Nous fixons une heure, 11:30 ou 12:30, le menu de la semaine à l'avance et une facture mensuelle au lieu de payer chaque repas. Idéal à partir de quatre personnes par jour.</p>
+          </li>
+          <li>
+            <b>Réservation de groupe à partir de 9 personnes</b>
+            <p>Vous choisissez parmi trois menus préparés, pour que la cuisine puisse servir tout le monde en même temps. Nous confirmons la réservation par téléphone la veille et pouvons partager l'addition par personne si c'est convenu à l'avance.</p>
+          </li>
+          <li>
+            <b>Privatisation de tout le lieu</b>
+            <p>Nous privatisons tout le café le dimanche à partir de 18:00 et le lundi. Capacité : 42 places à l'intérieur et 24 en terrasse. Nous fixons le menu, l'horaire et le service ; l'acompte est de 30 % du montant convenu.</p>
+          </li>
+        </ul>
+        <div class="hero__cta" style="margin-top:2rem">
+          <a class="btn btn--accent-light" href="#objednavka">Commander</a>
+          <a class="btn btn--light" href="#podmienky">Conditions et annulation</a>
+        </div>
+      </div>
+
+      <div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ REZERVÁCIA A OBJEDNÁVKA ============ -->
+<section class="section" id="objednavka">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow"><span class="eyebrow__n">10</span>Réservation et commande</p>
+        <h2>Réservation de table et commande à emporter</h2>
+      </div>
+      <p class="lead">Remplissez le formulaire et nous vous répondons sous 24 heures. Pour une commande à emporter, indiquez l'heure à laquelle elle doit être prête. Si vous avez besoin d'une réponse immédiate, appelez-nous.</p>
+    </div>
+
+    <div class="order">
+      <form class="form-card" id="orderForm" novalidate>
+        <div class="field-grid">
+          <div class="field field--full">
+            <label for="typ">Type de demande <span class="req" aria-hidden="true">*</span></label>
+            <select id="typ" name="typ" required>
+              <option value="Réservation de table">Réservation de table</option>
+              <option value="Commandes à emporter">Commandes à emporter</option>
+              <option value="Formule du midi">Formule du midi</option>
+              <option value="Groupe de plus de 8 personnes">Groupe de plus de 8 personnes</option>
+              <option value="Déjeuner d'entreprise">Déjeuner d'entreprise</option>
+              <option value="Bon cadeau">Bon cadeau</option>
+              <option value="Privatisation">Privatisation</option>
+              <option value="Nous rejoindre">Nous rejoindre</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="meno">Nom et prénom <span class="req" aria-hidden="true">*</span></label>
+            <input id="meno" name="meno" type="text" autocomplete="name" required>
+          </div>
+
+          <div class="field">
+            <label for="tel">Téléphone <span class="req" aria-hidden="true">*</span></label>
+            <input id="tel" name="tel" type="tel" autocomplete="tel" required>
+          </div>
+
+          <div class="field">
+            <label for="datum">Date</label>
+            <input id="datum" name="datum" type="date">
+          </div>
+
+          <div class="field">
+            <label for="cas">Heure</label>
+            <input id="cas" name="cas" type="time" value="18:30">
+          </div>
+
+          <div class="field">
+            <label for="osoby">Nombre de personnes</label>
+            <select id="osoby" name="osoby">
+              <option>1</option><option selected>2</option><option>3</option><option>4</option>
+              <option>5</option><option>6</option><option>7</option><option>8</option>
+              <option>9 et plus</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="miesto">Place souhaitée</label>
+            <select id="miesto" name="miesto">
+              <option>Pas de préférence</option>
+              <option>À l'intérieur</option>
+              <option>En terrasse</option>
+            </select>
+          </div>
+
+          <div class="field field--full">
+            <label for="poznamka">Message <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="poznamka" name="poznamka" rows="4" required></textarea>
+            <span class="field__hint">La composition du bon de commande s'ajoute ici quand vous cliquez sur le bouton Reporter dans la commande.</span>
+          </div>
+        </div>
+
+        <div class="form-foot">
+          <button class="btn" type="submit">Envoyer la demande</button>
+          <p>Le message arrive dans la boîte de l'établissement. Nous répondons sous 24 heures, souvent plus vite pendant les heures d'ouverture.</p>
+        </div>
+
+        <div class="form-note" id="formNote" role="status" aria-live="polite">
+          <h3>État de l'envoi</h3>
+          <p id="formNoteText">Merci de compléter les informations manquantes.</p>
+        </div>
+      </form>
+
+      <div class="aside-list">
+        <div class="aside-box">
+          <h3>Téléphone</h3>
+          <p><span class="big"><span class="ukazka-kontakt" title="Site d'exemple : le numéro est volontairement omis pour que personne n'appelle un numéro qui n'est pas le sien.">votre numéro ici</span></span>Si nous sommes au four, nous vous rappelons. Réservations et commandes à emporter pendant les heures d'ouverture.</p>
+        </div>
+        <div class="aside-box">
+          <h3>Réponse au message</h3>
+          <p>Le message du formulaire arrive dans la boîte de l'établissement et nous y répondons sous 24 heures. La réservation n'est valable qu'après notre confirmation.</p>
+        </div>
+        <div class="aside-box">
+          <h3>Déjeuners d'entreprise</h3>
+          <p>Pour un déjeuner régulier de bureau, nous fixons l'heure, le menu et une facture mensuelle. Indiquez le nombre de personnes dans le message.</p>
+        </div>
+        <div class="aside-box">
+          <h3>Annulation d'une réservation</h3>
+          <p>Nous gardons la table 20 minutes après l'heure convenue. Pour la modifier, un appel suffit.</p>
+        </div>
+        <div class="aside-box">
+          <h3>Quoi écrire dans le message</h3>
+          <p>Une chaise haute, une allergie selon le numéro de la carte, une pâte sans gluten pour 1,50 &euro;, un anniversaire ou l'heure de retrait de la commande à emporter.</p>
+        </div>
+        <div class="aside-box">
+          <h3>Paiement</h3>
+          <p>Carte, espèces et titres-restaurant. Avec un titre-restaurant, nous ne rendons pas la monnaie ; les entreprises reçoivent une facture mensuelle à 14 jours.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ ČASTÉ OTÁZKY ============ -->
+<section class="section section--alt" id="otazky">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow"><span class="eyebrow__n">11</span>Questions fréquentes</p>
+        <h2>Questions fréquentes et réponses</h2>
+      </div>
+      <p class="lead">Si vous ne trouvez pas la réponse ici, écrivez-nous via le formulaire ou appelez-nous.</p>
+    </div>
+
+    <div class="faq reveal">
+      <div>
+        <h3>Faut-il réserver une table ?</h3>
+        <p>En semaine le matin, en général non. Le vendredi et le samedi après 18:00 et le midi entre 12:00 et 13:00, la réservation est conseillée, sinon l'attente peut être de 15 à 20 minutes.</p>
+      </div>
+      <div>
+        <h3>Avez-vous une pizza sans gluten ?</h3>
+        <p>Oui, la pâte sans gluten coûte 1,50 &euro; de plus et nous l'étalons sur une planche séparée. La cuisine n'est cependant pas sans gluten : nous ne pouvons pas exclure des traces de farine dans l'air, alors en cas d'allergie sévère, dites-le toujours au service.</p>
+      </div>
+      <div>
+        <h3>Avez-vous quelque chose pour les végans ?</h3>
+        <p>La pizza aux légumes sans fromage est végane, tout comme la salade de courgette rôtie sans ricotta et le porridge à l'eau. Pour le café, nous avons des boissons à l'avoine et à l'amande pour 0,40 &euro; de plus.</p>
+      </div>
+      <div>
+        <h3>Peut-on payer par carte et en titres-restaurant ?</h3>
+        <p>Oui : par carte, en espèces et en titres-restaurant. Nous pouvons partager l'addition ; pour un groupe de plus de 8 personnes, merci de le convenir avant de commander.</p>
+      </div>
+      <div>
+        <h3>Puis-je venir avec mon chien ?</h3>
+        <p>En terrasse, sans problème. À l'intérieur, en dehors du service du midi et avec l'accord du service, si le chien reste près de la table. Nous lui donnons de l'eau sur demande.</p>
+      </div>
+      <div>
+        <h3>Livrez-vous à domicile ?</h3>
+        <p>Non, nous ne livrons pas. Tout se fait à emporter : la commande est en général prête en 15 minutes, en période de pointe en 25. Une pizza à emporter se mange de préférence dans la demi-heure.</p>
+      </div>
+      <div>
+        <h3>Peut-on travailler avec un ordinateur portable ?</h3>
+        <p>Oui, le wifi est gratuit et il y a des prises à la grande table et près de la fenêtre. Entre 11:00 et 14:30, merci de libérer les grandes tables pour les repas ; à cette heure-là, le coin du fond est plus calme.</p>
+      </div>
+      <div>
+        <h3>Peut-on privatiser tout le lieu ?</h3>
+        <p>Oui, le dimanche à partir de 18:00 et tout le lundi. Nous fixons le menu, l'horaire et le service ; l'acompte est de 30 % du montant convenu. Écrivez-nous via le formulaire en choisissant le type de demande Privatisation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PODMIENKY ============ -->
+<section class="section" id="podmienky">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow"><span class="eyebrow__n">12</span>Conditions</p>
+        <h2>Réservation, annulation et paiement</h2>
+      </div>
+      <p class="lead">Les règles sont les mêmes pour les particuliers et les groupes ; seuls les délais d'annulation changent.</p>
+    </div>
+
+    <div class="grid-3 reveal">
+      <div class="card">
+        <h3>Réservation</h3>
+        <p>Nous gardons la table 20 minutes après l'heure convenue. Si vous êtes en retard, appelez-nous et nous la gardons plus longtemps si l'affluence le permet.</p>
+        <p>Les réservations sont confirmées par téléphone, nous répondons aux messages du formulaire sous 24 heures. Sans notre confirmation, la réservation n'est pas valable.</p>
+      </div>
+      <div class="card">
+        <h3>Annulation</h3>
+        <p>Une réservation ordinaire s'annule à tout moment sans frais. Pour un groupe de plus de 8 personnes, merci d'annuler au plus tard 24 heures avant.</p>
+        <p>Pour une privatisation, l'acompte est remboursé intégralement jusqu'à 7 jours avant la date ; ensuite, il couvre les ingrédients déjà achetés.</p>
+      </div>
+      <div class="card">
+        <h3>Paiement</h3>
+        <p>Carte, espèces et titres-restaurant. Avec un titre-restaurant, nous ne rendons pas la monnaie.</p>
+        <p>Le service est compris dans le prix, le pourboire est libre. Les entreprises reçoivent une facture mensuelle à 14 jours.</p>
+      </div>
+      <div class="card">
+        <h3>Commandes à emporter</h3>
+        <p>La commande est prête à l'heure convenue. Si vous ne la récupérez pas dans les 30 minutes, nous ne garantissons plus qu'elle soit chaude.</p>
+        <p>L'emballage coûte 0,30 &euro;. Nous remplissons volontiers votre propre contenant, s'il est propre et assez grand.</p>
+      </div>
+      <div class="card">
+        <h3>Allergènes et ingrédients</h3>
+        <p>Les numéros d'allergènes figurent à chaque ligne de la carte et pour chaque jour de la formule du midi ; la liste se trouve <a href="#ponuka">sous la carte</a>. Le service vous détaille aussi la composition des plats.</p>
+        <p>Les ingrédients changent au fil des saisons : les fruits du dessert ou les légumes de la salade peuvent varier.</p>
+      </div>
+      <div class="card">
+        <h3>Sur place</h3>
+        <p>On ne fume pas à l'intérieur ; en terrasse, c'est autorisé au fond, le long du mur.</p>
+        <p>Pas de nourriture ni de boissons apportées de l'extérieur, sauf les repas pour bébé et un gâteau d'anniversaire convenu à l'avance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ KARIÉRA ============ -->
+<section class="section section--alt" id="kariera">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow"><span class="eyebrow__n">13</span>Nous recrutons</p>
+        <h2>Nous rejoindre</h2>
+      </div>
+      <p class="lead">L'expérience est un plus, pas une obligation : nous vous formons sur place. Écrivez-nous quelques lignes via le formulaire en choisissant le type de demande Nous rejoindre.</p>
+    </div>
+
+    <div class="split split--top reveal">
+      <div>
+        <ul class="jobs">
+          <li>
+            <div>
+              <h3>Barista</h3>
+              <p>Postes du matin et de l'après-midi. Préparation du café, réglage du moulin, entretien de la machine et du comptoir. Nous cherchons quelqu'un qui aime le rythme et n'a pas peur de parler aux gens.</p>
+            </div>
+            <span class="tag">Temps plein</span>
+          </li>
+          <li>
+            <div>
+              <h3>Commis de cuisine</h3>
+              <p>Préparation des légumes et des bases, service de la formule du midi, propreté de la cuisine. Compatible avec les études, horaires à convenir.</p>
+            </div>
+            <span class="tag">Week-ends</span>
+          </li>
+          <li>
+            <div>
+              <h3>Service</h3>
+              <p>Salle et terrasse, prise de commandes, encaissement et remise des commandes à emporter. Il faut parler français et avoir envie d'apprendre la carte.</p>
+            </div>
+            <span class="tag">Temps partiel</span>
+          </li>
+          <li>
+            <div>
+              <h3>Pizzaïolo &ndash; formation au four</h3>
+              <p>Étaler la pâte et cuire au four à bois. Si vous avez déjà travaillé au four, vous nous le montrez lors d'un service d'essai. Sinon, nous vous apprenons tout.</p>
+            </div>
+            <span class="tag">Temps plein</span>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="card">
+          <h3>Ce que nous offrons</h3>
+          <p>Planning des services deux semaines à l'avance, pour pouvoir organiser sa vie en dehors du travail.</p>
+          <p>Repas et boissons pendant le service, un paquet de café en grains chaque mois pour la maison.</p>
+          <p>Formation au café et au four, dégustations ensemble chez le torréfacteur.</p>
+          <p>Le café est fermé les jours fériés annoncés sur la porte.</p>
+        </div>
+        <div class="card" style="margin-top:1.2rem">
+          <h3>Comment postuler</h3>
+          <p>Dans le formulaire, choisissez le type de demande Nous rejoindre et indiquez le poste qui vous intéresse et votre date de disponibilité. Pas besoin de CV : quelques phrases et un téléphone suffisent.</p>
+          <p>Nous répondons sous 24 heures et proposons un service d'essai sous trois jours. Le service d'essai est rémunéré.</p>
+        </div>
+        <div class="hero__cta" style="margin-top:1.4rem">
+          <a class="btn" href="#objednavka">Écrire via le formulaire</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ KONTAKT ============ -->
+<section class="section section--dark" id="kontakt">
+  <div class="wrap contact">
+    <div>
+      <p class="eyebrow"><span class="eyebrow__n">14</span>Contact</p>
+      <h2>8, rue du Tilleul, Nantes</h2>
+      <p class="lead">L'entrée est rue du Tilleul, la terrasse se trouve dans la cour. L'arrêt de tram est à 30 mètres de l'entrée, on peut se garer rue du Verger.</p>
+      <dl class="contact-list">
+        <div>
+          <dt>Adresse</dt>
+          <dd>8, rue du Tilleul, 44000 Nantes</dd>
+        </div>
+        <div>
+          <dt>Téléphone</dt>
+          <dd><span class="ukazka-kontakt" title="Site d'exemple : le numéro est volontairement omis pour que personne n'appelle un numéro qui n'est pas le sien.">votre numéro ici</span><small>Réservations et commandes à emporter pendant les heures d'ouverture.</small></dd>
+        </div>
+        <div>
+          <dt>Par écrit</dt>
+          <dd><a href="#objednavka">Formulaire de contact</a><small>Le message arrive dans la boîte de l'établissement, réponse sous 24 heures.</small></dd>
+        </div>
+        <div>
+          <dt>Ouvert</dt>
+          <dd>Lun. &ndash; jeu. 7:30 &ndash; 22:00<small>ven. 7:30 &ndash; 23:00, sam. 9:00 &ndash; 23:00, dim. 9:00 &ndash; 21:00</small></dd>
+        </div>
+        <div>
+          <dt>Aujourd'hui</dt>
+          <dd id="contactToday">Voir les horaires ci-dessus</dd>
+        </div>
+      </dl>
+
+      <div class="sub-head"><h3>Suivez-nous</h3></div>
+      <ul class="social">
+        <li><b>Instagram</b>@cafeletilleul &ndash; la formule du midi chaque matin</li>
+        <li><b>Facebook</b>Café Le Tilleul &ndash; changements d'horaires et privatisations</li>
+        <li><b>Newsletter</b>une fois par mois, inscription au comptoir</li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="art art--tall">
+        <span class="art__l art__l--grid" aria-hidden="true"></span>
+        <span class="art__l art__l--warm" aria-hidden="true"></span>
+        <span class="art__l art__l--rule" aria-hidden="true"></span>
+        <span class="art__l art__l--grain" aria-hidden="true"></span>
+        <span class="art__ring" aria-hidden="true"></span>
+        <span class="art__ring art__ring--sm" aria-hidden="true"></span>
+        <div class="art__in">
+          <p class="art__eyebrow">Nous trouver</p>
+          <p class="art__word">8, rue du Tilleul<br>44000 Nantes</p>
+          <ul class="art__rows">
+            <li><b>Lun. &ndash; jeu.</b><span>7:30 &ndash; 22:00</span></li>
+            <li><b>Vendredi</b><span>7:30 &ndash; 23:00</span></li>
+            <li><b>Samedi</b><span>9:00 &ndash; 23:00</span></li>
+            <li><b>Dimanche</b><span>9:00 &ndash; 21:00</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<!-- ============ AUTOR UKÁŽKY — JEDINÉ SKUTOČNÉ ÚDAJE NA STRÁNKE ============ -->
+<aside class="author" id="autor" aria-labelledby="autorTitle">
+  <div class="wrap">
+    <div class="author__in">
+      <p class="author__tag">Auteur de l'exemple</p>
+      <h2 id="autorTitle">Ce site vous plaît ?</h2>
+      <p class="author__lead">Le Tilleul est un lieu inventé ; toute la page a été conçue et développée par Apoliak. Je crée le même site pour votre entreprise, selon ce que vous proposez et à qui vous le vendez. Les informations de ce bloc, contrairement au reste de la page, sont réelles.</p>
+      <ul class="author__points">
+        <li><b>Dès 390 &euro;</b><span>Site d'une page sur mesure, prix selon le contenu</span></li>
+        <li><b>Sous 3 jours</b><span>Une première maquette, à voir sur votre propre lien</span></li>
+        <li><b>Gratuit</b><span>La consultation est gratuite et sans engagement</span></li>
+      </ul>
+      <dl class="author__contacts">
+        <div>
+          <dt>Téléphone</dt>
+          <dd><span class="ukazka-kontakt" title="Site d'exemple : le numéro est volontairement omis pour que personne n'appelle un numéro qui n'est pas le sien.">votre numéro ici</span><br></dd>
+        </div>
+        <div>
+          <dt>E-mail</dt>
+          <dd><a href="mailto:kontakt@apoliak.online">kontakt@apoliak.online</a></dd>
+        </div>
+        <div>
+          <dt>Site</dt>
+          <dd><a href="https://apoliak.online/fr/" target="_blank" rel="noopener">apoliak.online</a></dd>
+        </div>
+      </dl>
+      <p class="author__price">Sites sur mesure dès 390 &euro;, première maquette sous 3 jours. Consultation gratuite et sans engagement &mdash; écrivez-moi ou appelez-moi.</p>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ PÄTA ============ -->
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#top">
+          <span class="brand__name">Le Tilleul</span> <span class="brand__sub">Café et pizzeria</span>
+        </a>
+        <p style="margin-top:1rem;max-width:32ch">8, rue du Tilleul, 44000 Nantes<br>Ouvert tous les jours dès 7:30, le week-end dès 9:00.<br><span class="ukazka-kontakt" title="Site d'exemple : le numéro est volontairement omis pour que personne n'appelle un numéro qui n'est pas le sien.">votre numéro ici</span></p>
+      </div>
+      <nav aria-label="Liens du pied de page">
+        <ul class="foot-links">
+          <li><a href="#ponuka">Carte et prix</a></li>
+          <li><a href="#denne">Formule du midi</a></li>
+          <li><a href="#konfigurator">Pizza à composer</a></li>
+          <li><a href="#prevadzka">Le lieu</a></li>
+          <li><a href="#rytmus">Le rythme de la journée</a></li>
+          <li><a href="#doprava">Nous trouver</a></li>
+          <li><a href="#hodiny">Horaires d'ouverture</a></li>
+          <li><a href="#akcie">Bons cadeaux et événements</a></li>
+          <li><a href="#objednavka">Réservation</a></li>
+          <li><a href="#otazky">Questions fréquentes</a></li>
+          <li><a href="#podmienky">Conditions et annulation</a></li>
+          <li><a href="#kariera">Nous rejoindre</a></li>
+          <li><a href="#kontakt">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <p class="foot-note">
+      <span>Le Tilleul est un lieu inventé. Toutes les informations de cette page sont fictives.</span>
+      <span>Site d'exemple conçu et développé par Apoliak &middot; <a href="https://apoliak.online/fr/" target="_blank" rel="noopener">apoliak.online</a> &middot; <span class="ukazka-kontakt" title="Site d'exemple : le numéro est volontairement omis pour que personne n'appelle un numéro qui n'est pas le sien.">votre numéro ici</span></span>
+    </p>
+  </div>
+</footer>
+
+<!-- ============ SPODNÝ PÁSIK UKÁŽKY ============ -->
+<div class="demobar" id="demobar">
+  <div class="wrap demobar__in">
+    <span class="demobar__tag">Site d'exemple</span>
+    <span class="demobar__claim">Je vous fais un site comme celui-ci.</span>
+    <span class="ukazka-kontakt" title="Site d'exemple : le numéro est volontairement omis pour que personne n'appelle un numéro qui n'est pas le sien.">votre numéro ici</span>
+    <a href="https://apoliak.online/fr/" target="_blank" rel="noopener">apoliak.online</a>
+  </div>
+</div>
+<script>
+(function(){
+  "use strict";
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Výška spodného pásika ---------- */
+  var demobar = document.getElementById('demobar');
+  function syncBar(){
+    document.documentElement.style.setProperty('--bar-h', Math.ceil(demobar.getBoundingClientRect().height) + 'px');
+  }
+  syncBar();
+  window.addEventListener('resize', syncBar);
+  window.addEventListener('load', syncBar);
+
+  /* ---------- Mobilná navigácia ---------- */
+  var navToggle = document.getElementById('navToggle');
+  var mainnav = document.getElementById('mainnav');
+  function closeNav(){
+    navToggle.setAttribute('aria-expanded','false');
+    mainnav.removeAttribute('data-open');
+  }
+  navToggle.addEventListener('click', function(){
+    var open = navToggle.getAttribute('aria-expanded') === 'true';
+    navToggle.setAttribute('aria-expanded', String(!open));
+    if(open){ mainnav.removeAttribute('data-open'); } else { mainnav.setAttribute('data-open','true'); }
+  });
+  mainnav.addEventListener('click', function(e){
+    if(e.target.closest('a')) closeNav();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closeNav();
+  });
+  window.addEventListener('resize', function(){
+    if(window.innerWidth > 1000) closeNav();
+  });
+
+  /* ---------- Jemný nábeh sekcií ---------- */
+  var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if(!reduce && 'IntersectionObserver' in window){
+    var revObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          en.target.classList.add('is-in');
+          revObs.unobserve(en.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
+    reveals.forEach(function(el){ revObs.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('is-in'); });
+  }
+
+  /* ---------- Dnešný deň a stav prevádzky ---------- */
+  var today = new Date().getDay();   /* 0 = nedeľa */
+  var OPEN = {
+    0:[540,1260], 1:[450,1320], 2:[450,1320], 3:[450,1320],
+    4:[450,1320], 5:[450,1380], 6:[540,1380]
+  };
+  var DAY_ACC = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+
+  function hhmm(m){
+    var h = Math.floor(m/60), mm = m % 60;
+    return h + ':' + (mm < 10 ? '0' + mm : mm);
+  }
+
+  (function(){
+    var now = new Date();
+    var mins = now.getHours()*60 + now.getMinutes();
+    var span = OPEN[today];
+    var isOpen = mins >= span[0] && mins < span[1];
+    var text = document.getElementById('statusText');
+
+    if(isOpen){
+      text.textContent = 'Ouvert, aujourd\'hui jusqu\'à ' + hhmm(span[1]);
+    } else if(mins < span[0]){
+      text.textContent = 'Fermé, ouverture aujourd\'hui à ' + hhmm(span[0]);
+    } else {
+      var nx = (today + 1) % 7;
+      text.textContent = 'Fermé, ouverture ' + DAY_ACC[nx] + ' à ' + hhmm(OPEN[nx][0]);
+    }
+
+    var row = document.querySelector('table.hours tr[data-dow="' + today + '"]');
+    if(row) row.setAttribute('data-today','true');
+
+    var dayBlock = document.querySelector('.day[data-dow="' + today + '"]');
+    if(dayBlock){
+      dayBlock.setAttribute('data-today','true');
+      var mark = document.createElement('span');
+      mark.className = 'day__today';
+      mark.textContent = 'aujourd\'hui';
+      dayBlock.querySelector('.day__name').appendChild(mark);
+    }
+
+    var ct = document.getElementById('contactToday');
+    if(ct) ct.textContent = hhmm(span[0]) + ' – ' + hhmm(span[1]) + (isOpen ? ', ouvert en ce moment' : ', fermé en ce moment');
+  })();
+
+  /* ---------- Konfigurátor pizze ---------- */
+  var cfg = document.getElementById('pizzaConfig');
+  var sumSize = document.getElementById('sumSize');
+  var sumBaseName = document.getElementById('sumBaseName');
+  var sumBase = document.getElementById('sumBase');
+  var sumTops = document.getElementById('sumTops');
+  var sumTopsLabel = document.getElementById('sumTopsLabel');
+  var sumTopsList = document.getElementById('sumTopsList');
+  var sumUnit = document.getElementById('sumUnit');
+  var sumQty = document.getElementById('sumQty');
+  var sumTotal = document.getElementById('sumTotal');
+  var sumHint = document.getElementById('sumHint');
+  var liveTotal = document.getElementById('liveTotal');
+
+  function eur(cents){
+    return (cents/100).toFixed(2).replace('.', ',') + ' €';
+  }
+  function capitalize(s){
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  }
+  function state(){
+    var q = cfg.querySelector('input[name="qty"]:checked');
+    return {
+      size: cfg.querySelector('input[name="size"]:checked'),
+      base: cfg.querySelector('input[name="base"]:checked'),
+      tops: Array.prototype.slice.call(cfg.querySelectorAll('input[name="top"]:checked')),
+      qty: q ? Number(q.value) : 1
+    };
+  }
+  function totals(s){
+    var mult = parseFloat(s.size.dataset.mult);
+    var baseCents = Number(s.size.dataset.price) + Number(s.base.dataset.price);
+    var topsCents = 0;
+    s.tops.forEach(function(t){ topsCents += Math.round(Number(t.dataset.price) * mult); });
+    var unit = baseCents + topsCents;
+    return { mult: mult, base: baseCents, tops: topsCents, unit: unit, qty: s.qty, total: unit * s.qty };
+  }
+
+  function render(){
+    var s = state();
+    var t = totals(s);
+    var names = s.tops.map(function(x){ return x.value; });
+
+    sumSize.textContent = s.size.dataset.label;
+    sumBaseName.textContent = capitalize(s.base.value);
+    sumBase.textContent = eur(t.base);
+    sumTopsLabel.textContent = 'Garnitures (' + s.tops.length + ')';
+    sumTops.textContent = eur(t.tops);
+    sumUnit.textContent = eur(t.unit);
+    sumQty.textContent = String(t.qty);
+    sumTopsList.textContent = names.length ? capitalize(names.join(', ')) + '.' : 'Pas encore de garniture.';
+    sumTotal.textContent = eur(t.total);
+    sumHint.textContent = t.mult > 1
+      ? 'Vous avez choisi 45 cm : les garnitures comptent 1,5 fois.'
+      : 'En 45 cm, les garnitures comptent 1,5 fois.';
+    liveTotal.textContent = 'Total ' + (t.total/100).toFixed(2).replace('.', ',') + ' euros';
+  }
+
+  cfg.addEventListener('change', render);
+  cfg.addEventListener('submit', function(e){ e.preventDefault(); });
+  render();
+
+  /* ---------- Prenos zloženia do formulára ---------- */
+  document.getElementById('toOrder').addEventListener('click', function(){
+    var s = state();
+    var t = totals(s);
+    var names = s.tops.map(function(x){ return x.value; });
+
+    var txt = 'Pizza à composer ' + s.size.value + ' cm, base ' + s.base.value + '. ';
+    txt += names.length ? 'Garnitures : ' + names.join(', ') + '. ' : 'Sans garniture. ';
+    txt += 'Nombre de pizzas : ' + t.qty + '. ';
+    txt += 'Prix par pizza ' + eur(t.unit) + ', total ' + eur(t.total) + '.';
+
+    var pozn = document.getElementById('poznamka');
+    pozn.value = txt;
+    document.getElementById('typ').value = 'Commandes à emporter';
+
+    document.getElementById('objednavka').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    window.setTimeout(function(){ pozn.focus({ preventScroll: true }); }, reduce ? 0 : 600);
+  });
+
+  /* ---------- Formulár ---------- */
+  var form = document.getElementById('orderForm');
+  var note = document.getElementById('formNote');
+  var noteText = document.getElementById('formNoteText');
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var meno = document.getElementById('meno');
+    var tel = document.getElementById('tel');
+    var sprava = document.getElementById('poznamka');
+    var chyba = null;
+
+    if(!meno.value.trim()){ chyba = meno; }
+    else if(!tel.value.trim()){ chyba = tel; }
+    else if(!sprava.value.trim()){ chyba = sprava; }
+
+    if(chyba){
+      note.setAttribute('data-shown','true');
+      noteText.textContent = 'Merci d\'indiquer votre nom, votre téléphone et votre message. Les autres champs sont facultatifs.';
+      chyba.focus();
+      return;
+    }
+
+    note.setAttribute('data-shown','true');
+    noteText.textContent = 'Merci, le message est prêt à partir vers la boîte de l\'établissement. Nous répondons sous 24 heures. La réservation n\'est valable qu\'après notre confirmation.';
+    note.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
+  });
+
+  /* ---------- Zvýraznenie aktívnej položky v navigácii ---------- */
+  if('IntersectionObserver' in window){
+    var links = {};
+    document.querySelectorAll('.nav-list a[href^="#"]').forEach(function(a){
+      links[a.getAttribute('href').slice(1)] = a;
+    });
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        var a = links[en.target.id];
+        if(!a) return;
+        if(en.isIntersecting){
+          Object.keys(links).forEach(function(k){ links[k].removeAttribute('aria-current'); });
+          a.setAttribute('aria-current','true');
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+    Object.keys(links).forEach(function(id){
+      var sec = document.getElementById(id);
+      if(sec) obs.observe(sec);
+    });
+  }
+
+  /* ---------- Predvyplnený dátum ---------- */
+  (function(){
+    var d = new Date();
+    var iso = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+    var inp = document.getElementById('datum');
+    inp.value = iso;
+    inp.min = iso;
+  })();
+
+})();
+</script>
+</body>
+</html>
+
+
+
+

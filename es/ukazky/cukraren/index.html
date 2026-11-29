@@ -1,0 +1,2406 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- jazyky:hreflang -->
+<link rel="alternate" hreflang="sk" href="https://apoliak.online/ukazky/cukraren/">
+<link rel="alternate" hreflang="cs" href="https://apoliak.online/cs/ukazky/cukraren/">
+<link rel="alternate" hreflang="hu" href="https://apoliak.online/hu/ukazky/cukraren/">
+<link rel="alternate" hreflang="pl" href="https://apoliak.online/pl/ukazky/cukraren/">
+<link rel="alternate" hreflang="en" href="https://apoliak.online/en/ukazky/cukraren/">
+<link rel="alternate" hreflang="de" href="https://apoliak.online/de/ukazky/cukraren/">
+<link rel="alternate" hreflang="it" href="https://apoliak.online/it/ukazky/cukraren/">
+<link rel="alternate" hreflang="es" href="https://apoliak.online/es/ukazky/cukraren/">
+<link rel="alternate" hreflang="fr" href="https://apoliak.online/fr/ukazky/cukraren/">
+<link rel="alternate" hreflang="x-default" href="https://apoliak.online/ukazky/cukraren/">
+<!-- /jazyky:hreflang -->
+<title>Panadería y pastelería La Corteza — pan, pasteles y tartas por encargo</title>
+<meta name="description" content="Web de ejemplo de una panadería y pastelería: pan de masa madre desde 2,60 €, pasteles desde 1,70 €, tartas por encargo desde 42 €, configurador de tartas con precio y plazo, alérgenos y horario. Diseño y código de Apoliak, apoliak.online.">
+<meta name="author" content="Apoliak — apoliak.online">
+<meta name="theme-color" content="#2E211A">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Panadería y pastelería La Corteza (web de ejemplo)">
+<meta property="og:title" content="Panadería y pastelería La Corteza — pan, pasteles y tartas por encargo">
+<meta property="og:description" content="Pan de masa madre, bollería del día y tartas por encargo desde 42 €. Configurador de tartas que calcula el precio y la primera fecha posible. Web de ejemplo de Apoliak, apoliak.online.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='3'%20fill='%232E211A'/%3E%3Ccircle%20cx='32'%20cy='32'%20r='19'%20fill='none'%20stroke='%23A3452C'%20stroke-width='3'/%3E%3Ctext%20x='32'%20y='42'%20font-family='Georgia,serif'%20font-size='26'%20fill='%23F0E7DA'%20text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+<style>
+/* ============================================================
+   TOKENY — teplé neutrály (smotanová, kakaová) + tlmená tehlová
+   ============================================================ */
+:root{
+  --cocoa:#2E211A;
+  --cocoa-2:#3D2C22;
+  --cocoa-3:#6B3A26;
+  --accent:#A3452C;
+  --accent-d:#8A3823;
+  --accent-l:#E8A98C;
+  --sand:#D9C3A8;
+  --sand-2:#E8D9C4;
+
+  --bg:#FBF7F0;
+  --bg-2:#F4EDE1;
+  --paper:#FFFFFF;
+  --ink:#241B15;
+  --muted:#6A5A4E;
+  --line:#E2D7C6;
+  --line-2:#EFE7DA;
+  --line-dark:#4A3729;
+  --rule:#C9B49C;
+  --on-dark:#F0E7DA;
+  --on-dark-2:#D8CABA;
+
+  --serif:"Iowan Old Style",Georgia,"Times New Roman",serif;
+  --sans:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --wrap:1200px;
+  --bar:44px;
+  --r:2px;
+  --measure:66ch;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+/* ============================================================
+   ZÁKLAD
+   ============================================================ */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{overflow-x:hidden}
+body{
+  margin:0;
+  padding-top:var(--bar);
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:17px;
+  line-height:1.62;
+  -webkit-text-size-adjust:100%;
+}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;line-height:1.14;letter-spacing:-.014em;margin:0 0 .5em}
+h1{font-size:clamp(2.3rem,5.2vw,4.05rem);line-height:1.06;letter-spacing:-.022em}
+h2{font-size:clamp(1.62rem,3.1vw,2.45rem);line-height:1.1}
+h3{font-size:clamp(1.1rem,1.45vw,1.28rem);line-height:1.3}
+h4{font-size:1.02rem;line-height:1.3}
+p{margin:0 0 1em;max-width:var(--measure)}
+ul,ol{margin:0 0 1em;padding:0 0 0 1.15em}
+li{margin:0 0 .35em}
+a{color:var(--accent)}
+a:hover{color:var(--accent-d)}
+table{border-collapse:collapse;width:100%}
+img,svg{max-width:100%}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.on-dark :focus-visible,.demobar :focus-visible,.plate :focus-visible{outline-color:var(--accent-l)}
+.wrap{width:min(100% - 40px,var(--wrap));margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-9999px;top:0;background:var(--cocoa);color:var(--on-dark);padding:12px 18px;z-index:300}
+.skip:focus{left:8px;top:calc(var(--bar) + 8px)}
+section{scroll-margin-top:calc(var(--bar) + 78px)}
+.sec{padding:clamp(62px,7.8vw,118px) 0}
+.sec--band{background:var(--bg-2);border-block:1px solid var(--line)}
+.sec--dark{background:var(--cocoa);color:var(--on-dark)}
+.sec--tight{padding-block:clamp(52px,6vw,86px)}
+
+/* hlavička sekcie: vlasová linka + eyebrow nad nadpisom, text vľavo */
+.head{max-width:56ch;margin:0 0 clamp(30px,3.8vw,52px)}
+.head__rule{width:46px;height:1px;background:var(--accent);margin:0 0 20px}
+.sec--dark .head__rule{background:var(--accent-l)}
+.eyebrow{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 12px}
+.sec--dark .eyebrow{color:var(--on-dark-2)}
+.lede{font-size:1.06rem;color:var(--muted);margin-bottom:0;max-width:60ch}
+.sec--dark .lede{color:var(--on-dark-2)}
+.note{font-size:.9rem;color:var(--muted);margin:0;max-width:70ch}
+.sec--dark .note{color:var(--on-dark-2)}
+.sec--dark a{color:var(--accent-l)}
+.sec--dark a:hover{color:var(--sand)}
+
+/* ============================================================
+   TLAČIDLÁ (dvojtriedne selektory, aby ich neprebil odkazový color)
+   ============================================================ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  font:inherit;font-size:.96rem;font-weight:600;
+  padding:13px 24px;border:1px solid transparent;border-radius:var(--r);
+  cursor:pointer;text-decoration:none;text-align:center;
+  transition:background-color .16s ease,color .16s ease,border-color .16s ease;
+}
+.btn.btn--primary{background:var(--accent);color:#FFFFFF;border-color:var(--accent)}
+.btn.btn--primary:hover{background:var(--accent-d);border-color:var(--accent-d);color:#FFFFFF}
+.btn.btn--line{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.btn--line:hover{border-color:var(--accent);color:var(--accent)}
+.btn.btn--onlight-dark{background:var(--cocoa);color:var(--on-dark);border-color:var(--cocoa)}
+.btn.btn--onlight-dark:hover{background:var(--cocoa-2);border-color:var(--cocoa-2);color:var(--on-dark)}
+.btn.btn--sand{background:var(--sand);color:var(--cocoa);border-color:var(--sand)}
+.btn.btn--sand:hover{background:var(--sand-2);border-color:var(--sand-2);color:var(--cocoa)}
+.btn.btn--ghost-dark{background:rgba(46,33,26,.5);color:var(--on-dark);border-color:rgba(240,231,218,.45)}
+.btn.btn--ghost-dark:hover{background:rgba(46,33,26,.75);border-color:var(--sand);color:var(--sand)}
+.btn--sm{padding:9px 16px;font-size:.88rem}
+.btn--full{width:100%}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+
+/* poistka proti prebitiu farby textu tlačidla pravidlom pre odkazy
+   (napr. .foot a, .author__box a, .nav-list a majú nižšiu, ale zradnú váhu) */
+a.btn.btn--primary,a.btn.btn--primary:hover{color:#FFFFFF}
+a.btn.btn--line{color:var(--ink)}
+a.btn.btn--line:hover{color:var(--accent)}
+a.btn.btn--onlight-dark,a.btn.btn--onlight-dark:hover{color:var(--on-dark)}
+a.btn.btn--sand,a.btn.btn--sand:hover{color:var(--cocoa)}
+a.btn.btn--ghost-dark{color:var(--on-dark)}
+a.btn.btn--ghost-dark:hover{color:var(--sand)}
+
+/* ============================================================
+   PÁSIK UKÁŽKY (hore, fixný)
+   ============================================================ */
+.demobar{
+  position:fixed;top:0;left:0;right:0;z-index:200;height:var(--bar);
+  background:var(--cocoa);color:var(--on-dark);
+  border-bottom:1px solid var(--line-dark);
+  font-size:.85rem;
+}
+.demobar__in{
+  width:min(100% - 28px,var(--wrap));margin-inline:auto;height:100%;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+}
+.demobar p{margin:0}
+.demobar__tag{
+  display:inline-block;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;
+  font-weight:700;color:var(--cocoa);background:var(--sand);padding:4px 9px;border-radius:var(--r);
+  margin-right:12px;
+}
+.demobar__links{display:flex;gap:16px;align-items:center;white-space:nowrap}
+.demobar a{color:var(--on-dark);text-decoration:underline;text-underline-offset:3px}
+.demobar a:hover{color:var(--accent-l)}
+
+/* ============================================================
+   HLAVIČKA + NAVIGÁCIA
+   ============================================================ */
+.site-head{
+  position:sticky;top:var(--bar);z-index:150;
+  background:rgba(251,247,240,.97);
+  border-bottom:1px solid var(--line);
+}
+.site-head__in{
+  width:min(100% - 40px,var(--wrap));margin-inline:auto;
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  min-height:72px;
+}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand__mark{
+  width:38px;height:38px;flex:0 0 38px;border-radius:var(--r);
+  background:var(--cocoa);color:var(--sand);
+  display:grid;place-items:center;font-family:var(--serif);font-size:1.22rem;
+}
+.brand__name{font-family:var(--serif);font-size:1.16rem;line-height:1.1;display:block}
+.brand__sub{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.nav-toggle{
+  display:none;align-items:center;gap:9px;background:transparent;border:1px solid var(--line);
+  border-radius:var(--r);padding:9px 14px;font:inherit;font-size:.9rem;font-weight:600;color:var(--ink);cursor:pointer;
+}
+.nav-toggle__bars{display:inline-block;width:16px;height:10px;position:relative}
+.nav-toggle__bars::before,.nav-toggle__bars::after,.nav-toggle__bars span{
+  content:"";position:absolute;left:0;right:0;height:1.5px;background:var(--ink);
+}
+.nav-toggle__bars::before{top:0}
+.nav-toggle__bars span{top:4.25px}
+.nav-toggle__bars::after{bottom:0}
+.nav-list{display:flex;align-items:center;gap:22px;list-style:none;margin:0;padding:0}
+.nav-list a{
+  color:var(--ink);text-decoration:none;font-size:.94rem;font-weight:600;
+  padding:6px 0;border-bottom:2px solid transparent;display:inline-block;
+}
+.nav-list a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+
+/* trvalá dvojica v hlavičke: objednávka + telefón, na mobile ostáva viditeľná */
+.head-actions{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.head-actions .btn{white-space:nowrap}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{padding:clamp(50px,6.5vw,96px) 0 clamp(56px,7vw,104px)}
+.hero__loc{
+  font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);
+  font-weight:700;margin:0 0 22px;max-width:none;
+  padding-bottom:18px;border-bottom:1px solid var(--line);
+}
+.hero h1{margin:0 0 .3em;max-width:16ch}
+.hero__lede{
+  font-size:clamp(1.1rem,1.75vw,1.5rem);line-height:1.5;color:var(--cocoa-2);
+  max-width:60ch;margin:0;font-family:var(--serif);
+}
+.hero .actions{margin-top:clamp(26px,3vw,38px)}
+
+/* vodorovný rad úzkych kariet pod nadpisom */
+.hstrip{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;
+  margin-top:clamp(40px,5.2vw,72px);
+}
+.hcard{
+  position:relative;overflow:hidden;border:1px solid var(--line);border-radius:var(--r);
+  padding:22px 20px 24px;display:flex;flex-direction:column;gap:6px;min-width:0;
+}
+.hcard::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:var(--grain);opacity:.1;mix-blend-mode:soft-light;
+}
+.hcard--1{background:linear-gradient(160deg,#F6EFE4,#F1E7D8)}
+.hcard--2{background:linear-gradient(160deg,#F2E9DB,#ECE0CE)}
+.hcard--3{background:linear-gradient(160deg,#EFE4D3,#E7D9C4)}
+.hcard--4{background:linear-gradient(160deg,#EBDECB,#E2D2BA)}
+.hcard--5{background:linear-gradient(160deg,#E7D8C2,#DCCAB0)}
+.hcard__k{
+  position:relative;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--cocoa-3);font-weight:700;margin:0;
+}
+.hcard__n{
+  position:relative;font-family:var(--serif);font-size:clamp(1.75rem,2.7vw,2.5rem);
+  line-height:1.06;letter-spacing:-.02em;color:var(--ink);margin:2px 0 0;
+}
+.hcard__t{position:relative;font-size:.88rem;line-height:1.5;color:var(--muted);margin:6px 0 0}
+.hcard__rule{position:relative;width:26px;height:1px;background:var(--accent);margin:0 0 14px}
+
+/* tabuľa "čo je kedy v pulte" — typografický panel */
+.board{
+  position:relative;overflow:hidden;border-radius:var(--r);
+  background:
+    linear-gradient(155deg,#3D2C22 0%,#2E211A 46%,#55402F 100%);
+  color:var(--on-dark);padding:clamp(26px,3.2vw,40px);
+  display:flex;flex-direction:column;gap:24px;margin-top:clamp(30px,4vw,48px);
+}
+.board::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    repeating-radial-gradient(circle at 88% 8%,rgba(240,231,218,.11) 0 1px,transparent 1px 26px),
+    repeating-linear-gradient(0deg,rgba(240,231,218,.055) 0 1px,transparent 1px 32px);
+}
+.board::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:var(--grain);opacity:.14;mix-blend-mode:soft-light;
+}
+.board__in{position:relative}
+.board__label{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--on-dark-2);margin:0 0 6px;max-width:none}
+.board h3{font-size:clamp(1.25rem,1.9vw,1.55rem);color:var(--on-dark);margin:0}
+.board__list{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.board__list li{
+  display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+  padding:14px 0;border-top:1px solid rgba(240,231,218,.16);
+}
+.board__list li:first-child{border-top:0}
+.board__item{display:block;font-size:1.02rem}
+.board__desc{display:block;font-size:.84rem;color:var(--on-dark-2)}
+.board__time{font-family:var(--serif);font-size:1.22rem;color:var(--accent-l);white-space:nowrap}
+.board__foot{position:relative;font-size:.85rem;color:var(--on-dark-2);margin:0;border-top:1px solid rgba(240,231,218,.16);padding-top:18px;max-width:70ch}
+
+/* ============================================================
+   OBSAHOVÉ MRIEŽKY
+   ============================================================ */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,4.2vw,66px);align-items:start}
+.two--wide{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,40px)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:clamp(24px,3vw,38px)}
+
+/* karta = vlasová linka a typografia, nie rámček */
+.card{background:transparent;border:0;border-top:1px solid var(--rule);border-radius:0;padding:20px 0 0}
+.card h3{margin-bottom:.45em}
+.card p:last-child{margin-bottom:0}
+.card--flat{border-top-color:var(--line)}
+.card ul{margin-bottom:0}
+.stack > .card{margin-bottom:30px}
+.stack > .card:last-child{margin-bottom:0}
+
+/* ============================================================
+   OBRAZOVÉ PLOCHY — pripravené miesta pre fotografie
+   ============================================================ */
+.obraz{position:relative;overflow:hidden;margin:0;border-radius:var(--r);display:flex;flex-direction:column;justify-content:flex-end}
+.obraz > *{position:relative}
+.obraz--tile{min-height:170px;padding:16px 18px;color:var(--on-dark);border:1px solid var(--line-dark)}
+.obraz--wide{min-height:250px;padding:22px 24px;color:var(--on-dark);border:1px solid var(--line-dark)}
+.obraz--tile::after,.obraz--wide::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:var(--grain);opacity:.13;mix-blend-mode:soft-light;
+}
+.obraz__cap{position:relative;display:block}
+.obraz__k{display:block;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--on-dark-2);font-weight:700}
+.obraz__n{display:block;font-family:var(--serif);font-size:clamp(1.3rem,2vw,1.72rem);line-height:1.1;color:#FFFFFF;margin-top:4px}
+.obraz--a{background:linear-gradient(150deg,#3D2C22,#2E211A 58%,#55402F)}
+.obraz--a::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(72deg,rgba(240,231,218,.08) 0 1px,transparent 1px 14px)}
+.obraz--b{background:linear-gradient(150deg,#55402F,#6B3A26 62%,#8A3823)}
+.obraz--b::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 78% 20%,rgba(255,255,255,.12) 0 1px,transparent 1px 18px)}
+.obraz--c{background:linear-gradient(150deg,#2E211A,#55402F 70%,#6B3A26)}
+.obraz--c::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(240,231,218,.07) 0 1px,transparent 1px 20px)}
+.obraz--d{background:linear-gradient(150deg,#6B3A26,#8A3823 52%,#3D2C22)}
+.obraz--d::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-40deg,rgba(240,231,218,.09) 0 1px,transparent 1px 16px)}
+.obraz--e{background:linear-gradient(150deg,#3D2C22,#55402F 45%,#2E211A)}
+.obraz--e::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 22% 78%,rgba(240,231,218,.1) 0 1px,transparent 1px 22px)}
+
+/* dlaždice sortimentu */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(206px,1fr));gap:clamp(14px,1.8vw,22px)}
+.tile{
+  display:flex;flex-direction:column;text-decoration:none;color:var(--ink);
+  border:1px solid var(--line);border-radius:var(--r);background:var(--paper);overflow:hidden;
+  transition:border-color .16s ease;
+}
+.tile:hover{border-color:var(--accent)}
+.tile .obraz{border:0;border-radius:0}
+.tile__body{padding:15px 17px 18px;display:flex;flex-direction:column;gap:5px}
+.tile__body h3{margin:0;font-size:1.08rem;color:var(--ink)}
+.tile__body p{margin:0;font-size:.88rem;line-height:1.5;color:var(--muted);max-width:none}
+.tile:hover .tile__body h3{color:var(--accent)}
+
+/* cenový riadok s bodkovaným vodičom */
+.pl{list-style:none;margin:0;padding:0}
+.pl li{display:flex;align-items:baseline;gap:10px;padding:12px 0;border-bottom:1px dotted var(--line)}
+.pl li:last-child{border-bottom:0}
+.pl__name{flex:1 1 auto;min-width:0}
+.pl__name b{font-weight:600}
+.pl__desc{display:block;font-size:.85rem;color:var(--muted)}
+.pl__price{flex:0 0 auto;font-family:var(--serif);font-size:1.12rem;white-space:nowrap}
+.pl__tag{display:inline-block;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:var(--r);padding:1px 6px;margin-left:6px;vertical-align:2px}
+
+.group{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:clamp(22px,2.6vw,32px)}
+.group__head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;border-bottom:1px solid var(--rule);padding-bottom:14px;margin-bottom:6px}
+.group__head h3{margin:0}
+.group__when{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+
+/* zákusky — typografický cenový panel */
+.sweet{background:transparent;border:0;display:flex;flex-direction:column}
+.sweet__plate{
+  position:relative;overflow:hidden;border-radius:var(--r);padding:24px;min-height:150px;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  color:var(--on-dark);
+}
+.sweet__plate::after{content:"";position:absolute;inset:0;background-image:var(--grain);opacity:.13;mix-blend-mode:soft-light;pointer-events:none}
+.sweet__plate--1{background:linear-gradient(140deg,#3D2C22,#2E211A 55%,#55402F)}
+.sweet__plate--1::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(240,231,218,.09) 0 1px,transparent 1px 10px)}
+.sweet__plate--2{background:linear-gradient(140deg,#55402F,#6B3A26 60%,#8A3823)}
+.sweet__plate--2::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 82% 18%,rgba(255,255,255,.13) 0 1px,transparent 1px 20px)}
+.sweet__plate--3{background:linear-gradient(140deg,#2E211A,#55402F 70%,#6B3A26)}
+.sweet__plate--3::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(240,231,218,.08) 0 1px,transparent 1px 22px)}
+.sweet__cap{position:relative;display:block}
+.sweet__price{position:relative;display:block;font-family:var(--serif);font-size:2rem;line-height:1;color:#FFFFFF}
+.sweet__unit{position:relative;display:block;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--on-dark-2);margin-top:8px}
+.sweet__body{padding:18px 0 0;display:flex;flex-direction:column;gap:8px;flex:1 1 auto}
+.sweet__body h3{margin:0}
+.sweet__body p{margin:0;font-size:.93rem;color:var(--muted)}
+.sweet__al{margin-top:auto;font-size:.78rem;letter-spacing:.04em;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+
+/* torty — technická schéma priemeru */
+.size{background:transparent;border:0;border-top:1px solid var(--rule);padding:20px 0 0;display:flex;flex-direction:column;gap:16px}
+.size__viz{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;place-items:center}
+.size__viz svg{display:block;width:100%;height:auto;max-width:210px}
+.size__rows{list-style:none;margin:0;padding:0;font-size:.92rem}
+.size__rows li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line-2)}
+.size__rows li:last-child{border-bottom:0}
+.size__rows span:first-child{color:var(--muted)}
+.size__price{font-family:var(--serif);font-size:1.9rem;line-height:1;letter-spacing:-.02em}
+
+/* ============================================================
+   KONFIGURÁTOR
+   ============================================================ */
+.cfg{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,3vw,44px);align-items:start}
+.cfg__steps{display:grid;gap:22px}
+fieldset{border:1px solid var(--line);border-radius:var(--r);background:var(--paper);margin:0;padding:20px 22px 22px}
+legend{
+  font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--muted);
+  padding:0 8px;margin-left:-8px;
+}
+legend b{color:var(--accent);font-weight:700}
+.opts{display:grid;gap:10px;margin-top:6px}
+.opts--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt{display:block;cursor:pointer}
+.opt input{position:absolute;width:1px;height:1px;opacity:0;margin:0}
+.opt__in{
+  display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;
+  background:var(--bg);transition:border-color .15s ease,background-color .15s ease;
+}
+.opt:hover .opt__in{border-color:var(--accent)}
+.opt input:checked + .opt__in{border-color:var(--accent);background:var(--sand-2);box-shadow:inset 3px 0 0 var(--accent)}
+.opt input:focus-visible + .opt__in{outline:2px solid var(--accent);outline-offset:2px}
+.opt__t{display:block;font-weight:600;font-size:.96rem}
+.opt__s{display:block;font-size:.82rem;color:var(--muted)}
+.opt__p{flex:0 0 auto;font-size:.88rem;color:var(--muted);white-space:nowrap}
+.check{display:flex;gap:11px;align-items:flex-start;font-size:.95rem;margin-top:4px}
+.check input{margin-top:5px;accent-color:var(--accent);width:17px;height:17px}
+
+.sum{
+  position:sticky;top:calc(var(--bar) + 90px);
+  border:1px solid var(--line-dark);border-radius:var(--r);overflow:hidden;
+  background:linear-gradient(160deg,#3D2C22,#2E211A 60%,#55402F);
+  color:var(--on-dark);
+}
+.sum::after{content:"";position:absolute;inset:0;background-image:var(--grain);opacity:.12;mix-blend-mode:soft-light;pointer-events:none}
+.sum__in{position:relative;padding:24px}
+.sum h3{color:var(--on-dark);margin-bottom:.6em}
+.sum__list{list-style:none;margin:0 0 18px;padding:0;font-size:.92rem}
+.sum__list li{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid var(--line-dark)}
+.sum__list li span:first-child{color:var(--on-dark-2);flex:0 0 auto}
+.sum__list li span:last-child{text-align:right}
+.sum__total{display:flex;align-items:baseline;justify-content:space-between;gap:14px;border-top:1px solid var(--accent-l);padding-top:16px;margin-top:4px}
+.sum__total b{font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;color:var(--on-dark-2);font-weight:700}
+.sum__val{font-family:var(--serif);font-size:2.2rem;line-height:1;color:#FFFFFF}
+.sum__meta{font-size:.86rem;color:var(--on-dark-2);margin:14px 0 0}
+.sum__date{
+  margin:18px 0 0;padding:14px;border:1px solid var(--line-dark);border-radius:var(--r);
+  background:rgba(46,33,26,.55);
+}
+.sum__date b{display:block;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--on-dark-2);margin-bottom:5px;font-weight:700}
+.sum__date span{font-family:var(--serif);font-size:1.16rem;color:var(--accent-l)}
+
+/* ============================================================
+   ALERGÉNY
+   ============================================================ */
+.legendlist{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 24px;padding:0}
+.legendlist li{font-size:.82rem;border:1px solid var(--line);background:var(--paper);border-radius:var(--r);padding:5px 10px}
+.legendlist b{color:var(--accent)}
+.filters{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 18px}
+.filter{
+  font:inherit;font-size:.88rem;font-weight:600;background:var(--paper);color:var(--ink);
+  border:1px solid var(--line);border-radius:var(--r);padding:9px 15px;cursor:pointer;
+}
+.filter:hover{border-color:var(--accent);color:var(--accent)}
+.filter[aria-pressed="true"]{background:var(--cocoa);color:var(--on-dark);border-color:var(--cocoa)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--paper)}
+table.data{min-width:520px;font-size:.94rem}
+table.data th,table.data td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line-2);vertical-align:top}
+table.data thead th{background:var(--bg-2);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line)}
+table.data tbody tr:last-child td{border-bottom:0}
+table.data td.num{font-family:var(--serif);white-space:nowrap}
+.count{font-size:.88rem;color:var(--muted);margin:12px 0 0}
+
+/* ============================================================
+   POSTUP
+   ============================================================ */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,3vw,44px);background:transparent}
+.steps li{padding:20px 0 0;border-top:1px solid var(--rule);margin:0}
+.steps__n{font-family:var(--serif);font-size:2.2rem;line-height:1;color:var(--accent);display:block;margin-bottom:12px}
+.steps h3{font-size:1.05rem;margin-bottom:.4em}
+.steps p{font-size:.92rem;color:var(--muted);margin:0}
+
+/* ============================================================
+   FORMULÁR
+   ============================================================ */
+.form{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:clamp(22px,2.6vw,32px)}
+.frow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:.86rem;font-weight:600}
+.field .hint{font-size:.8rem;color:var(--muted)}
+input[type=text],input[type=tel],input[type=email],input[type=date],select,textarea{
+  font:inherit;font-size:.98rem;color:var(--ink);background:var(--bg);
+  border:1px solid var(--line);border-radius:var(--r);padding:11px 13px;width:100%;
+}
+textarea{min-height:112px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.done{
+  border:1px solid var(--accent);border-left:4px solid var(--accent);
+  background:var(--sand-2);color:var(--ink);border-radius:var(--r);
+  padding:18px 20px;margin:0 0 20px;
+}
+.done h3{margin-bottom:.3em;font-size:1.1rem}
+.done p{margin:0;font-size:.94rem}
+
+/* ============================================================
+   HODINY / DOPRAVA / KONTAKT
+   ============================================================ */
+.hours{list-style:none;margin:0;padding:0;font-size:1rem}
+.hours li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
+.hours li:last-child{border-bottom:0}
+.hours li[data-closed="1"] span:last-child{color:var(--muted)}
+.hours__d{font-weight:600}
+.plan{
+  border:1px solid var(--line);border-radius:var(--r);background:var(--paper);padding:16px;
+}
+.plan svg{display:block;width:100%;height:auto}
+.kv{list-style:none;margin:0;padding:0}
+.kv li{padding:12px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;font-size:.96rem}
+.kv li:last-child{border-bottom:0}
+.kv b{font-weight:600;color:var(--muted);font-size:.86rem;letter-spacing:.04em;text-transform:uppercase}
+
+/* FAQ */
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{
+  list-style:none;cursor:pointer;padding:19px 44px 19px 0;position:relative;
+  font-family:var(--serif);font-size:1.1rem;line-height:1.35;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{
+  content:"+";position:absolute;right:8px;top:50%;transform:translateY(-50%);
+  font-family:var(--sans);font-size:1.35rem;color:var(--accent);line-height:1;
+}
+.faq details[open] summary::after{content:"\2212"}
+.faq summary:hover{color:var(--accent)}
+.faq__a{padding:0 44px 20px 0;color:var(--muted);font-size:.98rem}
+.faq__a p:last-child{margin-bottom:0}
+
+/* kariéra */
+.job{border-top:1px solid var(--line-dark);padding:24px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px}
+.job:last-of-type{border-bottom:1px solid var(--line-dark)}
+.job h3{margin-bottom:.25em;color:var(--on-dark)}
+.job__meta{font-size:.86rem;color:var(--on-dark-2);margin:0}
+.job p{margin:0 0 .6em;color:var(--on-dark-2);font-size:.96rem}
+.job ul{color:var(--on-dark-2);font-size:.96rem;margin-bottom:0}
+
+/* poukážky */
+.vouchers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:24px}
+.voucher{
+  position:relative;overflow:hidden;border:1px solid var(--line-dark);border-radius:var(--r);
+  padding:26px 22px;color:var(--on-dark);
+  background:linear-gradient(135deg,#2E211A,#55402F 65%,#6B3A26);
+}
+.voucher::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-45deg,rgba(240,231,218,.07) 0 1px,transparent 1px 12px)}
+.voucher::after{content:"";position:absolute;inset:0;background-image:var(--grain);opacity:.12;mix-blend-mode:soft-light}
+.voucher span,.voucher b{position:relative}
+.voucher b{display:block;font-family:var(--serif);font-size:2.4rem;line-height:1;font-weight:400;color:#FFFFFF}
+.voucher span{display:block;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--on-dark-2);margin-top:10px}
+
+/* ============================================================
+   SEKCIA AUTORA
+   ============================================================ */
+.author{
+  position:relative;overflow:hidden;
+  background:linear-gradient(118deg,#2E211A 0%,#4A2B1E 52%,#8A3823 100%);
+  color:var(--on-dark);
+  padding:clamp(58px,6.6vw,98px) 0;
+  border-top:1px solid var(--sand);
+}
+.author::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(240,231,218,.06) 0 1px,transparent 1px 34px)}
+.author::after{content:"";position:absolute;inset:0;background-image:var(--grain);opacity:.13;mix-blend-mode:soft-light}
+.author .wrap{position:relative}
+.author__grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(26px,4vw,58px);align-items:center}
+.author h2{color:#FFFFFF}
+.author p{color:var(--on-dark)}
+.author p.author__tag{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--sand);font-weight:700;margin:0 0 14px}
+.author p.author__price{font-family:var(--serif);font-size:clamp(1.22rem,1.9vw,1.55rem);color:#FFFFFF;margin:0 0 18px}
+.author p.author__free{
+  display:inline-block;margin:0;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
+  font-weight:700;color:var(--cocoa);background:var(--sand);padding:9px 15px;border-radius:var(--r);
+  max-width:none;
+}
+.author__box{border:1px solid rgba(240,231,218,.35);border-radius:var(--r);padding:24px;background:rgba(46,33,26,.42)}
+.author__box ul{list-style:none;margin:0 0 20px;padding:0;font-size:1rem}
+.author__box li{padding:9px 0;border-bottom:1px solid rgba(240,231,218,.2)}
+.author__box li:last-of-type{border-bottom:0}
+.author__box a{color:#FFFFFF;text-decoration:underline;text-underline-offset:3px}
+.author__box a:hover{color:var(--sand)}
+
+/* ============================================================
+   PÄTIČKA
+   ============================================================ */
+.foot{background:var(--cocoa);color:var(--on-dark-2);padding:clamp(44px,5vw,66px) 0 30px;font-size:.94rem}
+.foot__cta{
+  display:flex;flex-wrap:wrap;align-items:center;gap:14px 16px;
+  padding-bottom:28px;margin-bottom:30px;border-bottom:1px solid var(--line-dark);
+}
+.foot__cta p{margin:0;max-width:44ch;color:var(--on-dark);font-size:1rem}
+.foot__cta .btn{flex:0 0 auto}
+.foot a.btn:hover{text-decoration:none}
+.foot__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;padding-bottom:30px;border-bottom:1px solid var(--line-dark)}
+.foot h3{font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--on-dark);font-family:var(--sans);font-weight:700;margin-bottom:1em}
+.foot ul{list-style:none;margin:0;padding:0}
+.foot li{margin:0 0 8px}
+.foot a{color:var(--on-dark-2);text-decoration:none}
+.foot a:hover{color:var(--accent-l);text-decoration:underline;text-underline-offset:3px}
+.foot__bottom{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;padding-top:24px;font-size:.86rem}
+.foot__bottom p{margin:0}
+
+/* ============================================================
+   ANIMÁCIE
+   ============================================================ */
+.js .reveal{opacity:0;transform:translateY(16px)}
+.js .reveal.is-in{opacity:1;transform:none;transition:opacity .5s ease,transform .5s ease}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none}
+  *{transition-duration:.001ms !important;animation-duration:.001ms !important}
+}
+
+/* ============================================================
+   RESPONZÍVNE
+   ============================================================ */
+/* navigácia sa skladá skôr ako zvyšok, aby sa tlačidlo a telefón v hlavičke
+   nemuseli nikdy schovávať */
+@media (max-width:1120px){
+  .nav-toggle{display:inline-flex}
+  .site-head__in{position:relative;min-height:66px}
+  .nav-list{
+    display:none;position:absolute;left:0;right:0;top:100%;
+    flex-direction:column;align-items:stretch;gap:0;
+    background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    padding:8px 20px 16px;box-shadow:0 14px 26px rgba(46,33,26,.09);
+  }
+  .nav-list[data-open="true"]{display:flex}
+  .nav-list li{border-bottom:1px solid var(--line-2)}
+  .nav-list li:last-child{border-bottom:0}
+  .nav-list a{display:block;padding:14px 0;border-bottom:0;font-size:1rem}
+  .nav-list a:hover{border-bottom-color:transparent}
+}
+@media (max-width:1040px){
+  .hstrip{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cfg{grid-template-columns:1fr}
+  .sum{position:static}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .foot__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .hero h1{max-width:none}
+  .two,.two--wide{grid-template-columns:1fr}
+  .three{grid-template-columns:1fr}
+  .hstrip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .job{grid-template-columns:1fr;gap:10px}
+  .author__grid{grid-template-columns:1fr}
+  .vouchers{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  .hstrip{grid-template-columns:1fr;gap:0}
+  .hcard{border-radius:0;border-bottom:0}
+  .hcard:last-child{border-bottom:1px solid var(--line)}
+  .hcard__n{font-size:1.85rem}
+  /* hlavička na dva riadky: značka a menu hore, objednávka a telefón pod tým */
+  .site-head__in{flex-wrap:wrap;gap:10px 12px;padding-block:10px;min-height:0}
+  .brand{order:0}
+  .site-head__in nav{order:1}
+  .nav-toggle{order:2}
+  .head-actions{order:3;width:100%;gap:8px}
+  .head-actions .btn{flex:1 1 0;min-width:0;padding-inline:10px}
+}
+@media (max-width:640px){
+  :root{--bar:64px}
+  body{font-size:16px}
+  .demobar{font-size:.8rem}
+  .demobar__in{flex-direction:column;justify-content:center;align-items:flex-start;gap:2px;padding:6px 0}
+  .demobar__links{gap:14px}
+  .opts--2{grid-template-columns:1fr}
+  .frow{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .foot__grid{grid-template-columns:1fr}
+  .kv li{grid-template-columns:1fr;gap:2px}
+  .sweet__price{font-size:1.75rem}
+  .board__list li{flex-direction:column;align-items:flex-start;gap:4px}
+}
+@media (max-width:420px){
+  .actions .btn{width:100%}
+  .group__head{flex-direction:column;align-items:flex-start;gap:4px}
+  .group__when{white-space:normal}
+}
+
+/* zástupný text namiesto vymysleného kontaktu */
+.ukazka-kontakt{font-style:normal;opacity:.75;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;cursor:help}
+
+/* ==========================================================================
+   Prerobené 28.10.2026: skutočné fotky (Unsplash) namiesto kreslených plôch,
+   bez štítkov veľkými písmenami, strojového písma, zrna a nabiehania.
+   Pôvodné pravidlá vyššie ostali, tu sa len prebíjajú.
+   ========================================================================== */
+:root{--mono:var(--sans)}
+*,*::before,*::after{text-transform:none!important;letter-spacing:normal!important}
+.reveal,.rv{opacity:1!important;transform:none!important;transition:none!important}
+.hero-foto{margin:0}
+.hero-foto img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
+.obraz--foto{background:none!important;aspect-ratio:auto!important;min-height:0!important;padding:0!important}
+.obraz--foto::before,.obraz--foto::after{display:none!important}
+.obraz--foto img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.hero-dvojica{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,4vw,60px);align-items:center;margin-bottom:clamp(28px,4vw,48px)}
+@media (max-width:960px){.hero-dvojica{grid-template-columns:1fr}}
+/* bez ozdobných prechodov a vrstiev */
+.lay,.art-geo,.plate-rings,.plate-hatch,.hp-hatch,svg.grain,.grain{display:none!important}
+.sum,.board{background-image:none!important}
+</style>
+<!-- prepocet meny --><script data-preklad="nie">function __k(x){var v=Math.round(x);return v.toLocaleString('es-ES');}function __f(x){return x.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2});}function __p(x){return x;}function __c(x){return x;}var __m="€";</script>
+</head>
+<body>
+
+<a class="skip" href="#obsah">Saltar al contenido</a>
+
+<div class="demobar">
+  <div class="demobar__in">
+    <p><span class="demobar__tag">Web de ejemplo</span>Te hago una web como esta.</p>
+    <p class="demobar__links">
+      <a href="https://apoliak.online/es/">apoliak.online</a>
+      <span class="ukazka-kontakt" title="Web de ejemplo: el número se ha omitido a propósito para que nadie llame a un número ajeno.">aquí irá tu número</span>
+    </p>
+  </div>
+</div>
+
+<header class="site-head">
+  <div class="site-head__in">
+    <a class="brand" href="#uvod">
+      <span class="brand__mark" aria-hidden="true">C</span> <span> <strong class="brand__name">La Corteza</strong> <span class="brand__sub">Panadería y pastelería</span> </span>
+    </a>
+
+    <nav aria-label="Navegación principal">
+      <ul class="nav-list" id="hlavne-menu" data-open="false">
+        <li><a href="#sortiment">Productos</a></li>
+        <li><a href="#zakusky">Pasteles</a></li>
+        <li><a href="#torty">Tartas</a></li>
+        <li><a href="#konfigurator">Configurador</a></li>
+        <li><a href="#alergeny">Alérgenos</a></li>
+        <li><a href="#doprava">Dónde estamos</a></li>
+      </ul>
+    </nav>
+
+    <div class="head-actions">
+      <span class="ukazka-kontakt" title="Web de ejemplo: el número se ha omitido a propósito para que nadie llame a un número ajeno.">aquí irá tu número</span>
+      <a class="btn btn--primary btn--sm head-cta" href="#objednavka">Encargar una tarta</a>
+    </div>
+
+    <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="hlavne-menu">
+      <span class="nav-toggle__bars" aria-hidden="true"><span></span></span>
+      Menú
+    </button>
+  </div>
+</header>
+
+<main id="obsah">
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="uvod">
+  <div class="wrap">
+    <div class="hero-dvojica">
+    <div class="hero-text">
+    <p class="hero__loc">Calle Herreros 21, Salamanca &middot; De martes a sábado</p>
+    <h1>Panadería y pastelería con masa madre propia</h1>
+    <p class="hero__lede">Horneamos pan, bollería y pasteles cada día aquí mismo, y el precio de tu tarta por encargo lo calculas en el configurador de abajo.</p>
+
+    <div class="actions">
+      <a class="btn btn--primary" href="#objednavka">Encargar una tarta</a>
+      <a class="btn btn--line" href="#konfigurator">Diseñar la tarta y ver el precio</a>
+      <a class="btn btn--line" href="#doprava">Dónde estamos</a>
+    </div>
+    </div>
+    <!-- foto z Unsplash: photo-1620830958756-46335282c574 -->
+<figure class="hero-foto"><img src="/ukazky/cukraren/foto/cukraren-hero-1200.webp" srcset="/ukazky/cukraren/foto/cukraren-hero-640.webp 640w, /ukazky/cukraren/foto/cukraren-hero-1200.webp 1200w" sizes="(min-width: 960px) 560px, 100vw" width="1200" height="900" alt="Escaparate de la panadería con croissants y pan en cestas"></figure>
+    </div>
+
+    <div class="hstrip">
+      <article class="hcard hcard--1">
+        <span class="hcard__rule" aria-hidden="true"></span>
+        <p class="hcard__k">Apertura</p>
+        <p class="hcard__n">6:30</p>
+        <p class="hcard__t">La primera hornada de panecillos y trenzas está en el mostrador al abrir.</p>
+      </article>
+      <article class="hcard hcard--2">
+        <span class="hcard__rule" aria-hidden="true"></span>
+        <p class="hcard__k">Fermentación</p>
+        <p class="hcard__n">24 h</p>
+        <p class="hcard__t">Lo que madura la masa madre a 6 °C antes de entrar al horno.</p>
+      </article>
+      <article class="hcard hcard--3">
+        <span class="hcard__rule" aria-hidden="true"></span>
+        <p class="hcard__k">Vitrina</p>
+        <p class="hcard__n">8 tipos</p>
+        <p class="hcard__t">Pasteles y porciones que reponemos en la vitrina cada día desde las 9:00.</p>
+      </article>
+      <article class="hcard hcard--4">
+        <span class="hcard__rule" aria-hidden="true"></span>
+        <p class="hcard__k">Tartas</p>
+        <p class="hcard__n">desde 42 €</p>
+        <p class="hcard__t">Precio base de una tarta de 18 cm de diámetro para ocho a diez raciones.</p>
+      </article>
+      <article class="hcard hcard--5">
+        <span class="hcard__rule" aria-hidden="true"></span>
+        <p class="hcard__k">Plazo</p>
+        <p class="hcard__n">3 días</p>
+        <p class="hcard__t">El plazo mínimo para una tarta por encargo; la decoración necesita más.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SORTIMENT ================= -->
+<section class="sec sec--band sec--tight" id="sortiment">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="head__rule"></div>
+      <p class="eyebrow">Productos</p>
+      <h2>Cinco familias de productos</h2>
+      <p class="lede">En cada familia verás el precio más bajo y desde qué hora está en el mostrador. Con un clic llegas a la lista completa de precios, con pesos y alérgenos.</p>
+    </div>
+
+    <div class="tiles reveal">
+      <a class="tile" href="#pecivo">
+        <!-- foto z Unsplash: photo-1590301157172-7ba48dd1c2b2 -->
+        <figure class="obraz--foto obraz obraz--tile obraz--a"><img src="/ukazky/cukraren/foto/cukraren-f1-1200.webp" srcset="/ukazky/cukraren/foto/cukraren-f1-640.webp 640w, /ukazky/cukraren/foto/cukraren-f1-1200.webp 1200w" sizes="(min-width: 960px) 600px, 100vw" width="1200" height="900" alt="" loading="lazy" decoding="async">
+          <figcaption class="obraz__cap">
+            <span class="obraz__k">Pan</span>
+            <span class="obraz__n">desde 2,60 €</span>
+          </figcaption>
+        </figure>
+        <div class="tile__body">
+          <h3>Pan de masa madre</h3>
+          <p>Cuatro variedades, la masa fermenta 24 horas. En el mostrador desde las 8:00; el pan del día anterior, a 2,20 €.</p>
+        </div>
+      </a>
+
+      <a class="tile" href="#pecivo">
+        <!-- foto z Unsplash: photo-1785398607150-80f580e32fe9 -->
+        <figure class="obraz--foto obraz obraz--tile obraz--c"><img src="/ukazky/cukraren/foto/cukraren-f2-1200.webp" srcset="/ukazky/cukraren/foto/cukraren-f2-640.webp 640w, /ukazky/cukraren/foto/cukraren-f2-1200.webp 1200w" sizes="(min-width: 960px) 600px, 100vw" width="1200" height="900" alt="" loading="lazy" decoding="async">
+          <figcaption class="obraz__cap">
+            <span class="obraz__k">Bollería</span>
+            <span class="obraz__n">desde 0,45 €</span>
+          </figcaption>
+        </figure>
+        <div class="tile__body">
+          <h3>Panecillos, bollería y salados</h3>
+          <p>Panecillos, trenzas, croissants, tortas de chicharrones. Primera hornada a las 6:30, segunda a las 10:00.</p>
+        </div>
+      </a>
+
+      <a class="tile" href="#zakusky">
+        <!-- foto z Unsplash: photo-1583338917451-face2751d8d5 -->
+        <figure class="obraz--foto obraz obraz--tile obraz--b"><img src="/ukazky/cukraren/foto/cukraren-f3-1200.webp" srcset="/ukazky/cukraren/foto/cukraren-f3-640.webp 640w, /ukazky/cukraren/foto/cukraren-f3-1200.webp 1200w" sizes="(min-width: 960px) 600px, 100vw" width="1200" height="900" alt="" loading="lazy" decoding="async">
+          <figcaption class="obraz__cap">
+            <span class="obraz__k">Vitrina</span>
+            <span class="obraz__n">desde 1,70 €</span>
+          </figcaption>
+        </figure>
+        <div class="tile__body">
+          <h3>Pasteles y porciones</h3>
+          <p>Ocho tipos al día desde las 9:00. Te guardamos una pieza si llamas antes de las 15:00 del día anterior.</p>
+        </div>
+      </a>
+
+      <a class="tile" href="#torty">
+        <!-- foto z Unsplash: photo-1692640848099-325af9b3f75f -->
+        <figure class="obraz--foto obraz obraz--tile obraz--d"><img src="/ukazky/cukraren/foto/cukraren-f4-1200.webp" srcset="/ukazky/cukraren/foto/cukraren-f4-640.webp 640w, /ukazky/cukraren/foto/cukraren-f4-1200.webp 1200w" sizes="(min-width: 960px) 600px, 100vw" width="1200" height="900" alt="" loading="lazy" decoding="async">
+          <figcaption class="obraz__cap">
+            <span class="obraz__k">Por encargo</span>
+            <span class="obraz__n">desde 42 €</span>
+          </figcaption>
+        </figure>
+        <div class="tile__body">
+          <h3>Tartas por encargo</h3>
+          <p>Cinco tamaños, de 8 a 36 raciones. Plazo mínimo: tres días laborables.</p>
+        </div>
+      </a>
+
+      <a class="tile" href="#sezona">
+        <!-- foto z Unsplash: photo-1610562275255-03b7fa0d4655 -->
+        <figure class="obraz--foto obraz obraz--tile obraz--e"><img src="/ukazky/cukraren/foto/cukraren-f5-1200.webp" srcset="/ukazky/cukraren/foto/cukraren-f5-640.webp 640w, /ukazky/cukraren/foto/cukraren-f5-1200.webp 1200w" sizes="(min-width: 960px) 600px, 100vw" width="1200" height="900" alt="" loading="lazy" decoding="async">
+          <figcaption class="obraz__cap">
+            <span class="obraz__k">Todo el año</span>
+            <span class="obraz__n">desde 1,60 €</span>
+          </figcaption>
+        </figure>
+        <div class="tile__body">
+          <h3>Repostería de temporada</h3>
+          <p>Semana Santa, temporada de fruta, nueces y Navidad. Cada temporada tiene su propia fecha límite de pedidos.</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= O PEKÁRNI ================= -->
+<section class="sec" id="pekaren">
+  <div class="wrap">
+    <div class="two two--wide reveal">
+      <div>
+        <div class="head">
+          <div class="head__rule"></div>
+          <p class="eyebrow">Sobre la panadería</p>
+          <h2>Un obrador pequeño donde todo se hornea aquí mismo</h2>
+        </div>
+        <p>La Corteza es una panadería con obrador de pastelería en una sola sala detrás de la tienda. No tenemos fábrica central ni masas congeladas que lleguen en camión &mdash; amasamos por la noche, metemos el pan al horno de madrugada y terminamos los pasteles durante la mañana.</p>
+        <p>La harina viene de un molino a 40 kilómetros, usamos mantequilla del 82&nbsp;% y huevos de una granja de la comarca. El pan lleva harina, agua, sal y masa madre. Nada más, por eso en los ingredientes no encontrarás mejorantes ni conservantes.</p>
+        <p>La bollería que sobra la vendemos a mitad de precio en la última hora antes de cerrar. El pan del día anterior cuesta 2,20 € por la mañana, sea cual sea el tamaño de la hogaza.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="#objednavka">Encargar una tarta</a>
+          <a class="btn btn--line" href="#hodiny">Horario</a>
+        </div>
+      </div>
+      <div>
+        <!-- foto z Unsplash: photo-1517686469429-8bdb88b9f907 -->
+        <figure class="obraz--foto obraz obraz--wide obraz--e" style="margin-bottom:30px"><img src="/ukazky/cukraren/foto/cukraren-f6-1200.webp" srcset="/ukazky/cukraren/foto/cukraren-f6-640.webp 640w, /ukazky/cukraren/foto/cukraren-f6-1200.webp 1200w" sizes="(min-width: 960px) 600px, 100vw" width="1200" height="900" alt="" loading="lazy" decoding="async">
+          <figcaption class="obraz__cap">
+            <span class="obraz__k">El obrador, detrás de la tienda</span>
+            <span class="obraz__n">Alimentamos la masa madre dos veces al día</span>
+          </figcaption>
+        </figure>
+        <div class="three" style="grid-template-columns:1fr;gap:30px">
+          <div class="card">
+            <h3>Quién hornea</h3>
+            <p class="note">Dos panaderos en el turno de mañana, una pastelera para tartas y pasteles y la encargada de la tienda. Las tartas las decora siempre la misma persona, para que salgan iguales.</p>
+          </div>
+          <div class="card">
+            <h3>Ingredientes</h3>
+            <p class="note">Harina de trigo y de centeno de un molino de la región, mantequilla del 82&nbsp;%, chocolate del 55 y del 70&nbsp;% de cacao y fruta de temporada de productores locales.</p>
+          </div>
+          <div class="card">
+            <h3>Envases</h3>
+            <p class="note">Bolsas de papel gratis. Si traes tu propio recipiente o bolsa, te lo llenamos con gusto. Las tartas van en una caja de cartón rígido incluida en el precio.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DENNÉ PEČIVO ================= -->
+<section class="sec sec--band" id="pecivo">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="head__rule"></div>
+      <p class="eyebrow">Cada día</p>
+      <h2>Pan y bollería</h2>
+      <p class="lede">Precios de venta en tienda. Para cantidades grandes (más de 20 piezas de bollería o 5 hogazas), encárgalo el día antes para que horneemos de más.</p>
+    </div>
+
+    <div class="two reveal">
+      <div class="group" style="margin-bottom:22px">
+        <div class="group__head">
+          <h3>Pan</h3>
+          <span class="group__when">En el mostrador desde las 8:00</span>
+        </div>
+        <ul class="pl">
+          <li>
+            <span class="pl__name"><b>Masa madre de trigo y centeno, 1 kg</b><span class="pl__desc">Corteza más oscura, fermenta 24 horas</span></span>
+            <span class="pl__price">4,60 €</span>
+          </li>
+          <li>
+            <span class="pl__name"><b>Masa madre de trigo y centeno, 0,5 kg</b><span class="pl__desc">Hogaza pequeña para una o dos personas</span></span>
+            <span class="pl__price">2,60 €</span>
+          </li>
+          <li>
+            <span class="pl__name"><b>Centeno integral, 1 kg</b><span class="pl__desc">Martes, jueves y sábado</span></span>
+            <span class="pl__price">5,20 €</span>
+          </li>
+          <li>
+            <span class="pl__name"><b>Pan de patata, 0,8 kg</b><span class="pl__desc">Viernes, miga tierna</span></span>
+            <span class="pl__price">4,90 €</span>
+          </li>
+          <li>
+            <span class="pl__name"><b>Pan del día anterior</b><span class="pl__desc">De jueves a sábado por la mañana</span></span>
+            <span class="pl__price">2,20 €</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="group" style="margin-bottom:22px">
+        <div class="group__head">
+          <h3>Panecillos y bollería</h3>
+          <span class="group__when">En el mostrador desde las 6:30</span>
+        </div>
+        <ul class="pl">
+          <li>
+            <span class="pl__name"><b>Panecillo de mantequilla, 60 g</b><span class="pl__desc">Segunda hornada a las 10:00</span></span>
+            <span class="pl__price">0,45 €</span>
+          </li>
+          <li>
+            <span class="pl__name"><b>Trenza con semillas de amapola, 90 g</b></span>
+            <span class="pl__price">0,90 €</span>
+          </li>
+          <li>
+            <span class="pl__name"><b>Croissant de mantequilla</b><span class="pl__desc">Hojaldre laminado a mano</span></span>
+            <span class="pl__price">1,60 €</span>
+          </li>
+          <li>
+            <span class="pl__name"><b>Napolitana de chocolate</b></span>
+            <span class="pl__price">1,90 €</span>
+          </li>
+          <li>
+            <span class="pl__name"><b>Barra multicereal, 250 g</b></span>
+            <span class="pl__price">1,80 €</span>
+          </li>
+          <li>
+            <span class="pl__name"><b>Bollo de requesón</b><span class="pl__desc">Miércoles y viernes</span></span>
+            <span class="pl__price">1,40 €</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="group">
+        <div class="group__head">
+          <h3>Salados</h3>
+          <span class="group__when">Horneamos hasta las 15:00</span>
+        </div>
+        <ul class="pl">
+          <li>
+            <span class="pl__name"><b>Torta de chicharrones, 100 g</b></span>
+            <span class="pl__price">1,50 €</span>
+          </li>
+          <li>
+            <span class="pl__name"><b>Pretzel con semillas</b></span>
+            <span class="pl__price">1,20 €</span>
+          </li>
+          <li>
+            <span class="pl__name"><b>Hojaldre de queso, 150 g</b></span>
+            <span class="pl__price">2,40 €</span>
+          </li>
+          <li>
+            <span class="pl__name"><b>Focaccia de romero, 200 g</b><span class="pl__desc">Sábado</span></span>
+            <span class="pl__price">2,80 €</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="group">
+        <div class="group__head">
+          <h3>Encargos</h3>
+          <span class="group__when">El día antes, hasta las 15:00</span>
+        </div>
+        <ul class="pl">
+          <li>
+            <span class="pl__name"><b>Bollería para eventos, 20 piezas o más</b><span class="pl__desc">Surtido de panecillos, trenzas y pretzels</span></span>
+            <span class="pl__price">&minus;10 %</span>
+          </li>
+          <li>
+            <span class="pl__name"><b>Panes-cuenco para cremas y patés, 5 uds.</b></span>
+            <span class="pl__price">14,00 €</span>
+          </li>
+          <li>
+            <span class="pl__name"><b>Bandeja salada, 40 piezas</b><span class="pl__desc">Mini tortas de chicharrones, pretzels, palitos de queso</span></span>
+            <span class="pl__price">26,00 €</span>
+          </li>
+          <li>
+            <span class="pl__name"><b>Bandeja dulce, 40 piezas</b><span class="pl__desc">Pastelitos, porciones, merengues de nuez</span></span>
+            <span class="pl__price">38,00 €</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <p class="note" style="margin-top:20px">Los alérgenos de cada producto están en la <a href="#alergeny">tabla de alérgenos</a>. Si lo pides, también te enseñamos los ingredientes en la tienda.</p>
+  </div>
+</section>
+
+<!-- ================= ZÁKUSKY ================= -->
+<section class="sec" id="zakusky">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="head__rule"></div>
+      <p class="eyebrow">La vitrina de pastelería</p>
+      <h2>Pasteles y porciones</h2>
+      <p class="lede">Ocho tipos al día, a partir de las 9:00. No congelamos los pasteles, así que lo que se agota no vuelve hasta el día siguiente. Si quieres uno concreto sí o sí, resérvalo por teléfono antes de las 15:00 del día anterior.</p>
+    </div>
+
+    <div class="cards reveal">
+      <article class="sweet">
+        <!-- foto z Unsplash: photo-1700448293876-07dca826c161 -->
+        <figure class="obraz--foto obraz sweet__plate sweet__plate--1"><img src="/ukazky/cukraren/foto/cukraren-f7-1200.webp" srcset="/ukazky/cukraren/foto/cukraren-f7-640.webp 640w, /ukazky/cukraren/foto/cukraren-f7-1200.webp 1200w" sizes="(min-width: 960px) 600px, 100vw" width="1200" height="900" alt="" loading="lazy" decoding="async">
+          <figcaption class="sweet__cap">
+            <span class="sweet__price">2,60 €</span>
+            <span class="sweet__unit">la pieza &middot; 90 g</span>
+          </figcaption>
+        </figure>
+        <div class="sweet__body">
+          <h3>Pastel de chocolate</h3>
+          <p>Tres capas de bizcocho de cacao, ganache de chocolate al 70&nbsp;% y una fina capa de gelatina de guinda.</p>
+          <p class="sweet__al">Alérgenos: 1, 3, 7</p>
+        </div>
+      </article>
+
+      <article class="sweet">
+        <!-- foto z Unsplash: photo-1633424411336-f5b7a6886d88 -->
+        <figure class="obraz--foto obraz sweet__plate sweet__plate--2"><img src="/ukazky/cukraren/foto/cukraren-f8-1200.webp" srcset="/ukazky/cukraren/foto/cukraren-f8-640.webp 640w, /ukazky/cukraren/foto/cukraren-f8-1200.webp 1200w" sizes="(min-width: 960px) 600px, 100vw" width="1200" height="900" alt="" loading="lazy" decoding="async">
+          <figcaption class="sweet__cap">
+            <span class="sweet__price">2,20 €</span>
+            <span class="sweet__unit">la pieza &middot; 80 g</span>
+          </figcaption>
+        </figure>
+        <div class="sweet__body">
+          <h3>Lionesa de caramelo</h3>
+          <p>Masa choux, crema pastelera de vainilla con leche entera y glaseado de caramelo. La hacemos cada día.</p>
+          <p class="sweet__al">Alérgenos: 1, 3, 7</p>
+        </div>
+      </article>
+
+      <article class="sweet">
+        <!-- foto z Unsplash: photo-1677840147140-252adb9ca347 -->
+        <figure class="obraz--foto obraz sweet__plate sweet__plate--3"><img src="/ukazky/cukraren/foto/cukraren-f9-1200.webp" srcset="/ukazky/cukraren/foto/cukraren-f9-640.webp 640w, /ukazky/cukraren/foto/cukraren-f9-1200.webp 1200w" sizes="(min-width: 960px) 600px, 100vw" width="1200" height="900" alt="" loading="lazy" decoding="async">
+          <figcaption class="sweet__cap">
+            <span class="sweet__price">2,10 €</span>
+            <span class="sweet__unit">la pieza &middot; 85 g</span>
+          </figcaption>
+        </figure>
+        <div class="sweet__body">
+          <h3>Bizcocho borracho</h3>
+          <p>Un clásico de bizcocho empapado, con aroma de ron y glaseado rosa.</p>
+          <p class="sweet__al">Alérgenos: 1, 3, 7</p>
+        </div>
+      </article>
+
+      <article class="sweet">
+        <!-- foto z Unsplash: photo-1624000961428-eeece184988b -->
+        <figure class="obraz--foto obraz sweet__plate sweet__plate--2"><img src="/ukazky/cukraren/foto/cukraren-f10-1200.webp" srcset="/ukazky/cukraren/foto/cukraren-f10-640.webp 640w, /ukazky/cukraren/foto/cukraren-f10-1200.webp 1200w" sizes="(min-width: 960px) 600px, 100vw" width="1200" height="900" alt="" loading="lazy" decoding="async">
+          <figcaption class="sweet__cap">
+            <span class="sweet__price">2,40 €</span>
+            <span class="sweet__unit">la pieza &middot; 70 g</span>
+          </figcaption>
+        </figure>
+        <div class="sweet__body">
+          <h3>Tarta de miel</h3>
+          <p>Seis capas finas y crema de caramelo; reposa dos días antes de venderse.</p>
+          <p class="sweet__al">Alérgenos: 1, 3, 7</p>
+        </div>
+      </article>
+
+      <article class="sweet">
+        <!-- foto z Unsplash: photo-1508736375612-66c03035c629 -->
+        <figure class="obraz--foto obraz sweet__plate sweet__plate--1"><img src="/ukazky/cukraren/foto/cukraren-f11-1200.webp" srcset="/ukazky/cukraren/foto/cukraren-f11-640.webp 640w, /ukazky/cukraren/foto/cukraren-f11-1200.webp 1200w" sizes="(min-width: 960px) 600px, 100vw" width="1200" height="900" alt="" loading="lazy" decoding="async">
+          <figcaption class="sweet__cap">
+            <span class="sweet__price">2,30 €</span>
+            <span class="sweet__unit">la pieza &middot; 110 g</span>
+          </figcaption>
+        </figure>
+        <div class="sweet__body">
+          <h3>Tarta de requesón con fruta</h3>
+          <p>Base de masa quebrada, una buena capa de requesón y fruta de temporada. Desde septiembre con pera, en verano con albaricoques.</p>
+          <p class="sweet__al">Alérgenos: 1, 3, 7</p>
+        </div>
+      </article>
+
+      <article class="sweet">
+        <!-- foto z Unsplash: photo-1541780941982-9c9fa3a304b8 -->
+        <figure class="obraz--foto obraz sweet__plate sweet__plate--3"><img src="/ukazky/cukraren/foto/cukraren-f12-1200.webp" srcset="/ukazky/cukraren/foto/cukraren-f12-640.webp 640w, /ukazky/cukraren/foto/cukraren-f12-1200.webp 1200w" sizes="(min-width: 960px) 600px, 100vw" width="1200" height="900" alt="" loading="lazy" decoding="async">
+          <figcaption class="sweet__cap">
+            <span class="sweet__price">2,90 €</span>
+            <span class="sweet__unit">la pieza &middot; 90 g</span>
+          </figcaption>
+        </figure>
+        <div class="sweet__body">
+          <h3>Pastel de almendra sin gluten</h3>
+          <p>Harina de almendra y crema de chocolate, sin harina de trigo añadida. Lo horneamos en un molde aparte, pero el obrador no es sin gluten.</p>
+          <p class="sweet__al">Alérgenos: 3, 7, 8</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="two reveal" style="margin-top:clamp(34px,4vw,52px)">
+      <div class="group">
+        <div class="group__head">
+          <h3>También en la vitrina</h3>
+          <span class="group__when">Según el día</span>
+        </div>
+        <ul class="pl">
+          <li>
+            <span class="pl__name"><b>Merengue de nuez</b><span class="pl__desc">Discos de merengue con crema de mantequilla, martes y viernes</span></span>
+            <span class="pl__price">1,70 €</span>
+          </li>
+          <li>
+            <span class="pl__name"><b>Rollo de amapola, 100 g</b><span class="pl__desc">Lo cortamos al momento, la cantidad que necesites</span></span>
+            <span class="pl__price">1,90 €</span>
+          </li>
+          <li>
+            <span class="pl__name"><b>Pañuelo de mermelada</b><span class="pl__desc">De ciruela o de albaricoque, miércoles y sábado</span></span>
+            <span class="pl__price">1,30 €</span>
+          </li>
+          <li>
+            <span class="pl__name"><b>Pastelitos</b><span class="pl__desc">Desde 20 unidades, pedido con dos días de antelación</span><span class="pl__tag">por encargo</span></span>
+            <span class="pl__price">0,95 €</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="stack">
+        <div class="card">
+          <h3>Reserva de un pastel</h3>
+          <p class="note">Te guardamos un pastel concreto si llamas antes de las 15:00 del día anterior. Guardamos como máximo seis piezas por cliente.</p>
+        </div>
+        <div class="card">
+          <h3>Cómo conservarlos</h3>
+          <p class="note">Los pasteles van a la nevera, entre 4 y 6 °C, y hay que tomarlos en dos días. Los de crema o nata, mejor el mismo día.</p>
+        </div>
+        <div class="card">
+          <h3>Barra de café</h3>
+          <p class="note">Con el pastel servimos café solo a 1,60 € y capuchino a 2,20 €. Junto a la ventana hay una barra para tomar de pie y dos mesas para cuatro. Servimos café de martes a viernes hasta las 16:30 y los sábados hasta las 12:00.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TORTY ================= -->
+<section class="sec sec--band" id="torty">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="head__rule"></div>
+      <p class="eyebrow">Por encargo</p>
+      <h2>Tartas y tamaños</h2>
+      <p class="lede">El precio indicado es la base: bizcocho, relleno y una cobertura sencilla de crema. Los sabores y la decoración van aparte; el configurador de abajo te calcula el importe exacto. La caja de cartón rígido y las velas están incluidas.</p>
+    </div>
+
+    <!-- foto z Unsplash: photo-1663447170673-2b8ca4b4e5bd -->
+    <figure class="obraz--foto obraz obraz--wide obraz--d reveal" style="margin-bottom:clamp(26px,3.4vw,44px)"><img src="/ukazky/cukraren/foto/cukraren-f13-1200.webp" srcset="/ukazky/cukraren/foto/cukraren-f13-640.webp 640w, /ukazky/cukraren/foto/cukraren-f13-1200.webp 1200w" sizes="(min-width: 960px) 600px, 100vw" width="1200" height="900" alt="" loading="lazy" decoding="async">
+      <figcaption class="obraz__cap">
+        <span class="obraz__k">Ø 22 cm, tres capas, de 12 a 16 raciones</span>
+        <span class="obraz__n">58 € en versión básica</span>
+      </figcaption>
+    </figure>
+
+    <div class="cards reveal">
+      <article class="size">
+        <div class="size__viz">
+          <svg viewBox="0 0 210 150" role="img" aria-label="Esquema de una tarta de 18 centímetros de diámetro">
+            <circle cx="105" cy="58" r="38" fill="none" stroke="#A3452C" stroke-width="1.2"/>
+            <circle cx="105" cy="58" r="24" fill="none" stroke="#C9B49C" stroke-width=".8"/>
+            <path d="M67 58V114M143 58V114" stroke="#C9B49C" stroke-width=".8" stroke-dasharray="3 4"/>
+            <path d="M67 114H143M67 109V119M143 109V119" stroke="#6A5A4E" stroke-width="1"/>
+            <text x="105" y="140" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#241B15">18 cm</text>
+          </svg>
+        </div>
+        <ul class="size__rows">
+          <li><span>Raciones</span><span>8 &ndash; 10</span></li>
+          <li><span>Altura</span><span>10 cm, tres capas</span></li>
+          <li><span>Plazo</span><span>3 días laborables</span></li>
+        </ul>
+        <div class="size__price">42 €</div>
+      </article>
+
+      <article class="size">
+        <div class="size__viz">
+          <svg viewBox="0 0 210 150" role="img" aria-label="Esquema de una tarta de 22 centímetros de diámetro">
+            <circle cx="105" cy="56" r="46" fill="none" stroke="#A3452C" stroke-width="1.2"/>
+            <circle cx="105" cy="56" r="29" fill="none" stroke="#C9B49C" stroke-width=".8"/>
+            <path d="M59 56V114M151 56V114" stroke="#C9B49C" stroke-width=".8" stroke-dasharray="3 4"/>
+            <path d="M59 114H151M59 109V119M151 109V119" stroke="#6A5A4E" stroke-width="1"/>
+            <text x="105" y="140" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#241B15">22 cm</text>
+          </svg>
+        </div>
+        <ul class="size__rows">
+          <li><span>Raciones</span><span>12 &ndash; 16</span></li>
+          <li><span>Altura</span><span>10 cm, tres capas</span></li>
+          <li><span>Plazo</span><span>3 días laborables</span></li>
+        </ul>
+        <div class="size__price">58 €</div>
+      </article>
+
+      <article class="size">
+        <div class="size__viz">
+          <svg viewBox="0 0 210 150" role="img" aria-label="Esquema de una tarta de 26 centímetros de diámetro">
+            <circle cx="105" cy="55" r="53" fill="none" stroke="#A3452C" stroke-width="1.2"/>
+            <circle cx="105" cy="55" r="34" fill="none" stroke="#C9B49C" stroke-width=".8"/>
+            <path d="M52 55V114M158 55V114" stroke="#C9B49C" stroke-width=".8" stroke-dasharray="3 4"/>
+            <path d="M52 114H158M52 109V119M158 109V119" stroke="#6A5A4E" stroke-width="1"/>
+            <text x="105" y="140" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#241B15">26 cm</text>
+          </svg>
+        </div>
+        <ul class="size__rows">
+          <li><span>Raciones</span><span>18 &ndash; 24</span></li>
+          <li><span>Altura</span><span>11 cm, cuatro capas</span></li>
+          <li><span>Plazo</span><span>4 días laborables</span></li>
+        </ul>
+        <div class="size__price">76 €</div>
+      </article>
+
+      <article class="size">
+        <div class="size__viz">
+          <svg viewBox="0 0 210 150" role="img" aria-label="Esquema de una tarta de dos pisos de 22 y 16 centímetros de diámetro">
+            <circle cx="105" cy="56" r="46" fill="none" stroke="#A3452C" stroke-width="1.2"/>
+            <circle cx="105" cy="56" r="33" fill="none" stroke="#A3452C" stroke-width="1.2"/>
+            <circle cx="105" cy="56" r="18" fill="none" stroke="#C9B49C" stroke-width=".8"/>
+            <path d="M59 56V114M151 56V114" stroke="#C9B49C" stroke-width=".8" stroke-dasharray="3 4"/>
+            <path d="M59 114H151M59 109V119M151 109V119" stroke="#6A5A4E" stroke-width="1"/>
+            <text x="105" y="140" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#241B15">22 + 16 cm</text>
+          </svg>
+        </div>
+        <ul class="size__rows">
+          <li><span>Raciones</span><span>30 &ndash; 36</span></li>
+          <li><span>Altura</span><span>18 cm, dos pisos</span></li>
+          <li><span>Plazo</span><span>6 días laborables</span></li>
+        </ul>
+        <div class="size__price">138 €</div>
+      </article>
+    </div>
+
+    <div class="two reveal" style="margin-top:34px">
+      <div class="card">
+        <h3>Qué incluye el precio base</h3>
+        <ul style="margin-bottom:0">
+          <li>Bizcocho a elegir, de tres a cuatro capas</li>
+          <li>Un relleno y una cobertura sencilla de crema</li>
+          <li>Caja de cartón rígido y placa refrigerante</li>
+          <li>Velas y cuchillo desechable para cortar</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Qué tiene suplemento</h3>
+        <ul style="margin-bottom:0">
+          <li>Bizcocho de nuez, de zanahoria o sin gluten</li>
+          <li>Ganache, caramelo con frutos secos, relleno de requesón con frambuesas</li>
+          <li>Cubierta de mazapán o decoración pintada a mano</li>
+          <li>Mensaje en la tarta y entrega en la ciudad (5 €, gratis en pedidos de más de 100 €)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= KONFIGURÁTOR ================= -->
+<section class="sec" id="konfigurator">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="head__rule"></div>
+      <p class="eyebrow">Cálculo interactivo</p>
+      <h2>Diseña tu tarta</h2>
+      <p class="lede">Elige el tamaño, el bizcocho, el relleno y el acabado. El precio y la primera fecha de recogida posible se recalculan al momento. Luego pasas tu tarta al formulario de pedido con un clic.</p>
+    </div>
+
+    <div class="cfg">
+      <div class="cfg__steps">
+        <fieldset>
+          <legend><b>1.</b> &nbsp;Tamaño</legend>
+          <div class="opts opts--2">
+            <label class="opt">
+              <input type="radio" name="cfg-velkost" value="18" data-cena="42" data-dni="3" data-porcie="10" data-popis="Ø 18 cm, 8 – 10 raciones">
+              <span class="opt__in"><span><span class="opt__t">Ø 18 cm</span><span class="opt__s">8 &ndash; 10 raciones</span></span><span class="opt__p">42 €</span></span>
+            </label>
+            <label class="opt">
+              <input type="radio" name="cfg-velkost" value="22" data-cena="58" data-dni="3" data-porcie="16" data-popis="Ø 22 cm, 12 – 16 raciones" checked>
+              <span class="opt__in"><span><span class="opt__t">Ø 22 cm</span><span class="opt__s">12 &ndash; 16 raciones</span></span><span class="opt__p">58 €</span></span>
+            </label>
+            <label class="opt">
+              <input type="radio" name="cfg-velkost" value="26" data-cena="76" data-dni="4" data-porcie="24" data-popis="Ø 26 cm, 18 – 24 raciones">
+              <span class="opt__in"><span><span class="opt__t">Ø 26 cm</span><span class="opt__s">18 &ndash; 24 raciones</span></span><span class="opt__p">76 €</span></span>
+            </label>
+            <label class="opt">
+              <input type="radio" name="cfg-velkost" value="30" data-cena="98" data-dni="4" data-porcie="32" data-popis="Ø 30 cm, 26 – 32 raciones">
+              <span class="opt__in"><span><span class="opt__t">Ø 30 cm</span><span class="opt__s">26 &ndash; 32 raciones</span></span><span class="opt__p">98 €</span></span>
+            </label>
+            <label class="opt">
+              <input type="radio" name="cfg-velkost" value="2216" data-cena="138" data-dni="6" data-porcie="36" data-popis="tarta de dos pisos 22 + 16 cm, 30 – 36 raciones">
+              <span class="opt__in"><span><span class="opt__t">Dos pisos, 22 + 16 cm</span><span class="opt__s">30 &ndash; 36 raciones</span></span><span class="opt__p">138 €</span></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><b>2.</b> &nbsp;Bizcocho</legend>
+          <div class="opts opts--2">
+            <label class="opt">
+              <input type="radio" name="cfg-korpus" value="kakaovy" data-cena="0" data-dni="0" data-popis="bizcocho de cacao" checked>
+              <span class="opt__in"><span><span class="opt__t">De cacao</span><span class="opt__s">Cacao holandés, jugoso</span></span><span class="opt__p">incluido</span></span>
+            </label>
+            <label class="opt">
+              <input type="radio" name="cfg-korpus" value="vanilkovy" data-cena="0" data-dni="0" data-popis="bizcocho de vainilla">
+              <span class="opt__in"><span><span class="opt__t">De vainilla</span><span class="opt__s">Bizcocho genovés, esponjoso</span></span><span class="opt__p">incluido</span></span>
+            </label>
+            <label class="opt">
+              <input type="radio" name="cfg-korpus" value="orechovy" data-cena="6" data-dni="0" data-popis="bizcocho de nuez">
+              <span class="opt__in"><span><span class="opt__t">De nuez</span><span class="opt__s">Nueces, sin harina añadida</span></span><span class="opt__p">+ 6 €</span></span>
+            </label>
+            <label class="opt">
+              <input type="radio" name="cfg-korpus" value="mrkvovy" data-cena="8" data-dni="0" data-popis="bizcocho de zanahoria">
+              <span class="opt__in"><span><span class="opt__t">De zanahoria</span><span class="opt__s">Con canela y pasas</span></span><span class="opt__p">+ 8 €</span></span>
+            </label>
+            <label class="opt">
+              <input type="radio" name="cfg-korpus" value="bezlepkovy" data-cena="12" data-dni="1" data-popis="bizcocho de cacao sin gluten">
+              <span class="opt__in"><span><span class="opt__t">De cacao sin gluten</span><span class="opt__s">Harina de almendra, un día más</span></span><span class="opt__p">+ 12 €</span></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><b>3.</b> &nbsp;Relleno</legend>
+          <div class="opts opts--2">
+            <label class="opt">
+              <input type="radio" name="cfg-plnka" value="maslovy" data-cena="0" data-dni="0" data-popis="crema de mantequilla y vainilla" checked>
+              <span class="opt__in"><span><span class="opt__t">Crema de mantequilla y vainilla</span></span><span class="opt__p">incluido</span></span>
+            </label>
+            <label class="opt">
+              <input type="radio" name="cfg-plnka" value="citron" data-cena="6" data-dni="0" data-popis="crema de limón">
+              <span class="opt__in"><span><span class="opt__t">Crema de limón</span></span><span class="opt__p">+ 6 €</span></span>
+            </label>
+            <label class="opt">
+              <input type="radio" name="cfg-plnka" value="ganache" data-cena="7" data-dni="0" data-popis="ganache de chocolate">
+              <span class="opt__in"><span><span class="opt__t">Ganache de chocolate</span></span><span class="opt__p">+ 7 €</span></span>
+            </label>
+            <label class="opt">
+              <input type="radio" name="cfg-plnka" value="tvaroh" data-cena="9" data-dni="0" data-popis="relleno de requesón y nata con frambuesas">
+              <span class="opt__in"><span><span class="opt__t">Requesón y nata con frambuesas</span></span><span class="opt__p">+ 9 €</span></span>
+            </label>
+            <label class="opt">
+              <input type="radio" name="cfg-plnka" value="karamel" data-cena="11" data-dni="0" data-popis="caramelo salado con frutos secos tostados">
+              <span class="opt__in"><span><span class="opt__t">Caramelo salado con frutos secos</span></span><span class="opt__p">+ 11 €</span></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><b>4.</b> &nbsp;Acabado y decoración</legend>
+          <div class="opts">
+            <label class="opt">
+              <input type="radio" name="cfg-povrch" value="krem" data-cena="0" data-dni="0" data-popis="cobertura de crema" checked>
+              <span class="opt__in"><span><span class="opt__t">Cobertura de crema</span><span class="opt__s">Lisa o con textura de espátula</span></span><span class="opt__p">incluido</span></span>
+            </label>
+            <label class="opt">
+              <input type="radio" name="cfg-povrch" value="poleva" data-cena="9" data-dni="0" data-popis="cobertura de chocolate con fruta fresca">
+              <span class="opt__in"><span><span class="opt__t">Cobertura de chocolate y fruta fresca</span><span class="opt__s">Según temporada</span></span><span class="opt__p">+ 9 €</span></span>
+            </label>
+            <label class="opt">
+              <input type="radio" name="cfg-povrch" value="marcipan" data-cena="18" data-dni="1" data-popis="cubierta lisa de mazapán">
+              <span class="opt__in"><span><span class="opt__t">Cubierta de mazapán</span><span class="opt__s">De un solo color, un día más</span></span><span class="opt__p">+ 18 €</span></span>
+            </label>
+            <label class="opt">
+              <input type="radio" name="cfg-povrch" value="malovany" data-cena="29" data-dni="2" data-popis="decoración pintada a mano">
+              <span class="opt__in"><span><span class="opt__t">Decoración pintada a mano</span><span class="opt__s">Motivo a convenir, dos días más</span></span><span class="opt__p">+ 29 €</span></span>
+            </label>
+          </div>
+          <label class="check" style="margin-top:14px">
+            <input type="checkbox" id="cfg-napis" data-cena="4">
+            <span>Mensaje en la tarta (nombre, fecha o un texto corto) &mdash; <b>+ 4 €</b></span>
+          </label>
+        </fieldset>
+      </div>
+
+      <aside class="sum" aria-label="Cálculo del precio de la tarta">
+        <div class="sum__in">
+          <h3>Tu selección</h3>
+          <ul class="sum__list">
+            <li><span>Tamaño</span><span id="s-velkost">Ø 22 cm, 12 &ndash; 16 raciones</span></li>
+            <li><span>Bizcocho</span><span id="s-korpus">bizcocho de cacao</span></li>
+            <li><span>Relleno</span><span id="s-plnka">crema de mantequilla y vainilla</span></li>
+            <li><span>Acabado</span><span id="s-povrch">cobertura de crema</span></li>
+            <li><span>Mensaje</span><span id="s-napis">sin mensaje</span></li>
+          </ul>
+
+          <div class="sum__total">
+            <b>Precio total</b>
+            <span class="sum__val" id="s-cena">58,00 €</span>
+          </div>
+          <p class="sum__meta" id="s-porcia">Aproximadamente 3,63 € por ración, para 16 raciones. Señal al encargar: 17,40 €.</p>
+
+          <div class="sum__date">
+            <b>Primera fecha de recogida posible</b>
+            <span id="s-termin">&mdash;</span>
+          </div>
+
+          <div class="actions" style="margin-top:20px">
+            <button class="btn btn--sand btn--full" type="button" id="cfg-prenies">Pasar al pedido</button>
+          </div>
+          <p class="sum__meta">Contamos el plazo desde hoy, sin domingos ni lunes, que cerramos. La confirmación final te la damos por teléfono.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SEZÓNA ================= -->
+<section class="sec sec--band" id="sezona">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="head__rule"></div>
+      <p class="eyebrow">Todo el año</p>
+      <h2>Repostería de temporada</h2>
+      <p class="lede">Parte de la oferta cambia según la fruta y las fiestas. Los pedidos de productos de temporada se cierran antes, porque horneamos en cantidades limitadas.</p>
+    </div>
+
+    <div class="cards reveal">
+      <article class="card">
+        <p class="eyebrow">Marzo &ndash; abril</p>
+        <h3>Semana Santa</h3>
+        <ul style="margin-bottom:12px">
+          <li>Rosca de Pascua con pasas, 500 g &mdash; 5,90 €</li>
+          <li>Cordero de Pascua de bizcocho &mdash; 8,50 €</li>
+          <li>Hornazo, ración &mdash; 3,20 €</li>
+        </ul>
+        <p class="note">Aceptamos pedidos hasta el miércoles antes del Viernes Santo.</p>
+      </article>
+
+      <article class="card">
+        <p class="eyebrow">Mayo &ndash; agosto</p>
+        <h3>Temporada de fruta</h3>
+        <ul style="margin-bottom:12px">
+          <li>Tarta de fresas Ø 22 cm &mdash; 67 €</li>
+          <li>Bizcocho de albaricoque, 100 g &mdash; 1,60 €</li>
+          <li>Pastel de frambuesa &mdash; 2,70 €</li>
+        </ul>
+        <p class="note">La tarta de fresas es la base de 58 € más 9 € por la fruta fresca de encima. Compramos la fruta a productores locales y la oferta cambia cada semana.</p>
+      </article>
+
+      <article class="card">
+        <p class="eyebrow">Septiembre &ndash; noviembre</p>
+        <h3>Nueces y calabaza</h3>
+        <ul style="margin-bottom:12px">
+          <li>Rollo de nuez, 100 g &mdash; 2,10 €</li>
+          <li>Rollo de amapola, 100 g &mdash; 1,90 €</li>
+          <li>Bizcocho de calabaza y canela &mdash; 2,40 €</li>
+        </ul>
+        <p class="note">Los rollos los horneamos enteros y los cortamos al peso que pidas.</p>
+      </article>
+
+      <article class="card">
+        <p class="eyebrow">Diciembre</p>
+        <h3>Dulces de Navidad</h3>
+        <ul style="margin-bottom:12px">
+          <li>Galletas de jengibre decoradas &mdash; 34 € el kg</li>
+          <li>Mantecados de vainilla &mdash; 29 € el kg</li>
+          <li>Roscón de Reyes, 600 g &mdash; 7,40 €</li>
+        </ul>
+        <p class="note">Los pedidos de dulces navideños se aceptan hasta el 10 de diciembre.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ALERGÉNY ================= -->
+<section class="sec" id="alergeny">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="head__rule"></div>
+      <p class="eyebrow">Composición</p>
+      <h2>Alérgenos en nuestros productos</h2>
+      <p class="lede">Los números siguen la lista de alérgenos de la normativa alimentaria europea. Elige qué quieres evitar y la tabla mostrará solo los productos aptos.</p>
+    </div>
+
+    <ul class="legendlist reveal">
+      <li><b>1</b> &ndash; cereales con gluten</li>
+      <li><b>3</b> &ndash; huevos</li>
+      <li><b>6</b> &ndash; soja</li>
+      <li><b>7</b> &ndash; leche</li>
+      <li><b>8</b> &ndash; frutos de cáscara</li>
+      <li><b>12</b> &ndash; dióxido de azufre y sulfitos</li>
+    </ul>
+
+    <div class="filters reveal" role="group" aria-label="Filtrar productos por alérgenos">
+      <button class="filter" type="button" data-free="0" aria-pressed="true">Ver todo</button>
+      <button class="filter" type="button" data-free="1" aria-pressed="false">Sin gluten</button>
+      <button class="filter" type="button" data-free="7" aria-pressed="false">Sin leche</button>
+      <button class="filter" type="button" data-free="3" aria-pressed="false">Sin huevo</button>
+      <button class="filter" type="button" data-free="8" aria-pressed="false">Sin frutos de cáscara</button>
+    </div>
+
+    <div class="tablewrap reveal">
+      <table class="data">
+        <caption class="sr">Lista de productos y de los alérgenos que contienen</caption>
+        <thead>
+          <tr><th scope="col">Producto</th><th scope="col">Alérgenos</th><th scope="col">Observaciones</th></tr>
+        </thead>
+        <tbody id="al-body">
+          <tr data-al="1"><td>Pan de masa madre de trigo y centeno</td><td class="num">1</td><td>Harina, agua, sal y masa madre</td></tr>
+          <tr data-al="1"><td>Pan integral de centeno</td><td class="num">1</td><td>Martes, jueves y sábado</td></tr>
+          <tr data-al="1,7"><td>Panecillo de mantequilla</td><td class="num">1, 7</td><td>Mantequilla 82 %</td></tr>
+          <tr data-al="1,3,7"><td>Croissant de mantequilla</td><td class="num">1, 3, 7</td><td>Pincelado de huevo</td></tr>
+          <tr data-al="1,7"><td>Pretzel con semillas</td><td class="num">1, 7</td><td>Sésamo, lino, girasol</td></tr>
+          <tr data-al="1,3,7"><td>Torta de chicharrones</td><td class="num">1, 3, 7</td><td>Chicharrones de cerdo</td></tr>
+          <tr data-al="1,3,7"><td>Lionesa de caramelo</td><td class="num">1, 3, 7</td><td>Crema pastelera de vainilla con leche</td></tr>
+          <tr data-al="1,3,7,12"><td>Bizcocho borracho</td><td class="num">1, 3, 7, 12</td><td>Contiene aroma de ron</td></tr>
+          <tr data-al="1,3,7"><td>Tarta de miel</td><td class="num">1, 3, 7</td><td>Miel, crema de caramelo</td></tr>
+          <tr data-al="1,3,7,6"><td>Pastel de chocolate</td><td class="num">1, 3, 6, 7</td><td>El chocolate 70 % contiene lecitina de soja</td></tr>
+          <tr data-al="3,7,8"><td>Pastel de almendra sin gluten</td><td class="num">3, 7, 8</td><td>Sin harina de trigo; el obrador no es sin gluten</td></tr>
+          <tr data-al="1,3,7,8"><td>Rollo de nuez</td><td class="num">1, 3, 7, 8</td><td>Nueces</td></tr>
+          <tr data-al="3,7"><td>Merengue de nuez</td><td class="num">3, 7</td><td>Discos de merengue sin harina</td></tr>
+          <tr data-al="1,7"><td>Focaccia de romero</td><td class="num">1, 7</td><td>Aceite de oliva, sal marina</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="count" id="al-count" role="status">Se muestran los 14 productos.</p>
+    <p class="note" style="margin-top:16px">Todo se hornea en un mismo obrador donde se trabaja con harina y frutos secos. En caso de alergia grave, no podemos descartar trazas.</p>
+  </div>
+</section>
+
+<!-- ================= POSTUP ================= -->
+<section class="sec sec--band sec--tight" id="postup">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="head__rule"></div>
+      <p class="eyebrow">El pedido, paso a paso</p>
+      <h2>Cómo funciona</h2>
+      <p class="lede">Del mensaje a la recogida hay cuatro pasos. Confirmamos la fecha en 24 horas y la señal se paga en los dos días siguientes a la confirmación.</p>
+    </div>
+    <ol class="steps reveal">
+      <li>
+        <span class="steps__n">1</span>
+        <h3>Tu tarta y la fecha</h3>
+        <p>Eliges el tamaño y los sabores en el configurador o nos los escribes con tus palabras. Confirmamos la fecha en 24 horas.</p>
+      </li>
+      <li>
+        <span class="steps__n">2</span>
+        <h3>Señal del 30 %</h3>
+        <p>Tras la confirmación te enviamos el importe de la señal. La pagas por transferencia o en la tienda, y la fecha queda reservada.</p>
+      </li>
+      <li>
+        <span class="steps__n">3</span>
+        <h3>Horneamos</h3>
+        <p>Horneamos el bizcocho el día antes de la recogida y lo rellenamos y decoramos esa misma mañana, para que la tarta esté fresca.</p>
+      </li>
+      <li>
+        <span class="steps__n">4</span>
+        <h3>Recogida</h3>
+        <p>Recoges la tarta en la tienda a la hora acordada. El resto lo pagas al recogerla, en efectivo o con tarjeta.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= OBJEDNÁVKA ================= -->
+<section class="sec" id="objednavka">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="head__rule"></div>
+      <p class="eyebrow">Formulario</p>
+      <h2>Pedido de tartas y encargos grandes</h2>
+      <p class="lede">Rellena lo que necesites. En 24 horas te respondemos confirmando la fecha y el precio. Si tienes prisa, llámanos de martes a viernes, 8:00 &ndash; 16:00, o el sábado, 8:00 &ndash; 12:00.</p>
+    </div>
+
+    <div class="two two--wide">
+      <form class="form reveal" id="objednavka-form" novalidate>
+        <div class="done" id="objednavka-hotovo" hidden tabindex="-1">
+          <h3>Mensaje enviado</h3>
+          <p>Ha llegado al buzón de la panadería. Te llamamos en 24 horas para confirmar la fecha y el precio. En esta página de ejemplo los datos no se guardan en ningún sitio.</p>
+        </div>
+
+        <div class="frow">
+          <div class="field">
+            <label for="f-meno">Nombre y apellidos</label>
+            <input type="text" id="f-meno" name="meno" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="f-tel">Teléfono</label>
+            <input type="tel" id="f-tel" name="telefon" autocomplete="tel" placeholder="tu número de teléfono">
+            <span class="hint">Te llamaremos a este número para confirmar.</span>
+          </div>
+        </div>
+
+        <div class="frow">
+          <div class="field">
+            <label for="f-typ">Qué quieres encargar</label>
+            <select id="f-typ" name="typ">
+              <option value="torta">Tarta por encargo</option>
+              <option value="zakusky">Pasteles y pastelitos</option>
+              <option value="pecivo">Bollería en cantidad</option>
+              <option value="sezona">Repostería de temporada</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-cas">Hora de recogida</label>
+            <select id="f-cas" name="cas">
+              <option>7:00 &ndash; 9:00</option>
+              <option selected>9:00 &ndash; 12:00</option>
+              <option>12:00 &ndash; 15:00</option>
+              <option>15:00 &ndash; 17:30</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="frow">
+          <div class="field">
+            <label for="f-datum">Fecha de recogida</label>
+            <input type="date" id="f-datum" name="datum">
+            <span class="hint" id="f-datum-hint">Como pronto, en tres días laborables, sin contar domingos ni lunes.</span>
+          </div>
+          <div class="field">
+            <label for="f-pocet">Número de raciones o piezas</label>
+            <input type="text" id="f-pocet" name="pocet" placeholder="por ejemplo, 16 raciones">
+            <span class="hint">Con eso te recomendamos el tamaño.</span>
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom:18px">
+          <label for="f-zostava">Mensaje, tarta y notas</label>
+          <textarea id="f-zostava" name="zostava" placeholder="Por ejemplo: Ø 22 cm, bizcocho de cacao, ganache, cobertura de chocolate, mensaje «Feliz cumpleaños»."></textarea>
+          <span class="hint">El botón del configurador rellena aquí tu tarta automáticamente.</span>
+        </div>
+
+        <label class="check" style="margin-bottom:22px">
+          <input type="checkbox" id="f-suhlas" name="suhlas">
+          <span>Acepto el tratamiento de mis datos para gestionar el pedido y conozco las condiciones de cancelación.</span>
+        </label>
+
+        <button class="btn btn--primary btn--full" type="submit">Enviar mensaje</button>
+        <p class="note" style="margin-top:16px">Enviar el formulario todavía no confirma el pedido. Pasa a ser firme cuando confirmamos la fecha por teléfono y pagas la señal del 30 % del precio.</p>
+      </form>
+
+      <div class="reveal stack">
+        <div class="card">
+          <h3>Más rápido por teléfono</h3>
+          <p class="note">Si no tienes claro el tamaño, dinos cuántos invitados seréis. Por teléfono te decimos el diámetro, el precio y si la fecha sigue libre.</p>
+          <ul class="kv" style="margin-top:16px">
+            <li><b>Teléfono</b><span><span class="ukazka-kontakt" title="Web de ejemplo: el número se ha omitido a propósito para que nadie llame a un número ajeno.">aquí irá tu número</span></span></li>
+            <li><b>Horario de llamadas</b><span>Martes &ndash; viernes 8:00 &ndash; 16:00, sábado 8:00 &ndash; 12:00</span></li>
+            <li><b>Dirección</b><span>Calle Herreros 21, 37002 Salamanca</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Lo que necesitamos saber</h3>
+          <ul>
+            <li>Para cuántas personas debe dar la tarta</li>
+            <li>Si algún invitado no puede tomar gluten, leche o frutos secos</li>
+            <li>El color o el motivo, si la tarta tiene que ir a juego con la decoración</li>
+            <li>El texto exacto del mensaje, con tildes incluidas</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Cuándo respondemos</h3>
+          <p class="note">Leemos los mensajes del formulario por la mañana, después de llenar el mostrador, y otra vez por la tarde. Domingo y lunes cerramos: los mensajes de esos días los atendemos el martes por la mañana.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= OTVÁRACIE HODINY ================= -->
+<section class="sec sec--band" id="hodiny">
+  <div class="wrap">
+    <div class="two reveal">
+      <div>
+        <div class="head">
+          <div class="head__rule"></div>
+          <p class="eyebrow">Horario</p>
+          <h2>Horario</h2>
+        </div>
+        <ul class="hours">
+          <li><span class="hours__d">Lunes</span><span>Cerrado</span></li>
+          <li><span class="hours__d">Martes</span><span>6:30 &ndash; 17:30</span></li>
+          <li><span class="hours__d">Miércoles</span><span>6:30 &ndash; 17:30</span></li>
+          <li><span class="hours__d">Jueves</span><span>6:30 &ndash; 17:30</span></li>
+          <li><span class="hours__d">Viernes</span><span>6:30 &ndash; 17:30</span></li>
+          <li><span class="hours__d">Sábado</span><span>6:30 &ndash; 12:30</span></li>
+          <li><span class="hours__d">Domingo</span><span>Cerrado</span></li>
+        </ul>
+        <p class="note" style="margin-top:18px">En los festivos horneamos con horario reducido, que colgamos en la puerta una semana antes. Los pasteles suelen agotarse más o menos una hora antes de cerrar.</p>
+      </div>
+
+      <div class="stack">
+        <div class="card">
+          <h3>Recogida fuera de horario</h3>
+          <p class="note">Si nuestro horario no te encaja, podemos entregarte la tarta encargada de martes a viernes entre las 17:30 y las 18:30. Indícalo en las notas del pedido.</p>
+        </div>
+        <div class="card">
+          <h3>Ofertas de última hora</h3>
+          <p class="note">En la última hora antes de cerrar vendemos la bollería que queda a mitad de precio. Los pasteles no entran: los guardamos en frío hasta el día siguiente. El pan del día anterior cuesta 2,20 € por la mañana.</p>
+        </div>
+        <div class="card">
+          <h3>Vacaciones</h3>
+          <p class="note">Una vez al año cerramos dos semanas; avisamos de las fechas con un mes de antelación en la puerta de la tienda. Durante ese tiempo no aceptamos pedidos.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="board reveal">
+      <div class="board__in">
+        <p class="board__label">Horario del día</p>
+        <h3>Qué hay en el mostrador y cuándo</h3>
+      </div>
+      <ul class="board__list board__in">
+        <li>
+          <span>
+            <span class="board__item">Panecillos, trenzas, croissants</span> <span class="board__desc">Primera hornada al abrir, segunda a las 10:00</span>
+          </span>
+          <span class="board__time">6:30</span>
+        </li>
+        <li>
+          <span>
+            <span class="board__item">Pan de masa madre</span> <span class="board__desc">Ya reposado; lo cortamos si lo pides</span>
+          </span>
+          <span class="board__time">8:00</span>
+        </li>
+        <li>
+          <span>
+            <span class="board__item">Pasteles y porciones</span> <span class="board__desc">Ocho tipos, reponemos según se venden</span>
+          </span>
+          <span class="board__time">9:00</span>
+        </li>
+        <li>
+          <span>
+            <span class="board__item">Salados y tortas de chicharrones</span> <span class="board__desc">Horneamos sin parar hasta las 15:00</span>
+          </span>
+          <span class="board__time">11:00</span>
+        </li>
+      </ul>
+      <p class="board__foot">Las tartas encargadas y los pedidos grandes se recogen a cualquier hora dentro del horario: basta con venir al mostrador y decir tu nombre.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DOPRAVA ================= -->
+<section class="sec" id="doprava">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="head__rule"></div>
+      <p class="eyebrow">Cómo llegar</p>
+      <h2>Cómo llegar</h2>
+      <p class="lede">Estamos en la esquina de la calle Herreros con la calle de la Villa, con entrada directa desde la acera. No hay escalón, así que se entra también con carrito de bebé.</p>
+    </div>
+
+    <div class="two two--wide reveal">
+      <div class="plan">
+        <svg viewBox="0 0 620 320" role="img" aria-labelledby="plan-nadpis plan-popis">
+          <title id="plan-nadpis">Plano orientativo de los alrededores de la tienda</title>
+          <desc id="plan-popis">La tienda está en la esquina de la calle Herreros con la calle de la Villa; se puede aparcar delante del edificio y la parada de autobús está 120 metros al sur.</desc>
+          <rect x="0" y="0" width="620" height="320" fill="#F4EDE1"/>
+          <g stroke="#E2D7C6" stroke-width="1">
+            <path d="M0 40H620M0 80H620M0 120H620M0 160H620M0 200H620M0 240H620M0 280H620"/>
+            <path d="M40 0V320M80 0V320M120 0V320M160 0V320M200 0V320M240 0V320M280 0V320M320 0V320M360 0V320M400 0V320M440 0V320M480 0V320M520 0V320M560 0V320M600 0V320"/>
+          </g>
+          <rect x="0" y="128" width="620" height="46" fill="#E8D9C4"/>
+          <rect x="352" y="0" width="42" height="320" fill="#E8D9C4"/>
+          <rect x="96" y="60" width="176" height="60" fill="#2E211A"/>
+          <text x="184" y="97" text-anchor="middle" font-family="Georgia,serif" font-size="19" fill="#F0E7DA">La Corteza</text>
+          <rect x="96" y="24" width="176" height="26" fill="none" stroke="#A3452C" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <text x="184" y="42" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="12" fill="#241B15">Aparcamiento, 8 plazas</text>
+          <text x="20" y="157" font-family="Segoe UI,Arial,sans-serif" font-size="13" fill="#241B15">Calle Herreros</text>
+          <text x="373" y="300" text-anchor="middle" transform="rotate(-90 373 300)" font-family="Segoe UI,Arial,sans-serif" font-size="13" fill="#241B15">Calle de la Villa</text>
+          <circle cx="373" cy="236" r="9" fill="#A3452C"/>
+          <text x="392" y="241" font-family="Segoe UI,Arial,sans-serif" font-size="13" fill="#241B15">Parada de bus, 120 m</text>
+          <rect x="440" y="52" width="140" height="60" fill="none" stroke="#6A5A4E" stroke-width="1"/>
+          <text x="510" y="88" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="13" fill="#241B15">Parque municipal</text>
+          <circle cx="184" cy="140" r="7" fill="#241B15"/>
+          <text x="198" y="145" font-family="Segoe UI,Arial,sans-serif" font-size="13" fill="#241B15">Entrada a la tienda</text>
+        </svg>
+      </div>
+
+      <div>
+        <ul class="kv">
+          <li><b>Dirección</b><span>Calle Herreros 21, 37002 Salamanca</span></li>
+          <li><b>En coche</b><span>Ocho plazas de aparcamiento justo delante de la tienda, la primera hora gratis. Más plazas en la calle de la Villa, a 3 minutos a pie.</span></li>
+          <li><b>En autobús</b><span>Parada a 120 metros al sur; las líneas hacia el centro pasan cada 10 minutos.</span></li>
+          <li><b>En bici</b><span>Aparcabicis cubierto para cuatro bicis junto a la entrada.</span></li>
+          <li><b>Accesibilidad</b><span>Sin escalón, puerta de 100 cm de ancho y espacio en la tienda para girar una silla de ruedas.</span></li>
+          <li><b>Carga y descarga</b><span>Patio por la calle de la Villa; por favor, deja el paso libre hasta las 9:00.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PODMIENKY ================= -->
+<section class="sec sec--band" id="podmienky">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="head__rule"></div>
+      <p class="eyebrow">Condiciones de los pedidos</p>
+      <h2>Pago, señal y cancelación</h2>
+    </div>
+
+    <div class="three reveal">
+      <div class="card">
+        <h3>Formas de pago</h3>
+        <ul style="margin-bottom:0">
+          <li>Efectivo</li>
+          <li>Tarjeta desde 1 €, sin comisión</li>
+          <li>Cheques y tarjetas restaurante</li>
+          <li>Transferencia en pedidos de más de 100 €</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Señal</h3>
+        <p class="note">Para tartas y pedidos de más de 60 € pedimos una señal del 30 % del precio, a pagar en los dos días siguientes a la confirmación. Sin señal no reservamos la fecha, porque cada día aceptamos un número limitado de tartas.</p>
+      </div>
+      <div class="card">
+        <h3>Cancelación</h3>
+        <ul style="margin-bottom:0">
+          <li>Más de 72 horas antes: te devolvemos la señal entera</li>
+          <li>Entre 48 y 72 horas: te devolvemos la mitad de la señal</li>
+          <li>Menos de 48 horas: la señal no se devuelve, los ingredientes ya están comprados</li>
+          <li>Un cambio de fecha gratis si nos avisas con al menos 72 horas de antelación</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="two reveal" style="margin-top:26px">
+      <div class="card">
+        <h3>Recogida y transporte</h3>
+        <p class="note">Guardamos la tarta en frío hasta el cierre del día acordado. Para llevarla, ponla sobre una superficie plana del coche, no en el asiento. No respondemos de los daños tras la recogida.</p>
+      </div>
+      <div class="card">
+        <h3>Reclamaciones</h3>
+        <p class="note">Si algo no está bien, avísanos el mismo día de la recogida. Cambiamos el producto defectuoso o te devolvemos el dinero. Resolvemos cada reclamación en un plazo máximo de 30 días.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VEĽKOOBCHOD ================= -->
+<section class="sec" id="velkoobchod">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="head__rule"></div>
+      <p class="eyebrow">Para cafeterías y empresas</p>
+      <h2>Venta mayorista y catering</h2>
+      <p class="lede">Dos opciones para pedidos grandes: un suministro diario con calendario fijo o un catering puntual para un evento. Podemos hornear 200 piezas extra al día, así que aceptamos como máximo cinco clientes fijos.</p>
+    </div>
+
+    <div class="two two--wide reveal">
+      <div>
+        <ul class="kv">
+          <li><b>Pedido mínimo</b><span>30 piezas de bollería o 10 hogazas de pan al día</span></li>
+          <li><b>Precio</b><span>Un 20 % menos que en tienda; con más de 60 piezas al día, un 25 % menos</span></li>
+          <li><b>Reparto</b><span>Por Salamanca, de martes a sábado antes de las 8:00. Gratis a partir de 40 piezas al día; si no, 5 € por viaje.</span></li>
+          <li><b>Calendario</b><span>El pedido de la semana siguiente se confirma antes del jueves a las 12:00</span></li>
+          <li><b>Facturación</b><span>Una vez al mes, con vencimiento a 14 días</span></li>
+          <li><b>Cambios y baja</b><span>El calendario se cambia o se cancela con 14 días de antelación, sin coste</span></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="group">
+          <div class="group__head">
+            <h3>Catering para eventos</h3>
+            <span class="group__when">Con tres días laborables de antelación</span>
+          </div>
+          <ul class="pl">
+            <li>
+              <span class="pl__name"><b>Bandeja salada, 40 piezas</b><span class="pl__desc">Mini tortas de chicharrones, pretzels, palitos de queso</span></span>
+              <span class="pl__price">26,00 €</span>
+            </li>
+            <li>
+              <span class="pl__name"><b>Bandeja dulce, 40 piezas</b><span class="pl__desc">Pastelitos, porciones, merengues de nuez</span></span>
+              <span class="pl__price">38,00 €</span>
+            </li>
+            <li>
+              <span class="pl__name"><b>Pastelitos, desde 20 unidades</b><span class="pl__desc">Precio por pieza, variedades a convenir</span></span>
+              <span class="pl__price">0,95 €</span>
+            </li>
+            <li>
+              <span class="pl__name"><b>Panes-cuenco para cremas y patés, 5 uds.</b></span>
+              <span class="pl__price">14,00 €</span>
+            </li>
+            <li>
+              <span class="pl__name"><b>Tarta de más de 30 raciones</b><span class="pl__desc">De dos pisos, 22 + 16 cm, seis días laborables</span></span>
+              <span class="pl__price">desde 138 €</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card" style="margin-top:26px">
+          <h3>Condiciones del catering</h3>
+          <ul style="margin-bottom:0">
+            <li>El número final de piezas se confirma como tarde 48 horas antes del evento</li>
+            <li>Entrega en Salamanca 5 €, gratis en pedidos de más de 100 €</li>
+            <li>Las bandejas son retornables: se devuelven en los tres días siguientes al evento</li>
+            <li>Te damos impresa la lista de alérgenos de cada producto</li>
+            <li>Señal del 30 % en pedidos de más de 60 €; cancelación con las mismas reglas que las tartas</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a class="btn btn--primary" href="#objednavka">Acordar el suministro</a>
+      <span class="ukazka-kontakt" title="Web de ejemplo: el número se ha omitido a propósito para que nadie llame a un número ajeno.">aquí irá tu número</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= POUKÁŽKY ================= -->
+<section class="sec sec--band" id="poukazky">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="head__rule"></div>
+      <p class="eyebrow">Para regalar</p>
+      <h2>Vales regalo</h2>
+      <p class="lede">Un vale de papel en sobre, que te hacemos al momento dentro del horario. Vale 12 meses desde la fecha de emisión para todo lo que vendemos, tartas por encargo incluidas.</p>
+    </div>
+
+    <div class="vouchers reveal">
+      <div class="voucher"><b>20 €</b><span>Para pasteles y bollería</span></div>
+      <div class="voucher"><b>30 €</b><span>Para una tarta pequeña</span></div>
+      <div class="voucher"><b>50 €</b><span>Para una tarta decorada</span></div>
+    </div>
+
+    <div class="two reveal">
+      <div class="card">
+        <h3>Cómo se usa</h3>
+        <p class="note">Entregas el vale al pagar. Si el pedido cuesta más, pagas la diferencia; si cuesta menos, el resto queda en el vale para la próxima vez.</p>
+      </div>
+      <div class="card">
+        <h3>Cuándo no vale</h3>
+        <p class="note">El vale no se cambia por dinero y no sirve para las ofertas de última hora. Una vez caducado, ya no podemos aceptarlo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="head__rule"></div>
+      <p class="eyebrow">Preguntas frecuentes</p>
+      <h2>Lo que más nos preguntáis</h2>
+    </div>
+
+    <div class="faq reveal">
+      <details>
+        <summary>¿Con cuánta antelación tengo que encargar la tarta?</summary>
+        <div class="faq__a"><p>Una tarta sencilla de hasta 22 cm necesita tres días laborables; los tamaños mayores, cuatro, y la de dos pisos, seis. La cubierta de mazapán añade un día y la decoración pintada a mano, dos. La primera fecha exacta te la muestra el configurador.</p></div>
+      </details>
+      <details>
+        <summary>¿Hacéis productos sin gluten o sin lactosa?</summary>
+        <div class="faq__a"><p>Sí: el pastel de almendra sin gluten lo tenemos cada día, y el bizcocho sin gluten para tartas cuesta 12 € más. Una tarta sin lactosa podemos hacerla con nata vegetal si lo hablamos antes. Pero el obrador no está separado, así que en caso de celiaquía no podemos descartar trazas de gluten.</p></div>
+      </details>
+      <details>
+        <summary>¿Puedo pedir una tarta según un modelo mío?</summary>
+        <div class="faq__a"><p>Mándanos una imagen o una descripción. Adaptamos el color y el motivo, pero no prometemos copiar al detalle el trabajo de otros. Las decoraciones más complejas las presupuestamos aparte, siempre antes y con tu visto bueno.</p></div>
+      </details>
+      <details>
+        <summary>¿Cuánto dura el pan de masa madre?</summary>
+        <div class="faq__a"><p>De tres a cuatro días. Guárdalo con el corte hacia abajo en una bolsa de tela o en una panera, no en plástico. No lo metas en la nevera: ahí es donde antes se pone duro.</p></div>
+      </details>
+      <details>
+        <summary>¿Cuánto dura una tarta ya hecha?</summary>
+        <div class="faq__a"><p>Dos días en la nevera, entre 4 y 6 °C. Las tartas con fruta fresca y nata es mejor comerlas el día de la recogida. Antes de servirla, déjala 30 minutos a temperatura ambiente: el sabor mejora mucho.</p></div>
+      </details>
+      <details>
+        <summary>¿Hacéis entregas a domicilio?</summary>
+        <div class="faq__a"><p>Repartimos por la ciudad de martes a viernes entre las 9:00 y las 11:00, por 5 €. En pedidos de más de 100 € la entrega es gratis. Fuera de la ciudad no repartimos: las tartas son delicadas de transportar.</p></div>
+      </details>
+      <details>
+        <summary>¿Se puede tomar un café en la tienda?</summary>
+        <div class="faq__a"><p>En la tienda hay dos mesas de cuatro y una barra junto a la ventana. El café solo cuesta 1,60 € y el capuchino, 2,20 €. Servimos café de martes a viernes hasta las 16:30 y los sábados hasta las 12:00. No reservamos mesa.</p></div>
+      </details>
+      <details>
+        <summary>¿Vendéis también al por mayor a cafeterías?</summary>
+        <div class="faq__a"><p>Sí: con un pedido mínimo de 30 piezas al día y un calendario fijo, los precios son un 20 % más bajos que en tienda. Tienes todas las condiciones, capacidad incluida, en la sección <a href="#velkoobchod">Venta mayorista y catering</a>.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= KARIÉRA ================= -->
+<section class="sec sec--dark" id="kariera">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="head__rule"></div>
+      <p class="eyebrow">Trabaja con nosotros</p>
+      <h2>A quién buscamos</h2>
+      <p class="lede">Dos puestos libres en turno de día. Domingo y lunes libra todo el equipo, y en festivos trabajamos con horario reducido.</p>
+    </div>
+
+    <div class="reveal">
+      <div class="job">
+        <div>
+          <h3>Pastelero o pastelera</h3>
+          <p class="job__meta">Jornada completa &middot; incorporación a convenir &middot; desde 1550 € brutos al mes (14 pagas), según experiencia</p>
+        </div>
+        <div>
+          <p>Pasteles y tartas, decoración por tu cuenta, el turno empieza a las 5:00.</p>
+          <ul>
+            <li>Al menos dos años de experiencia en pastelería</li>
+            <li>Dominio de cremas, ganache y mazapán</li>
+            <li>Carné de manipulador de alimentos</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <div>
+          <h3>Dependiente o dependienta</h3>
+          <p class="job__meta">Jornada completa o parcial &middot; desde 1300 € brutos al mes a jornada completa (14 pagas)</p>
+        </div>
+        <div>
+          <p>Atención en el mostrador, toma de pedidos, reposición de productos y cierre de caja por la noche.</p>
+          <ul>
+            <li>Manejo de caja registradora y efectivo</li>
+            <li>El turno de mañana empieza a las 6:00</li>
+            <li>Carné de manipulador de alimentos</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="note" style="margin-top:26px">Escríbenos desde el <a href="#objednavka">formulario</a>, llámanos o trae tu currículum directamente a la tienda. Respondemos en una semana y hacemos las entrevistas por la mañana, para que veas el obrador a pleno rendimiento.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= KONTAKT ================= -->
+<section class="sec" id="kontakt">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="head__rule"></div>
+      <p class="eyebrow">Contacto</p>
+      <h2>Teléfono, dirección y pedidos grandes</h2>
+    </div>
+
+    <div class="two reveal">
+      <div>
+        <ul class="kv">
+          <li><b>Tienda</b><span>Panadería y pastelería La Corteza<br>Calle Herreros 21, 37002 Salamanca</span></li>
+          <li><b>Teléfono</b><span><span class="ukazka-kontakt" title="Web de ejemplo: el número se ha omitido a propósito para que nadie llame a un número ajeno.">aquí irá tu número</span></span></li>
+          <li><b>Pedidos</b><span>Por teléfono o desde el <a href="#objednavka">formulario</a>, respuesta en 24 horas</span></li>
+          <li><b>Abierto</b><span>Martes &ndash; viernes 6:30 &ndash; 17:30, sábado 6:30 &ndash; 12:30</span></li>
+          <li><b>Cerrado</b><span>Domingo y lunes</span></li>
+          <li><b>Aparcamiento</b><span>Ocho plazas delante de la tienda, la primera hora gratis</span></li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn--primary" href="#objednavka">Escribir por el formulario</a>
+          <span class="ukazka-kontakt" title="Web de ejemplo: el número se ha omitido a propósito para que nadie llame a un número ajeno.">aquí irá tu número</span>
+        </div>
+      </div>
+
+      <div class="stack">
+        <div class="card">
+          <h3>Pedidos grandes</h3>
+          <p class="note">Bodas, eventos de empresa y caterings los hablamos en persona. Pásate por la tienda de martes a jueves por la tarde, cuando hay menos trabajo en el obrador.</p>
+        </div>
+        <div class="card">
+          <h3>Degustación antes del pedido</h3>
+          <p class="note">Para tartas de más de 100 € preparamos una degustación de tres rellenos. Resérvala con al menos una semana de antelación; cuesta 8 € y, si encargas la tarta, te los descontamos.</p>
+        </div>
+        <div class="card">
+          <h3>Cómo lo acordamos</h3>
+          <p class="note">Escribe en el formulario la fecha, el número de raciones y qué sabores te imaginas. Te llamamos, cerramos los detalles y te enviamos el importe de la señal. La fecha queda reservada cuando la pagas.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= AUTOR UKÁŽKY ================= -->
+<aside class="author" id="autor" aria-labelledby="autor-nadpis">
+  <div class="wrap">
+    <div class="author__grid">
+      <div>
+        <p class="author__tag">Página de ejemplo</p>
+        <h2 id="autor-nadpis">¿Te gusta esta web?</h2>
+        <p>Una web así te la hace <strong>Apoliak</strong>. Diseñó y programó este ejemplo de principio a fin, del primer trazo al configurador de tartas que calcula el precio y la fecha.</p>
+        <p>La Corteza es un negocio inventado; los precios y los textos solo sirven de demostración. Tú recibes la misma web con tus precios, tu horario y un formulario que envía de verdad.</p>
+        <p class="author__price">Webs a medida desde 390 EUR. Primera propuesta en 3 días.</p>
+        <p class="author__free">Consulta gratis y sin compromiso</p>
+      </div>
+
+      <div class="author__box">
+        <ul>
+          <li><strong>Correo</strong><br><a href="mailto:kontakt@apoliak.online">kontakt@apoliak.online</a></li>
+          <li><strong>Teléfono</strong><br><span class="ukazka-kontakt" title="Web de ejemplo: el número se ha omitido a propósito para que nadie llame a un número ajeno.">aquí irá tu número</span></li>
+          <li><strong>Web</strong><br><a href="https://apoliak.online/es/">https://apoliak.online</a></li>
+        </ul>
+        <div class="actions" style="margin-top:0">
+          <a class="btn btn--sand" href="https://apoliak.online/es/">Ver apoliak.online</a>
+          <span class="ukazka-kontakt" title="Web de ejemplo: el número se ha omitido a propósito para que nadie llame a un número ajeno.">aquí irá tu número</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ================= PÄTIČKA ================= -->
+<footer class="foot">
+
+  <div class="wrap">
+    <div class="foot__cta">
+      <p>Tartas por encargo desde 42 €, plazo mínimo de tres días laborables. Confirmamos fecha y precio en 24 horas.</p>
+      <a class="btn btn--primary" href="#objednavka">Encargar una tarta</a>
+      <span class="ukazka-kontakt" title="Web de ejemplo: el número se ha omitido a propósito para que nadie llame a un número ajeno.">aquí irá tu número</span>
+    </div>
+    <div class="foot__grid">
+      <div>
+        <h3>Panadería y pastelería La Corteza</h3>
+        <p>Calle Herreros 21<br>37002 Salamanca</p>
+        <p><span class="ukazka-kontakt" title="Web de ejemplo: el número se ha omitido a propósito para que nadie llame a un número ajeno.">aquí irá tu número</span></p>
+        <p>Martes &ndash; viernes 6:30 &ndash; 17:30<br>Sábado 6:30 &ndash; 12:30<br>Domingo y lunes cerrado</p>
+      </div>
+      <div>
+        <h3>Productos</h3>
+        <ul>
+          <li><a href="#pecivo">Pan y bollería</a></li>
+          <li><a href="#zakusky">Pasteles y porciones</a></li>
+          <li><a href="#torty">Tartas por encargo</a></li>
+          <li><a href="#sezona">Repostería de temporada</a></li>
+          <li><a href="#poukazky">Vales regalo</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Pedidos</h3>
+        <ul>
+          <li><a href="#konfigurator">Configurador de tartas</a></li>
+          <li><a href="#postup">Cómo funciona</a></li>
+          <li><a href="#objednavka">Formulario</a></li>
+          <li><a href="#podmienky">Pago y cancelación</a></li>
+          <li><a href="#velkoobchod">Venta mayorista y catering</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Información</h3>
+        <ul>
+          <li><a href="#hodiny">Horario</a></li>
+          <li><a href="#doprava">Cómo llegar</a></li>
+          <li><a href="#alergeny">Alérgenos</a></li>
+          <li><a href="#faq">Preguntas frecuentes</a></li>
+          <li><a href="#kontakt">Contacto</a></li>
+          <li><a href="#kariera">Empleo</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__bottom">
+      <p>Web de ejemplo. El negocio, los precios y la dirección son inventados.</p>
+      <p>Diseño y código: <a href="https://apoliak.online/es/">Apoliak &mdash; apoliak.online</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  document.documentElement.classList.add("js");
+
+  /* ---------- mobilné menu ---------- */
+  var toggle = document.getElementById("nav-toggle");
+  var menu = document.getElementById("hlavne-menu");
+  if(toggle && menu){
+    toggle.addEventListener("click", function(){
+      var open = menu.getAttribute("data-open") === "true";
+      menu.setAttribute("data-open", open ? "false" : "true");
+      toggle.setAttribute("aria-expanded", open ? "false" : "true");
+    });
+    menu.addEventListener("click", function(e){
+      if(e.target.tagName === "A"){
+        menu.setAttribute("data-open","false");
+        toggle.setAttribute("aria-expanded","false");
+      }
+    });
+    document.addEventListener("keydown", function(e){
+      if(e.key === "Escape" && menu.getAttribute("data-open") === "true"){
+        menu.setAttribute("data-open","false");
+        toggle.setAttribute("aria-expanded","false");
+        toggle.focus();
+      }
+    });
+  }
+
+  /* ---------- odhalenie obsahu pri scrollovaní ---------- */
+  var reveals = document.querySelectorAll(".reveal");
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add("is-in"); io.unobserve(en.target); }
+      });
+    },{rootMargin:"0px 0px -8% 0px",threshold:.06});
+    reveals.forEach(function(el){ io.observe(el); });
+  }else{
+    reveals.forEach(function(el){ el.classList.add("is-in"); });
+  }
+
+  /* ---------- pomocné funkcie ---------- */
+  var DNI = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+  var MESIACE = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+
+  function eur(n){
+    return n.toFixed(2).replace(".", ",") + " €";
+  }
+  function pridajDni(dni){
+    var d = new Date();
+    d.setHours(0,0,0,0);
+    d.setDate(d.getDate() + dni);
+    /* nedeľa (0) a pondelok (1) máme zatvorené */
+    while(d.getDay() === 0 || d.getDay() === 1){ d.setDate(d.getDate() + 1); }
+    return d;
+  }
+  function datumText(d){
+    return DNI[d.getDay()] + ", " + d.getDate() + " de " + MESIACE[d.getMonth()] + " de " + d.getFullYear();
+  }
+  function datumISO(d){
+    var m = String(d.getMonth()+1);
+    var den = String(d.getDate());
+    if(m.length < 2){ m = "0" + m; }
+    if(den.length < 2){ den = "0" + den; }
+    return d.getFullYear() + "-" + m + "-" + den;
+  }
+
+  /* ---------- konfigurátor torty ---------- */
+  var napis = document.getElementById("cfg-napis");
+  var elCena = document.getElementById("s-cena");
+  var elPorcia = document.getElementById("s-porcia");
+  var elTermin = document.getElementById("s-termin");
+  var poleDatum = document.getElementById("f-datum");
+  var poleZostava = document.getElementById("f-zostava");
+  var poleTyp = document.getElementById("f-typ");
+  var stav = {};
+
+  function zvolene(skupina){
+    return document.querySelector('input[name="cfg-' + skupina + '"]:checked');
+  }
+
+  function prepocitaj(){
+    var v = zvolene("velkost");
+    var k = zvolene("korpus");
+    var p = zvolene("plnka");
+    var s = zvolene("povrch");
+    if(!v || !k || !p || !s){ return; }
+
+    var cena = 0, dni = 0;
+    [v,k,p,s].forEach(function(el){
+      cena += parseFloat(el.getAttribute("data-cena"));
+      dni += parseInt(el.getAttribute("data-dni"), 10);
+    });
+    var maNapis = napis && napis.checked;
+    if(maNapis){ cena += parseFloat(napis.getAttribute("data-cena")); }
+
+    var porcie = parseInt(v.getAttribute("data-porcie"), 10);
+    var termin = pridajDni(dni);
+
+    document.getElementById("s-velkost").textContent = v.getAttribute("data-popis");
+    document.getElementById("s-korpus").textContent = k.getAttribute("data-popis");
+    document.getElementById("s-plnka").textContent = p.getAttribute("data-popis");
+    document.getElementById("s-povrch").textContent = s.getAttribute("data-popis");
+    document.getElementById("s-napis").textContent = maNapis ? "sí, el texto lo indicas en el pedido" : "sin mensaje";
+
+    elCena.textContent = eur(cena);
+    elPorcia.textContent = "Aproximadamente " + eur(cena / porcie) + " por ración, para " + porcie + " raciones. Señal al encargar: " + eur(cena * 0.3) + ".";
+    elTermin.textContent = datumText(termin);
+
+    stav = {
+      cena: cena,
+      dni: dni,
+      termin: termin,
+      popis: v.getAttribute("data-popis") + ", " + k.getAttribute("data-popis") + ", " +
+             p.getAttribute("data-popis") + ", " + s.getAttribute("data-popis") +
+             (maNapis ? ", con mensaje en la tarta" : "") + ". Precio orientativo: " + eur(cena) + "."
+    };
+
+    if(poleDatum){
+      poleDatum.min = datumISO(termin);
+      if(!poleDatum.value || poleDatum.value < poleDatum.min){ poleDatum.value = datumISO(termin); }
+    }
+  }
+
+  var vstupy = document.querySelectorAll('input[name^="cfg-"], #cfg-napis');
+  vstupy.forEach(function(el){ el.addEventListener("change", prepocitaj); });
+  if(vstupy.length){ prepocitaj(); }
+
+  var prenies = document.getElementById("cfg-prenies");
+  if(prenies){
+    prenies.addEventListener("click", function(){
+      if(poleZostava){ poleZostava.value = stav.popis || ""; }
+      if(poleTyp){ poleTyp.value = "torta"; }
+      var cielova = document.getElementById("objednavka");
+      if(cielova){ cielova.scrollIntoView({behavior:"smooth", block:"start"}); }
+      window.setTimeout(function(){
+        var meno = document.getElementById("f-meno");
+        if(meno){ meno.focus({preventScroll:true}); }
+      }, 500);
+    });
+  }
+
+  /* ---------- filter alergénov ---------- */
+  var filtre = document.querySelectorAll(".filter");
+  var riadky = document.querySelectorAll("#al-body tr");
+  var pocet = document.getElementById("al-count");
+  if(filtre.length && riadky.length){
+    filtre.forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var kod = btn.getAttribute("data-free");
+        filtre.forEach(function(b){ b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+        var viditelne = 0;
+        riadky.forEach(function(tr){
+          var zoznam = tr.getAttribute("data-al").split(",");
+          var ok = (kod === "0") || zoznam.indexOf(kod) === -1;
+          tr.hidden = !ok;
+          if(ok){ viditelne++; }
+        });
+        if(pocet){
+          pocet.textContent = (kod === "0")
+            ? "Se muestran los " + riadky.length + " productos."
+            : "Se muestran " + viditelne + " de " + riadky.length + " productos según el filtro elegido.";
+        }
+      });
+    });
+  }
+
+  /* ---------- objednávkový formulár ---------- */
+  var form = document.getElementById("objednavka-form");
+  var hotovo = document.getElementById("objednavka-hotovo");
+  if(form && hotovo){
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      hotovo.hidden = false;
+      hotovo.focus();
+      hotovo.scrollIntoView({behavior:"smooth", block:"center"});
+    });
+  }
+})();
+</script>
+</body>
+</html>

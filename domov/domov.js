@@ -52,9 +52,9 @@
   var kopia = document.getElementById("z-kopia");
   var textSpravy = "";
 
-  // jazykové verzie (/cs/ … /it/) zdieľajú tento súbor: zápis čísel a množné čísla podľa <html lang>
+  // jazykové verzie (/cs/ … /fr/) zdieľajú tento súbor: zápis čísel a množné čísla podľa <html lang>
   var LOKALITA = {
-    sk: "sk-SK", cs: "cs-CZ", hu: "hu-HU", pl: "pl-PL", en: "en-IE", de: "de-DE", it: "it-IT"
+    sk: "sk-SK", cs: "cs-CZ", hu: "hu-HU", pl: "pl-PL", en: "en-IE", de: "de-DE", it: "it-IT", es: "es-ES", fr: "fr-FR"
   }[document.documentElement.lang] || "sk-SK";
   var pravidla = window.Intl && Intl.PluralRules ? new Intl.PluralRules(LOKALITA) : null;
 
