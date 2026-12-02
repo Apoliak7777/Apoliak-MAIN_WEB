@@ -288,7 +288,7 @@ Obsahové veci sa menia priamo v HTML:
 | -           | Úvod            | Nadpis, dve tlačidlá, tri fakty (od 390 €, prvý návrh do 3 dní, odpoveď do 24 hodín), vpravo snímka reštaurácie a mobil salónu |
 | `#ukazky`   | Ukážky          | Deväť snímok ukážkových webov a odkazy na odvetvia v galérii       |
 | `#sluzby`   | Služby          | Štyri: nový web, e-shop, nový vzhľad starého webu, rezervácie a objednávky |
-| `#cennik`   | Cenník          | Štyri balíčky (Starter, Standard, Pro, E-shop za pevnú cenu) s bežnou cenou na trhu, pod nimi Komplet na mieru s cenou dohodou, doplnky a „Vaša zostava“ so súčtom a odoslaním e-mailom, cez WhatsApp alebo SMS |
+| `#cennik`   | Cenník          | Štyri balíčky (Starter, Standard, Pro, E-shop za pevnú cenu) s bežnou cenou na slovenskom trhu (v cudzích jazykoch výslovne „na Slovensku“), pod nimi Komplet na mieru s cenou dohodou, doplnky a „Vaša zostava“ so súčtom a odoslaním e-mailom, cez WhatsApp alebo SMS |
 | `#postup`   | Postup          | Štyri kroky od prvej správy po spustenie, pri každom čo treba od klienta |
 | `#vyhody`   | O mne           | Kto web robí a na čo sa dá spoľahnúť                                |
 | `#otazky`   | Časté otázky    | Dvanásť natívnych `<details>`, fungujú aj bez JavaScriptu           |

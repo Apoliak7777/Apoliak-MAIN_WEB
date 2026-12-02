@@ -241,7 +241,7 @@ Content lives directly in the HTML:
 | -           | Intro          | Headline, two buttons, three facts (from €390, first draft in 3 days, reply within 24 hours), a restaurant screenshot and the salon on a phone on the right |
 | `#ukazky`   | Demos          | Nine screenshots of demo sites and links to industries in the gallery |
 | `#sluzby`   | Services       | Four: a new site, an e-shop, a new look for an old site, bookings and orders |
-| `#cennik`   | Pricing        | Four packages (Starter, Standard, Pro, a fixed-price E-shop) with the usual market price, a "Komplet na mieru" (fully custom) option priced on request below them, add-ons and "Your set-up" with the total, sent by e-mail, WhatsApp or SMS |
+| `#cennik`   | Pricing        | Four packages (Starter, Standard, Pro, a fixed-price E-shop) with the usual price on the Slovak market (in the other languages it says "in Slovakia"), a "Komplet na mieru" (fully custom) option priced on request below them, add-ons and "Your set-up" with the total, sent by e-mail, WhatsApp or SMS |
 | `#postup`   | Process        | Four steps from the first message to going live, each with what the client needs to provide |
 | `#vyhody`   | About me       | Who builds the site and what a client can rely on               |
 | `#otazky`   | FAQ            | Twelve native `<details>`, working without JavaScript           |
