@@ -850,6 +850,28 @@ html:not(.js) .doplnky .doplnok, html:not(.js) #z-kopia { display: none; }
   .lista a { padding: 0 10px; font-size: 14px; }
 }
 
+/* Okienko na správu (asistent.js z jarvis.apoliak.sk) si na koniec <body> pripojí vlastný <div> s pevnou polohou
+   vpravo dole (right 18px, bottom 18px, z-index 2147483000) – na mobile presne na tlačidle „Napísať dopyt“.
+   Nemá triedu ani id, preto ho tu chytám podľa toho z-indexu. Kým je lišta vidieť, okienko sedí v nej ako jej
+   posledný prvok a lišta mu nechá miesto; panel okienka sa otvára nad lištou. Kde okienko nie je (jazykové verzie,
+   výpadok servera), :has() nič nenájde a lišta ostáva na celú šírku. */
+@supports selector(:has(*)) {
+  @media (max-width: 959px) {
+    body > div[style*="2147483000"] { right: 12px !important; bottom: calc(6px + env(safe-area-inset-bottom)) !important; }
+    body:has(> div[style*="2147483000"]) .lista { padding-right: 78px; }
+  }
+  /* na telefóne je v lište málo miesta: menšie okraje tlačidiel, hlavné tlačidlo sa zalomí na dva riadky */
+  @media (max-width: 479px) {
+    body:has(> div[style*="2147483000"]) .lista { gap: 6px; padding-right: 76px; }
+    body:has(> div[style*="2147483000"]) .lista a { padding: 0 9px; font-size: 14.5px; }
+  }
+  @media (max-width: 359px) {
+    body > div[style*="2147483000"] { right: 8px !important; }
+    body:has(> div[style*="2147483000"]) .lista { gap: 5px; padding-left: 8px; padding-right: 71px; }
+    body:has(> div[style*="2147483000"]) .lista a { padding: 0 6px; font-size: 13.5px; }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
   .karta:hover img { transform: none; }
