@@ -244,7 +244,7 @@ Content lives directly in the HTML:
 | `#cennik`   | Pricing        | Four packages (Starter, Standard, Pro, a fixed-price E-shop) with the usual price on the Slovak market (in the other languages it says "in Slovakia"), a "Komplet na mieru" (fully custom) option priced on request below them, add-ons and "Your set-up" with the total, sent by e-mail, WhatsApp or SMS |
 | `#postup`   | Process        | Four steps from the first message to going live, each with what the client needs to provide |
 | `#vyhody`   | About me       | Who builds the site and what a client can rely on               |
-| `#otazky`   | FAQ            | Twelve native `<details>`, working without JavaScript           |
+| `#otazky`   | FAQ            | Fourteen native `<details>`, working without JavaScript; the same questions are in the head as structured data (written by `_PRACA/faq_udaje.py`) |
 | `#kontakt`  | Contact        | Yellow band: the address, e-mail, phone, WhatsApp and SMS buttons, what to write and the support address |
 | -           | Footer         | Both addresses, GitHub, privacy policy, automatic year          |
 | -           | Mobile bar     | Call, WhatsApp and Send an enquiry below 960 px wide            |

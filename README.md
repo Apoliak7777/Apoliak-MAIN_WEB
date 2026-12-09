@@ -291,7 +291,7 @@ Obsahové veci sa menia priamo v HTML:
 | `#cennik`   | Cenník          | Štyri balíčky (Starter, Standard, Pro, E-shop za pevnú cenu) s bežnou cenou na slovenskom trhu (v cudzích jazykoch výslovne „na Slovensku“), pod nimi Komplet na mieru s cenou dohodou, doplnky a „Vaša zostava“ so súčtom a odoslaním e-mailom, cez WhatsApp alebo SMS |
 | `#postup`   | Postup          | Štyri kroky od prvej správy po spustenie, pri každom čo treba od klienta |
 | `#vyhody`   | O mne           | Kto web robí a na čo sa dá spoľahnúť                                |
-| `#otazky`   | Časté otázky    | Dvanásť natívnych `<details>`, fungujú aj bez JavaScriptu           |
+| `#otazky`   | Časté otázky    | Štrnásť natívnych `<details>`, fungujú aj bez JavaScriptu; tie isté otázky sú v hlavičke ako štruktúrované údaje (píše ich `_PRACA/faq_udaje.py`) |
 | `#kontakt`  | Kontakt         | Žltý pás: adresa, tlačidlá e-mail, telefón, WhatsApp a SMS, čo mi napísať a adresa podpory |
 | -           | Pätička         | Obe adresy, GitHub, ochrana osobných údajov, automatický rok        |
 | -           | Lišta na mobile | Zavolať, WhatsApp a Napísať dopyt pod 960 px šírky                  |
