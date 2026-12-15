@@ -16,7 +16,7 @@
 ![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-222222?style=flat-square&logo=githubpages&logoColor=white)
 ![Bez závislostí](https://img.shields.io/badge/závislosti-0-22c55e?style=flat-square)
 ![Ukážky](https://img.shields.io/badge/uk%C3%A1%C5%BEkov%C3%A9%20weby-67-ffd23f?style=flat-square)
-![License](https://img.shields.io/badge/license-GPL--3.0-blue?style=flat-square)
+![License](https://img.shields.io/badge/license-all%20rights%20reserved-blue?style=flat-square)
 
 [Živý web](https://apoliak.online) - [Galéria ukážok](https://apoliak.online/ukazky/) - [Rýchly štart](#-rýchly-štart) - [Štruktúra](#-štruktúra-projektu)
 
@@ -234,7 +234,7 @@ Apoliak-MAIN_WEB/
 ├── 8b341cded4c8f0f2ca98befb8dee9b8f.txt  # kľúč IndexNow (rýchle nahlásenie zmien Bingu)
 ├── CNAME                         # vlastná doména pre GitHub Pages
 ├── .nojekyll                     # vypnutie Jekyll spracovania na Pages
-├── LICENSE                       # plný text GNU GPL v3
+├── LICENSE                       # licencia – všetky práva vyhradené
 ├── README.md                     # tento súbor
 └── README.en.md                  # anglická verzia tohto súboru
 ```
@@ -432,9 +432,7 @@ Po zmene domény treba upraviť `CNAME`, canonical URL, Open Graph adresy a `sit
 
 ## 📜 Licencia
 
-Repozitár obsahuje súbor `LICENSE` s úplným a nezmeneným textom **GNU General Public License v3**.
-
-GPL-3.0 je silné copyleft licencovanie určené pre softvér. Aplikované na tento web to znamená, že markup, štýly aj skripty smie ktokoľvek kopírovať, upravovať a ďalej šíriť - za podmienky, že odvodené dielo bude tiež pod GPL-3.0 a so sprístupneným zdrojovým kódom.
+Všetky práva vyhradené © Apoliak. Kód, dizajn, texty ani obrázky nie je dovolené kopírovať, upravovať, šíriť ani inak použiť bez predchádzajúceho písomného súhlasu. Repozitár je verejný len kvôli prevádzke webu, nejde o open source. Plné znenie je v súbore [LICENSE](LICENSE).
 
 ---
 

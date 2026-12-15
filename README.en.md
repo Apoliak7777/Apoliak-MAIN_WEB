@@ -16,7 +16,7 @@
 ![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-222222?style=flat-square&logo=githubpages&logoColor=white)
 ![No dependencies](https://img.shields.io/badge/dependencies-0-22c55e?style=flat-square)
 ![Demos](https://img.shields.io/badge/demo%20sites-67-ffd23f?style=flat-square)
-![License](https://img.shields.io/badge/license-GPL--3.0-blue?style=flat-square)
+![License](https://img.shields.io/badge/license-all%20rights%20reserved-blue?style=flat-square)
 
 [Live site](https://apoliak.online) - [Demo gallery](https://apoliak.online/ukazky/) - [Quick start](#-quick-start) - [Structure](#-project-structure)
 
@@ -187,7 +187,7 @@ Apoliak-MAIN_WEB/
 ├── 8b341cded4c8f0f2ca98befb8dee9b8f.txt  # IndexNow key (instant change notifications to Bing)
 ├── CNAME                         # custom domain for GitHub Pages
 ├── .nojekyll                     # disables Jekyll processing on Pages
-├── LICENSE                       # full text of the GNU GPL v3
+├── LICENSE                       # license – all rights reserved
 ├── README.md                     # Slovak version
 └── README.en.md                  # this file
 ```
@@ -385,9 +385,7 @@ After a domain change, update `CNAME`, the canonical URL, the Open Graph address
 
 ## 📜 License
 
-The repository contains a `LICENSE` file with the full, unmodified text of the **GNU General Public License v3**.
-
-GPL-3.0 is a strong copyleft license intended for software. Applied to this website it means anyone may copy, modify and redistribute the markup, styles and scripts - on condition that the derived work is also under GPL-3.0 and its source code is made available.
+All rights reserved © Apoliak. The code, design, texts and images may not be copied, modified, distributed or otherwise used without prior written permission. The repository is public only to host the website; it is not open source. The full terms are in the [LICENSE](LICENSE) file.
 
 ---
 
