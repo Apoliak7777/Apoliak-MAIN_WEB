@@ -40,12 +40,14 @@
   var cenaPodstranka = Number(d.cenaPodstranka);
   var cenaTexty = Number(d.cenaTexty);
   var cenaAi = Number(d.cenaAi);
+  var cenaKalkulacka = Number(d.cenaKalkulacka) || 0;
   var cenaJazykPodstranka = Number(d.cenaJazykPodstranka) || 0;
   var podstranky = document.getElementById("d-podstranky");
   var jazykyPole = document.getElementById("d-jazyky");
   var jazykCena = document.getElementById("d-jazyk-cena");
   var texty = document.getElementById("d-texty");
   var ai = document.getElementById("d-ai");
+  var kalkulacka = document.getElementById("d-kalkulacka");
   var udrzba = document.getElementById("d-udrzba");
   var riadky = document.getElementById("z-riadky");
   var spolu = document.getElementById("z-spolu");
@@ -129,6 +131,9 @@
     var dohodou = balik.dataset.dohodou === "1";
     // E-shop má pevnú cenu (data-pevna): v súčte, v správe ani v SMS sa pri ňom nepíše „od“
     var pevna = balik.dataset.pevna === "1";
+    // balík s mesačnou časťou (Prevádzka online, len po slovensky): mesačná suma ide do zostavy ako samostatný riadok,
+    // do súčtu jednorazových položiek nie; jeho texty sú na samotnej voľbe, takže jazykové verzie ich nepotrebujú
+    var mesacne = Number(balik.dataset.mesacne) || 0;
     var uvod = d.mUvod.split("|");
     var polozky, sumaText, sprava, sms;
 
@@ -176,6 +181,10 @@
         sucet += cenaAi;
         polozky.push([d.tAi, dosad(d.tSuma, { s: eur(cenaAi) })]);
       }
+      if (kalkulacka && kalkulacka.checked && cenaKalkulacka > 0) {
+        sucet += cenaKalkulacka;
+        polozky.push([d.tKalkulacka, dosad(d.tSuma, { s: eur(cenaKalkulacka) })]);
+      }
       // zľava ide len z jednorazových položiek, mesačná údržba v súčte nie je
       var percent = percentAkcie(balik);
       var zlava = zlavaZ(sucet, percent);
@@ -183,10 +192,18 @@
         sucet -= zlava;
         polozky.push([dosad(d.tZlava, { p: percent }), dosad(d.tZlavaSuma, { s: eur(zlava) }), "zostava-zlava"]);
       }
-      if (udrzba.checked) polozky.push([d.tUdrzba, d.tUdrzbaCena, "zostava-udrzba"]);
+      if (mesacne > 0) {
+        polozky.push([balik.dataset.tMesacne, dosad(balik.dataset.tMesacneCena, { m: eur(mesacne) }), "zostava-mesacne"]);
+      }
+      // pri balíku s mesačnou časťou je údržba webu už v nej, platí sa len drobná úprava
+      if (udrzba.checked) {
+        if (mesacne > 0 && balik.dataset.tUdrzbaVBaliku) polozky.push([d.tUdrzba, balik.dataset.tUdrzbaVBaliku]);
+        else polozky.push([d.tUdrzba, d.tUdrzbaCena, "zostava-udrzba"]);
+      }
 
       sumaText = dosad(pevna ? d.tSpoluPevna : d.tSpolu, { s: eur(sucet) });
-      sprava = [uvod[0], "", uvod[1], "- " + dosad(pevna ? d.mBalicekPevna : d.mBalicek, { n: nazov, s: eur(zaklad) })];
+      var sablonaBalika = balik.dataset.mBalicek || (pevna ? d.mBalicekPevna : d.mBalicek);
+      sprava = [uvod[0], "", uvod[1], "- " + dosad(sablonaBalika, { n: nazov, s: eur(zaklad), m: eur(mesacne) })];
       polozky.slice(1).forEach(function (p) { sprava.push("- " + p[0] + " (" + p[1] + ")"); });
       sprava.push(dosad(pevna ? d.mSpoluPevna : d.mSpolu, { s: eur(sucet) }), "");
       var polia = d.mPolia.split("|");
